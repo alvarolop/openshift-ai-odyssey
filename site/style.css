@@ -186,11 +186,11 @@ main {
   overflow: hidden;
 }
 .words {
-  padding: 14px 0 12px clamp(20px, 4vw, 64px);
+  padding: 10px 0 8px clamp(20px, 4vw, 64px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 11px;
+  gap: 10px;
   z-index: 1;
 }
 .words h1 {
