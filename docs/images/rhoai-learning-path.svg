@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
 <title id="title">Red Hat OpenShift AI Odyssey learning path</title>
-<desc id="desc">A route through the solar system. Sun: launch the platform. Inner system, led by the platform crew: Mercury, team workspace; Venus, GPU power-up; Earth, serve models on CPU or GPU, with an optional Moon mission, scale with llm-d; Mars, share GPUs with Kueue. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service; Saturn, experiment and train, with an optional Titan mission, evaluate and guardrail; Uranus, agents and tools; Neptune, secure agents. Beyond it, Deep Space bonus topics.</desc>
+<desc id="desc">A route through the solar system. Sun: launch the platform. Inner system, led by the platform crew: Mercury, team workspace; Venus, GPU as a Service; Earth, AI inference on CPU or GPU, with an optional Moon mission, validated models; Mars, distributed inference. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service; Saturn, MLOps and training, with an optional Titan mission, AI safety and evaluations; Uranus, agentic AI with OGX and MCP; Neptune, AgentOps and OpenShell. Beyond it, Deep Space bonus topics.</desc>
 <!-- Edit by hand or in Inkscape or Figma. Every stop is a named group; its position is the translate() of the group. -->
 <style>
   text { font-family: "Red Hat Display", "Red Hat Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #fff; text-anchor: middle; }
@@ -210,20 +210,20 @@
 <g id="venus" class="inner" transform="translate(480 490)">
   <g clip-path="url(#clip-venus)"><circle r="50" fill="#f0a35e"/><path d="M-55-22q28-14 55 0t55-4M-55 4q28 14 55 0t55 2M-55 29q28-12 55 0t55-2" stroke="#d97c3c" stroke-width="9" fill="none"/><circle r="50" fill="url(#shade)"/></g>
   <text class="name" y="178">2 · VENUS</text>
-  <text class="topic" y="213">GPU</text>
-  <text class="topic" y="244">power-up</text>
+  <text class="topic" y="213">GPU as</text>
+  <text class="topic" y="244">a Service</text>
 </g>
 <g id="earth" class="inner" transform="translate(675 540)">
   <g clip-path="url(#clip-earth)"><circle r="62" fill="#2f80ed"/><path d="M-50-34q22-26 46-20 6 14-10 22-4 16-18 16-4 14-16 8zM-22 6q22-4 26 14-2 18-16 32-14-14-10-46zM20-36q26-6 40 14 4 22-8 34-14 2-14-14-20-8-18-34z" fill="#4cc38a"/><circle r="62" fill="url(#shade)"/></g>
   <text class="name" y="128">3 · EARTH</text>
-  <text class="topic" y="163">Serve models</text>
+  <text class="topic" y="163">AI Inference</text>
   <text class="topic" y="194">CPU or GPU</text>
 </g>
 <g id="mars" class="inner" transform="translate(865 490)">
   <g clip-path="url(#clip-mars)"><circle r="43" fill="#e0533a"/><path d="M-48-6q22-12 44 0t52-6M-30 22q18-8 40 2" stroke="#b23a26" stroke-width="8" fill="none"/><path d="M-18-43q18 12 36 0z" fill="#ffe9e0"/><circle r="43" fill="url(#shade)"/></g>
   <text class="name" y="178">4 · MARS</text>
-  <text class="topic" y="213">Share GPUs</text>
-  <text class="topic" y="244">with Kueue</text>
+  <text class="topic" y="213">Distributed</text>
+  <text class="topic" y="244">inference</text>
 </g>
 <g id="jupiter" class="outer" transform="translate(1105 530)">
   <g clip-path="url(#clip-jupiter)"><circle r="84" fill="#e9bf8f"/><path d="M-90-46H90M-90 2H90M-90 52H90" stroke="#c07b4d" stroke-width="15"/><path d="M-90-22H90M-90 27H90" stroke="#f7e0c1" stroke-width="9"/><ellipse cx="30" cy="30" rx="20" ry="12" fill="#c2452d"/><circle r="84" fill="url(#shade)"/></g>
@@ -236,33 +236,33 @@
   <g clip-path="url(#clip-saturn)"><circle r="62" fill="#ecc57c"/><path d="M-70-24H70M-70 16H70" stroke="#d19a4c" stroke-width="11"/><circle r="62" fill="url(#shade)"/></g>
   <path d="M-106 0A106 24 0 0 0 106 0" transform="rotate(-18)" fill="none" stroke="#f3dba6" stroke-width="13"/>
   <text class="name" y="188">6 · SATURN</text>
-  <text class="topic" y="223">Experiment</text>
-  <text class="topic" y="254">and train</text>
+  <text class="topic" y="223">MLOps</text>
+  <text class="topic" y="254">and training</text>
 </g>
 <g id="uranus" class="outer" transform="translate(1512 535)">
   <path d="M0-74A13 74 0 0 1 0 74" transform="rotate(14)" fill="none" stroke="#6fb6c4" stroke-width="4"/>
   <g clip-path="url(#clip-uranus)"><circle r="52" fill="#7fd6de"/><path d="M-20-60q18 60 0 120M14-60q18 60 0 120" stroke="#a8ecef" stroke-width="8" fill="none"/><circle r="52" fill="url(#shade)"/></g>
   <path d="M0-74A13 74 0 0 0 0 74" transform="rotate(14)" fill="none" stroke="#d6fbff" stroke-width="4"/>
   <text class="name" y="133">7 · URANUS</text>
-  <text class="topic" y="168">Agents</text>
-  <text class="topic" y="199">and tools</text>
+  <text class="topic" y="168">Agentic AI</text>
+  <text class="topic" y="199">OGX + MCP</text>
 </g>
 <g id="neptune" class="outer" transform="translate(1698 485)">
   <g clip-path="url(#clip-neptune)"><circle r="50" fill="#4d63e6"/><path d="M-55-14q30-10 60 0M-10 14q30-10 65 0M-40 32h40" stroke="#8ea0ff" stroke-width="7" fill="none" stroke-linecap="round"/><circle r="50" fill="url(#shade)"/></g>
   <text class="name" y="183">8 · NEPTUNE</text>
-  <text class="topic" y="218">Secure</text>
-  <text class="topic" y="249">agents</text>
+  <text class="topic" y="218">AgentOps</text>
+  <text class="topic" y="249">OpenShell</text>
 </g>
 <g id="sun-label" class="inner"><text class="name" x="106" y="775">☀ SUN</text><text class="topic" x="106" y="810">Launch the</text><text class="topic" x="106" y="841">platform</text></g>
 <g id="moon" class="inner" transform="translate(675 378)">
   <path d="M0 28V90" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
   <circle r="23" fill="#d9dbe6"/><circle cx="-7" cy="-5" r="5" fill="#a9acbd"/><circle cx="8" cy="7" r="6" fill="#a9acbd"/><circle r="23" fill="url(#shade)"/>
-  <text class="name" y="-114">MOON</text><text class="topic" y="-82">Scale with</text><text class="topic" y="-53">llm-d</text><text class="optional" x="66" y="6">optional</text>
+  <text class="name" y="-114">MOON</text><text class="topic" y="-82">Validated</text><text class="topic" y="-53">models</text><text class="optional" x="66" y="6">optional</text>
 </g>
 <g id="titan" class="outer" transform="translate(1312 330)">
   <path d="M0 28V78" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
   <circle r="23" fill="#e8a94d"/><circle cx="-7" cy="-5" r="5" fill="#c98730"/><circle cx="8" cy="7" r="6" fill="#c98730"/><circle r="23" fill="url(#shade)"/>
-  <text class="name" y="-114">TITAN</text><text class="topic" y="-82">Evaluate</text><text class="topic" y="-53">and guardrail</text><text class="optional" x="66" y="6">optional</text>
+  <text class="name" y="-114">TITAN</text><text class="topic" y="-82">AI safety</text><text class="topic" y="-53">and evals</text><text class="optional" x="66" y="6">optional</text>
 </g>
 <g id="astronauts">
   <use href="#astronaut" x="222" y="372" width="86" height="112"/>
