@@ -18,7 +18,7 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 
 ## Get your cluster
 
-### Option A — Red Hatters: AWS account from RHDP + `ocp-on-aws`
+### Option A — Red Hatters: an empty AWS account + `ocp-on-aws`
 
 > [!IMPORTANT]
 > Get your AWS credentials from the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod&utm_source=webapp&utm_medium=share-link): order **Red Hat Open Environments** > **AWS Blank Open Environment**. It is an empty AWS account, so you install OpenShift yourself in the next steps.
@@ -52,7 +52,17 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 > [!CAUTION]
 > `aws-ocp4-config-labs` contains your AWS keys and pull secret: never commit it. Keep the installation directory too, because the script that destroys the cluster needs it. Stop or destroy the cluster when you are not using it.
 
-### Option B — Everyone else: Bring your own cluster
+### Option B — Red Hatters: a cluster that is already installed
+
+Short of time? Order an [OpenShift cluster on AWS](https://catalog.demo.redhat.com/catalog/babylon-catalog-prod?item=babylon-catalog-prod/published.ocp4-cluster.prod&utm_source=webapp&utm_medium=share-link) from the Red Hat Demo Platform. You skip the installation, and start with the second task of the challenge.
+
+In the order form, look for OpenShift 4.22 and at least 3 workers of the size of `m6a.4xlarge` (16 vCPU and 64 GiB). When the cluster is ready, check that your user is `cluster-admin`:
+
+```bash
+oc auth can-i '*' '*' --all-namespaces
+```
+
+### Option C — Everyone else: bring your own cluster
 
 You need an OpenShift 4.22 cluster on AWS. The cluster must have:
 - At least 3 worker nodes with a minimum of `m6a.4xlarge` instance type (or equivalent)
@@ -64,7 +74,7 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 
 ### ⚙️ Platform crew leads
 
-1. **Get a cluster.** Install one on AWS, or ask for admin access to one that already exists.
+1. **Get a cluster.** Install one on AWS, or use one that is already installed. You need to be its administrator.
 2. **Open the door.** Log in as administrator, and give the app crew a user that can create projects.
 3. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
 
