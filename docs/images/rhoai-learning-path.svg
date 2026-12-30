@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2120 870" role="img" aria-labelledby="title desc">
 <title id="title">Red Hat OpenShift AI Odyssey learning path</title>
-<desc id="desc">A route through the solar system. Sun: the OpenShift cluster. Inner system, led by the platform crew: Mercury, OpenShift AI ready to use; Venus, GPU as a Service; Earth, AI inference on CPU or GPU, with an optional Moon mission, validated models; Mars, distributed inference. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service, with an optional Ganymede mission, AI guardrails; Saturn, MLOps and training, with an optional Titan mission, AI evaluation; Uranus, agentic AI with OGX and MCP; Neptune, AgentOps and OpenShell. Beyond it, Deep Space bonus topics.</desc>
+<desc id="desc">A route through the solar system. Sun: the OpenShift cluster. Inner system, led by the platform crew: Mercury, OpenShift AI ready to use; Venus, GPU as a Service; Earth, AI inference on CPU or GPU, with an optional Moon mission, validated models; Mars, distributed inference. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service, with an optional Ganymede mission, AI guardrails; Saturn, MLOps and training, with an optional Titan mission, AI evaluation; Uranus, agentic AI with OGX and MCP; Neptune, AgentOps and OpenShell. Beyond it, Deep Space bonus topics. Satellites orbit Venus, Mars, Jupiter and Neptune, the stops that teach telemetry.</desc>
 <!-- Edit by hand or in Inkscape or Figma. Every stop is a named group; its position is the translate() of the group. -->
 <style>
   text { font-family: "Red Hat Display", "Red Hat Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #fff; text-anchor: middle; }
@@ -27,6 +27,12 @@
   <clipPath id="clip-saturn"><circle r="62"/></clipPath>
   <clipPath id="clip-uranus"><circle r="52"/></clipPath>
   <clipPath id="clip-neptune"><circle r="50"/></clipPath>
+  <symbol id="satellite" viewBox="0 0 60 30" overflow="visible">
+    <path d="M18 15H42" stroke="#e8eaf6" stroke-width="3"/>
+    <rect x="0" y="7" width="19" height="16" rx="2" fill="#5b8def" stroke="#e8eaf6" stroke-width="1.5"/><path d="M9.500 7V23M0 15H19" stroke="#e8eaf6" stroke-width="1.200"/>
+    <rect x="41" y="7" width="19" height="16" rx="2" fill="#5b8def" stroke="#e8eaf6" stroke-width="1.500"/><path d="M50.500 7V23M41 15H60" stroke="#e8eaf6" stroke-width="1.200"/>
+    <rect x="23" y="6" width="14" height="18" rx="3" fill="#e8eaf6"/><path d="M30 6V0" stroke="#e8eaf6" stroke-width="2"/><circle cx="30" cy="-1" r="2.500" fill="#e00"/>
+  </symbol>
   <symbol id="astronaut" viewBox="0 0 100 130" overflow="visible">
     <rect x="22" y="48" width="56" height="46" rx="12" fill="#8f0000"/>
     <path d="M34 88 28 118M64 88l10 27" stroke="#c00" stroke-width="17" stroke-linecap="round"/>
@@ -172,14 +178,20 @@
   <circle r="33" fill="#e8a94d" opacity=".16"/><circle r="24" fill="#e8a94d"/><circle cx="-7" cy="-5" r="5" fill="#c98730"/><circle cx="8" cy="7" r="6" fill="#c98730"/><circle r="24" fill="url(#shade)"/>
   <text class="name" x="44" y="-18">TITAN</text><text class="topic" x="44" y="12">Evaluation</text><text class="note" x="44" y="38">optional</text>
 </g>
+<g id="telemetry">
+  <g id="satellite-venus" transform="translate(462 515)"><circle r="75" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(53 -53) rotate(45)"/></g>
+  <g id="satellite-mars" transform="translate(785 515)"><circle r="68" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(48 -48) rotate(45)"/></g>
+  <g id="satellite-jupiter" transform="translate(1085 515)"><circle r="109" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(77 -77) rotate(45)"/></g>
+  <g id="satellite-neptune" transform="translate(1700 515)"><circle r="75" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(53 -53) rotate(45)"/></g>
+  <use href="#satellite" x="790" y="832" width="48" height="24"/><text class="crew" x="852" y="852" style="text-anchor:start">Telemetry stop: learn what to measure there</text>
+</g>
 <g id="deep-space" class="left">
   <text class="zone" x="1840" y="222" style="fill:#cbbcff">Deep space</text><text class="crew" x="1840" y="254">After Neptune</text>
-  <g transform="translate(1812 515) rotate(-50)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Observability</text></g>
-  <g transform="translate(1812 515) rotate(-30)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Registries</text></g>
-  <g transform="translate(1812 515) rotate(-10)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Predictive AI</text></g>
-  <g transform="translate(1812 515) rotate(10)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">AutoML + AutoRAG</text></g>
-  <g transform="translate(1812 515) rotate(30)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Feature Store</text></g>
-  <g transform="translate(1812 515) rotate(50)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Disconnected</text></g>
+  <g transform="translate(1812 515) rotate(-40)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Registries</text></g>
+  <g transform="translate(1812 515) rotate(-20)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Predictive AI</text></g>
+  <g transform="translate(1812 515) rotate(0)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">AutoML + AutoRAG</text></g>
+  <g transform="translate(1812 515) rotate(20)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Feature Store</text></g>
+  <g transform="translate(1812 515) rotate(40)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Disconnected</text></g>
   <circle cx="1812" cy="515" r="7" fill="#cbbcff"/>
 </g>
 </svg>
