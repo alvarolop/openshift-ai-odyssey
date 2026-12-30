@@ -23,7 +23,7 @@ For the extended mission:
 
 ## With or without a queue?
 
-Both work. Most platforms start without a queue, and add one when several teams want the same GPUs.
+Both work. You can start without a queue, and add one when several teams want the same GPUs.
 
 | | Without a queue | With a queue (Kueue) |
 |---|---|---|
