@@ -25,7 +25,7 @@ function crewBox(kind, crew, tasks) {
 const signLine = (label, {title, text}, icon) => `
   <p class="sign">
     <svg viewBox="-32 -22 64 44" aria-hidden="true">${icon}</svg>
-    <span><b>${label}: ${title}</b><br>${text}</span>
+    <span><b>${label}: ${title}</b><span class="detail">${text}</span></span>
   </p>`;
 const extendedLine = extended =>
   signLine('Extended mission', extended, `<g transform="rotate(50) scale(.62)">${rocket()}</g>`);

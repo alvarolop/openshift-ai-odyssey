@@ -21,6 +21,8 @@ STOPS.forEach((stop, i) => {
   const crew = i < STOPS.findIndex(s => s.id === FIRST_OUTER) ? 'p' : 'a';
   if (m.lead.length && m.crew !== crew)
     errors.push(`${file}: the map says that the ${crew === 'p' ? 'platform' : 'app'} crew leads here`);
+  if (m.about.length > 150)
+    warnings.push(`${file}: the first paragraph under "Why it matters" is too long for the page`);
   if (m.help.length > 2) warnings.push(`${file}: the crew that helps has more than two tasks`);
   if (!/^## .*houston/im.test(md))
     warnings.push(`${file}: no "Houston" section, so its link opens the notes at the top`);

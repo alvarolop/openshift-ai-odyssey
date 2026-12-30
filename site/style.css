@@ -276,6 +276,9 @@ main {
   height: 36px;
   flex: none;
 }
+.detail {
+  display: block;
+}
 .more {
   display: flex;
   gap: 4px 22px;
@@ -464,9 +467,9 @@ dialog header h2 {
 }
 
 /* small laptops: tighter, so a mission still fits without scrolling */
-@media (min-width: 901px) and (max-width: 1150px), (min-width: 901px) and (max-height: 660px) {
+@media (min-width: 901px) and (max-width: 1300px), (min-width: 901px) and (max-height: 660px) {
   .words {
-    gap: 7px;
+    gap: 11px;
     padding-block: 8px;
   }
   .words h1 {
@@ -488,9 +491,13 @@ dialog header h2 {
   .crew h2 {
     font-size: 17px;
   }
+  /* only the titles: the explanation is in the notes */
   .signs {
-    font-size: 14px;
-    line-height: 1.28;
+    font-size: 14.5px;
+    align-items: center;
+  }
+  .detail {
+    display: none;
   }
   .map {
     padding-top: 12px;
