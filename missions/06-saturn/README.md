@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-A notebook that works is not a process. MLOps makes the same result repeatable: the data, the code, the parameters and the model are recorded, and anybody can run it again. Training is one step of that loop. Many customers will never train a large model, but almost all of them need to know which version is in production and where it came from.
+A notebook that works is not yet a process. MLOps records the data, the code, the settings and the model, so anybody can repeat the result. Here you automate that path, from an experiment to a model in production.
 
 **Before you launch:** [Mercury](../01-mercury/README.md) is done and you have S3-compatible storage. A GPU helps with training, but the pipeline half runs on CPU.
 
@@ -19,18 +19,18 @@ A notebook that works is not a process. MLOps makes the same result repeatable: 
 
 ## Your challenge
 
-### Platform crew ⚙️
+### 💻 App crew leads
 
-1. Give the project a pipeline server, MLflow and a model registry.
-2. Enable Kubeflow Trainer and send its jobs to the batch queue from [Venus](../02-venus/README.md).
-3. Decide where artifacts live, and for how long.
+1. **Build a pipeline.** Turn a notebook into at least two automatic steps.
+2. **Compare two runs.** Change a setting, run it again and compare both in MLflow.
+3. **Register and deploy.** Save the better model in the registry and deploy it from there.
 
-### App crew 💻
+### ⚙️ Platform crew helps
 
-1. Turn a notebook into a pipeline with at least two steps.
-2. Run it twice with different parameters and compare the runs in MLflow.
-3. Register the better model and deploy it from the registry.
-4. Fine-tune a small model with a `TrainJob`. *(optional)*
+1. **Prepare the tools.** Give the project a pipeline server, MLflow and a model registry.
+2. **Queue the training jobs.** Enable Kubeflow Trainer and use the batch queue from Venus.
+
+**Going further:** fine-tune a small model with a `TrainJob`, and decide how long to keep the results.
 
 ### Together 🤝
 

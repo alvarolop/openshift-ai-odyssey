@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-One replica of a model is a demo. With several replicas, a plain load balancer sends each request anywhere, and every replica computes the same system prompt again. llm-d routes each request to the replica that already has part of the work done. The result is a faster answer with the same GPUs, and that is an easy argument to defend in front of a customer.
+One copy of a model is a demo; real users need several. Distributed inference with llm-d sends each request to the copy that already has part of the work done, so people get faster answers from the same GPUs.
 
 **Before you launch:** [Earth](../03-earth/README.md) is done. You need two replicas to see the effect. With one GPU or none, use the CPU example of the docs or two small models: you lose the speed, not the lesson.
 
@@ -19,17 +19,17 @@ One replica of a model is a demo. With several replicas, a plain load balancer s
 
 ## Your challenge
 
-### Platform crew ⚙️
+### ⚙️ Platform crew leads
 
-1. Prepare the gateway and the operators that llm-d needs.
-2. Deploy a model with two replicas and the scheduler.
-3. Decide how it scales: which signal, which limits, and how long a new replica takes to be useful.
+1. **Prepare the gateway.** Install what llm-d needs to receive and route the requests.
+2. **Run two copies of a model.** Deploy them behind one address, with the smart scheduler.
+3. **Decide when to grow.** Choose the signal that adds a new copy, and the limits.
 
-### App crew 💻
+### 💻 App crew helps
 
-1. Send many requests that share a long system prompt, and note the time to first token.
-2. Repeat with a different system prompt in every request. Explain the difference.
-3. Write down three targets that a chatbot user would notice.
+1. **Feel the difference.** Send many requests with the same long instructions, then with different ones. Which are faster?
+
+**Going further:** write down three speed targets that a chatbot user would notice.
 
 ### Together 🤝
 
@@ -37,7 +37,7 @@ Agree on an answer for this customer: *"Our chatbot is slow at ten in the mornin
 
 ## 📡 Telemetry
 
-**The question to answer:** why is it slow?
+**Measure it: Why is it slow?** Look at the waiting requests, the first token and the cache, in that order.
 
 | Signal | Where | What it tells you |
 |--------|-------|-------------------|

@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes, storage, network, identity and operators. When something fails on a later planet, the cause is often down here. Get a healthy cluster, and know how to tell that it is healthy.
+OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes, storage, network and users. When something fails later in the journey, the cause is often here. Start with a healthy cluster, and learn how to tell that it is healthy.
 
 **Before you launch:** install the `oc` CLI ([download](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.22/)).
 
@@ -62,17 +62,15 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 
 ## Your challenge
 
-### Platform crew ⚙️
+### ⚙️ Platform crew leads
 
-1. Install the cluster, or get `cluster-admin` access to one.
-2. Prove that it is healthy: nodes, cluster operators and a default storage class.
-3. Find out how much CPU and memory is free on the workers. You need that number on Mercury.
+1. **Get a cluster.** Install one on AWS, or ask for admin access to one that already exists.
+2. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
+3. **Measure the free space.** Find out how much CPU and memory is left. OpenShift AI will need it.
 
-### App crew 💻
+### 💻 App crew helps
 
-1. Log in with the web console and with `oc`.
-2. Create a project, deploy any small web application and open it through a Route.
-3. Delete its pod and watch what brings it back.
+1. **Deploy a small web app.** Open it in your browser, delete its pod and see what brings it back.
 
 ### Together 🤝
 

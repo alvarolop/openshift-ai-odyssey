@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-GPUs are the most expensive part of the platform, and the usual problem is not that there are too few: it is that one team holds them while another one waits. GPU as a Service means that people ask for a type of hardware and the platform decides who gets it, when, and who gives it back. Many customers start their OpenShift AI conversation right here.
+GPUs are the most expensive part of the platform. The usual problem is not that there are too few, but that one team holds them while another one waits. Here you learn to offer GPUs as a shared service: people ask for one, and the platform decides who goes first.
 
 **Before you launch:** [Mercury](../01-mercury/README.md) is done. For real GPUs, check your AWS quota first. Without quota, the [fake GPU operator](https://github.com/run-ai/fake-gpu-operator) lets you practise scheduling and quotas, but it cannot run a model.
 
@@ -19,17 +19,16 @@ GPUs are the most expensive part of the platform, and the usual problem is not t
 
 ## Your challenge
 
-### Platform crew ⚙️
+### ⚙️ Platform crew leads
 
-1. Add a GPU node and make its GPU available to workloads.
-2. Offer it through a hardware profile, so that nobody needs to know the node name.
-3. Create two queues that share the GPU: model serving owns it, and batch work borrows it while it is idle.
+1. **Add a GPU.** Bring in a GPU node and make its card available to workloads.
+2. **Offer it to users.** Create a hardware profile, so nobody has to know the node.
+3. **Share it with queues.** Model serving owns the GPU; batch jobs borrow it while it is idle.
 
-### App crew 💻
+### 💻 App crew helps
 
-1. Start a workload with the GPU profile and confirm that it sees the card.
-2. Fill the queue with batch work, then ask for the GPU for a model. Who wins, and what happens to the other one?
-3. Describe what a data scientist sees while waiting.
+1. **Run something on the GPU.** Pick the hardware profile and check that you can see the card.
+2. **Ask for too much.** Fill the queue. What does a person see while waiting?
 
 ### Together 🤝
 
@@ -37,7 +36,7 @@ Agree on an answer for this customer: *"We bought eight GPUs. Every team says it
 
 ## 📡 Telemetry
 
-**The question to answer:** are we using the GPUs we pay for?
+**Measure it: Are we using the GPUs we pay for?** Compare who has reserved a GPU with who is really using it.
 
 | Signal | Where | What it tells you |
 |--------|-------|-------------------|

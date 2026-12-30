@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-"It looks good to me" is not a release criterion. Evaluation turns an opinion into a number that you can compare, repeat and put in a pipeline. It decides whether a model goes out; the guardrails of [Ganymede](../05a-ganymede/README.md) protect it once it is out. You need both.
+“It looks good to me” is not a reason to release a model. Evaluation turns that opinion into a score that you can compare and repeat. It decides if a model is ready to go out; guardrails protect it afterwards.
 
 **Before you launch:** a model with an endpoint, and MLflow from [Saturn](../06-saturn/README.md).
 
@@ -19,16 +19,17 @@
 
 ## Your challenge
 
-### Platform crew ⚙️
+### 💻 App crew leads
 
-1. Deploy EvalHub and connect it to MLflow.
-2. Send evaluation jobs through Kueue, so that they never take a GPU away from a production model.
+1. **Compare two models.** Run the same small benchmark on both.
+2. **Write ten questions.** Use your own topic and expected answers. Does the same model win?
+3. **Run a safety scan.** Explain the worst result to somebody who is not technical.
 
-### App crew 💻
+### ⚙️ Platform crew helps
 
-1. Evaluate two models with the same small benchmark and compare them.
-2. Write ten questions of your own, with the answers you expect. Does the same model win?
-3. Run a safety scan, and explain the worst result to a person who is not technical.
+1. **Deploy EvalHub.** Connect it to MLflow, so every score is saved.
+
+**Going further:** send the evaluation jobs through Kueue, so that they never take a GPU away from a production model.
 
 ### Together 🤝
 

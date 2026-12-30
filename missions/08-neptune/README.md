@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-An agent that writes and runs code is a program that nobody reviewed, with your credentials. AgentOps is about running it anyway, safely: in a sandbox, with its own identity, with access only to what it needs, and with a record of every step. This is the newest part of the route and the one customers ask about most.
+An agent that writes and runs code is a program that nobody has reviewed, using your permissions. Here you let it work inside a sandbox: it reaches only what it needs, and every step is recorded. OpenShell is still a Technology Preview.
 
 > [!WARNING]
 > OpenShell is a **Technology Preview** in OpenShift AI 3.6: learn it and show it, but do not promise it for production. Running its sandboxes in Kata virtual machines is still experimental.
@@ -22,17 +22,18 @@ An agent that writes and runs code is a program that nobody reviewed, with your 
 
 ## Your challenge
 
-### Platform crew ⚙️
+### 💻 App crew leads
 
-1. Install OpenShell, with users who log in through your identity provider.
-2. Write a policy that allows the model and one website, and nothing else.
-3. Show where every allowed and denied action is recorded.
+1. **Run an agent in a sandbox.** Give a coding agent a small task and let it finish.
+2. **Try to break the rules.** Ask it for its API key, or to open a website that is not allowed.
+3. **Explain one decision.** Use its trace to tell the story of what it did.
 
-### App crew 💻
+### ⚙️ Platform crew helps
 
-1. Create a sandbox with a coding agent and give it a small task.
-2. Ask it to print its API key. What does it find?
-3. Ask it to download something from a website that is not allowed.
+1. **Install OpenShell.** Let users log in with your identity provider.
+2. **Write a strict policy.** Allow the model and one website, and nothing else.
+
+**Going further:** find where every allowed and denied action is recorded.
 
 ### Together 🤝
 
@@ -40,7 +41,7 @@ Agree on an answer for this customer: *"Our developers already run coding agents
 
 ## 📡 Telemetry
 
-**The question to answer:** what did the agent do, and why?
+**Measure it: What did the agent do, and why?** Follow its traces step by step, and check which actions were denied.
 
 | Signal | Where | What it tells you |
 |--------|-------|-------------------|

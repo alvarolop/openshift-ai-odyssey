@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-A chatbot answers. An agent does things: it searches your documents, calls your systems and decides the next step. That is where the value is, and also where the risk starts. This mission is about giving a model knowledge and tools through standard interfaces, so that you can change the model or the framework without starting again.
+A chatbot answers; an agent also does things. It searches your documents, calls your systems and decides the next step. Here you give a model knowledge and tools through standard interfaces, so you can change the model later without starting again.
 
 **Before you launch:** a model that supports tool calling, better if it is behind [Jupiter](../05-jupiter/README.md). A small model works, but it will choose the wrong tool more often.
 
@@ -19,17 +19,16 @@ A chatbot answers. An agent does things: it searches your documents, calls your 
 
 ## Your challenge
 
-### Platform crew ⚙️
+### 💻 App crew leads
 
-1. Enable OGX and the Gen AI Studio playground.
-2. Deploy an MCP server and publish it through the MCP gateway.
-3. Give two groups different tools from the same address.
+1. **Ask about your document.** Try the playground without it first, and then with it.
+2. **Add a tool.** Connect an MCP server and see when the model decides to use it.
+3. **Move the idea to code.** Build the same agent with OGX or a framework that you like.
 
-### App crew 💻
+### ⚙️ Platform crew helps
 
-1. In the playground, ask about a document of yours, first without RAG and then with it.
-2. Add an MCP tool and watch when the model decides to call it.
-3. Move the same idea to code: with OGX and the Responses API, or with a framework such as LangGraph.
+1. **Prepare the tools.** Enable OGX and the playground, and publish an MCP server through the MCP gateway.
+2. **Give each team its tools.** Two groups, one address, different tools.
 
 ### Together 🤝
 

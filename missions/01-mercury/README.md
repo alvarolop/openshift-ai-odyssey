@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-OpenShift AI is a set of components that you switch on one by one, and most of them rely on other operators. Knowing which piece depends on which is what separates a quick installation from a lost afternoon. The notebook at the end is not the goal: it is the engine test that proves dashboard, storage, images and permissions work together.
+OpenShift AI is a set of components that you switch on one by one, and most of them need other operators first. Here you install the platform, enable only the basics, and run a first notebook to prove that everything works together.
 
 **Before you launch:** the [Sun](../00-sun/README.md) is healthy. OpenShift AI with all its dependencies needs a good amount of free memory: `rhoai-gitops` asks for about 70 Gi on the workers.
 
@@ -19,17 +19,16 @@ OpenShift AI is a set of components that you switch on one by one, and most of t
 
 ## Your challenge
 
-### Platform crew ⚙️
+### ⚙️ Platform crew leads
 
-1. Install OpenShift AI 3.6. By hand teaches you more; with GitOps you finish sooner. Choose one and explain why.
-2. Enable only the dashboard, workbenches and model serving. You switch on the rest on the planet that needs it.
-3. Decide who is an OpenShift AI administrator and who is a user.
+1. **Install OpenShift AI.** By hand you learn more; with GitOps you finish sooner. Choose one.
+2. **Enable only the basics.** Dashboard, workbenches and model serving. Later missions switch on the rest.
+3. **Decide who does what.** Choose who is an administrator and who is a user.
 
-### App crew 💻
+### 💻 App crew helps
 
-1. Create the project `mission-control`. The next missions reuse it.
-2. Start a workbench, run a notebook and save it.
-3. Stop the workbench and start it again. What survived, and why?
+1. **Run your first notebook.** Create the project `mission-control` and start a workbench in it.
+2. **Restart the workbench.** What was saved, what was lost, and why?
 
 ### Together 🤝
 

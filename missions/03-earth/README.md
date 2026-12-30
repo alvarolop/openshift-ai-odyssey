@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-A model is worth nothing until an application can call it. This is where every customer conversation gets concrete: which model, on which hardware, at what cost. Earth is the planet with land and sea, and you can live on both: small models run on plain CPUs, large ones need a GPU. Knowing when each one is enough is the skill you take from here.
+A model is worth nothing until an application can call it. Small models run well on a normal CPU, and large ones need a GPU. Here you serve your first model, call it from an application, and learn when each type of hardware is enough.
 
 **Before you launch:** Mercury is done (OpenShift AI works). You need Venus only for the GPU half. Without a GPU, do the CPU half and move on.
 
@@ -22,17 +22,18 @@ A model is worth nothing until an application can call it. This is where every c
 
 Flying solo? Start with your own crew, then try the other one.
 
-### Platform crew ⚙️
+### ⚙️ Platform crew leads
 
-1. Find the serving runtimes that the platform installs. Which ones work without a GPU?
-2. Offer the app crew two hardware profiles: one for CPU and one for GPU.
-3. Decide how the model is exposed and who can call it. Show that a call without a token is rejected.
+1. **Explore the serving runtimes.** See which ones are installed, and which work without a GPU.
+2. **Offer two hardware profiles.** One for CPU and one for GPU, ready for the app crew.
+3. **Protect the model.** Decide who can call it. A call without a token must fail.
 
-### App crew 💻
+### 💻 App crew helps
 
-1. Deploy a small model on **CPU** and call it through its OpenAI-compatible API.
-2. Deploy a model on **GPU**. Name it `earth-model` in the project `mission-control`: later missions reuse it. No GPU? Give that name to the CPU one.
-3. Send the same prompt to both and compare the time to first token and the tokens per second.
+1. **Deploy and call a model.** Start with a small one on CPU, then try a GPU if you have it.
+2. **Compare the two.** Send the same prompt to both. Which one starts to answer first?
+
+**Going further:** keep one of the models running, for example as `earth-model` in the project `mission-control`. Later missions need a model to call.
 
 ### Together 🤝
 

@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-A model does what the prompt asks, including things that you never wanted. Guardrails check the request before it reaches the model, and the answer before it reaches the user. Applied at the gateway, one policy protects every application, and no developer has to remember to add it.
+A model does what the prompt asks, including things you never wanted. Guardrails check each question before it reaches the model, and each answer before it reaches the user. Set once at the gateway, they protect every application.
 
 **Before you launch:** [Jupiter](../05-jupiter/README.md) is done, because the policies attach to its tenants and subscriptions.
 
@@ -19,17 +19,16 @@ A model does what the prompt asks, including things that you never wanted. Guard
 
 ## Your challenge
 
-### Platform crew ⚙️
+### 💻 App crew leads
 
-1. Deploy NeMo Guardrails with one of the preconfigured policies.
-2. Block personal data for the whole tenant.
-3. Add prompt injection detection to a single subscription.
+1. **Write ten test prompts.** Five that must be blocked and five that must pass.
+2. **Count the mistakes.** Run them with and without guardrails. What got through?
+3. **Measure the delay.** Every check takes time. Would your users notice?
 
-### App crew 💻
+### ⚙️ Platform crew helps
 
-1. Write five prompts that must be blocked and five that must pass.
-2. Run them with and without guardrails. Count the misses and the false alarms.
-3. Measure the extra latency, and decide if your user would notice.
+1. **Deploy the guardrails.** Start with one of the policies that are ready to use.
+2. **Add two rules.** Block personal data for every team, and prompt injection for a single subscription.
 
 ### Together 🤝
 

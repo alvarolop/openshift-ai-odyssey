@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-There are hundreds of thousands of open models, and customers ask which one to use. Red Hat tests a selection of them on real hardware and publishes the numbers. Learning to choose from evidence, instead of from the latest headline, is worth more than knowing any single model.
+There are thousands of open models, and everybody asks which one to use. Red Hat tests a selection on real hardware and publishes the results. Here you learn to choose with evidence instead of headlines.
 
 **Before you launch:** [Earth](../03-earth/README.md) is done and you have a real GPU. `gpt-oss-20b` runs on a single NVIDIA L4 with the configuration in `rhoai-serving`.
 
@@ -18,17 +18,16 @@ There are hundreds of thousands of open models, and customers ask which one to u
 
 ## Your challenge
 
-### Platform crew ⚙️
+### ⚙️ Platform crew leads
 
-1. Enable the model catalog.
-2. Choose hardware for a chatbot with 5 requests per second, using only the *Performance insights* tab.
-3. Compare the published runtime command with the one you would have written.
+1. **Open the model catalog.** Enable it and find the models that Red Hat has validated.
+2. **Size the hardware.** Choose a GPU for a chatbot, using only the published numbers.
+3. **Check the numbers.** Is your own deployment as fast as the catalog says?
 
-### App crew 💻
+### 💻 App crew helps
 
-1. Shortlist three models for one use case, and write down why the others are out.
-2. Deploy the winner. `gpt-oss-20b` is a good default.
-3. Save five prompts with their answers. You can reuse them on [Titan](../06a-titan/README.md).
+1. **Choose and deploy one.** Shortlist three for your use case, deploy the best and write down why the others are out.
+2. **Save five test prompts.** Keep the answers too: they are useful again on Titan.
 
 ### Together 🤝
 

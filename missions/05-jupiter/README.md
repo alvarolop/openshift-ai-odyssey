@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-Once a company has two models and three teams, it needs answers: who can use which model, how much, and who pays. Models as a Service puts one gateway in front of all the models, your own and external ones. Teams get an API key in minutes and the platform keeps control. For the app crew, this is where the cluster disappears and only an API remains.
+With several models and several teams, somebody has to decide who can use what, and how much. Models as a Service puts one door in front of every model. Teams get a key in minutes, and the platform keeps control of access and consumption.
 
 **Before you launch:** at least one model works ([Earth](../03-earth/README.md) or [Mars](../04-mars/README.md)).
 
@@ -19,17 +19,18 @@ Once a company has two models and three teams, it needs answers: who can use whi
 
 ## Your challenge
 
-### Platform crew ⚙️
+### 💻 App crew leads
 
-1. Enable Models as a Service and publish one model.
-2. Create two subscriptions for two teams, with different limits.
-3. Add an external model behind the same gateway. *(optional, needs a key from a provider)*
+1. **Get your own API key.** Create it yourself and call a model from your code.
+2. **Reach your limit.** See what happens then, and decide how a good application reacts.
+3. **Connect a tool you use.** For example, a chat interface or a coding assistant.
 
-### App crew 💻
+### ⚙️ Platform crew helps
 
-1. Create your own API key and call the model from code, with any OpenAI client.
-2. Reach your limit. What should a good application do then?
-3. Connect a tool that you already use, such as a chat interface or a coding assistant.
+1. **Publish a model.** Enable Models as a Service and put one of your models behind it.
+2. **Create two subscriptions.** Give two teams the same model with different limits.
+
+**Going further:** add an external model behind the same gateway. You need a key from a provider.
 
 ### Together 🤝
 
@@ -37,7 +38,7 @@ Agree on an answer for this customer: *"Every department pays for its own AI pro
 
 ## 📡 Telemetry
 
-**The question to answer:** who consumes, and how much?
+**Measure it: Who consumes, and how much?** Look at the tokens used by each team and the requests over the limit.
 
 | Signal | Where | What it tells you |
 |--------|-------|-------------------|
