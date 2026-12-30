@@ -39,6 +39,23 @@ npx playwright install chromium firefox
 npx playwright test --project=chromium --project=firefox --project=phone
 ```
 
+## How the code is organized
+
+Plain HTML, CSS and JavaScript modules: no framework and no build. The browser runs the same files that you see here.
+
+| File in `site/` | What it does |
+|-----------------|--------------|
+| `app.js` | Starts the site, moves between pages and reacts to clicks and keys |
+| `missions.js` | The list of stops, and the reader that takes the text from each README |
+| `map-page.js`, `mission-page.js`, `notes.js` | The map, the page of a mission and the notes window |
+| `progress.js` | The finished tasks, saved in the browser |
+| `art.js` | The drawings |
+| `dom.js` | Small helpers for HTML and links |
+| `style.css` | Colors, sizes and the phone version |
+| `marked.esm.js` | [marked](https://marked.js.org), the only library: it reads Markdown. Do not edit it |
+
+After you change code, run `npm run format`.
+
 ## Add or remove a stop
 
 Change the list in `site/missions.js` (name on the map, color and position). A new stop also needs its drawing in `site/art.js`.

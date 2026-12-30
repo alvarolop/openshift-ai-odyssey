@@ -2,6 +2,7 @@
 import {marked, Parser} from './marked.esm.js';
 
 // label: short name on the map. map: x, y and radius on the wide map. orbits: an optional moon of that planet.
+// prettier-ignore
 export const STOPS = [
   {id: 'sun',      dir: '00-sun',       label: ['OpenShift', 'cluster'],       color: '#ffe7a3', map: [84, 300, 104]},
   {id: 'mercury',  dir: '01-mercury',   label: ['OpenShift AI', 'ready'],      color: '#ece6e1', map: [262, 300, 31]},
@@ -17,47 +18,92 @@ export const STOPS = [
   {id: 'neptune',  dir: '08-neptune',   label: ['AgentOps', 'OpenShell'],      color: '#cfdcff', map: [1386, 300, 45]},
 ];
 export const FIRST_OUTER = 'jupiter'; // from here on, the app crew leads
+export const CREWS = {p: 'Platform crew', a: 'App crew'};
 
-const html = tokens => Parser.parseInline(tokens).trim();
+const toHtml = tokens => Parser.parseInline(tokens).trim();
+const withoutDot = text => text.replace(/\.$/, '');
+const capitalize = text => text[0].toUpperCase() + text.slice(1);
+
+const TITLE = /^\P{L}*(?:(Mission \d+) · )?([^:]+): (.+?)(?:\s*\*\(.*)?$/u; // 🟠 Mission 2 · Venus: GPU as a Service
+
+// The heading that matches, and the first block of that type before the next heading.
+function findUnder(blocks, heading, type) {
+  const start = blocks.findIndex(block => block.type === 'heading' && heading.test(block.text));
+  if (start < 0) return {};
+  const rest = blocks.slice(start + 1);
+  const end = rest.findIndex(block => block.type === 'heading');
+  const section = end < 0 ? rest : rest.slice(0, end);
+  return {heading: blocks[start].text, block: section.find(block => block.type === type)};
+}
+
+function readTask(stop, item, problems) {
+  const words = item.tokens.find(token => token.tokens)?.tokens || [];
+  if (words[0]?.type !== 'strong') {
+    problems.push(`write the task as "1. **Title.** Explanation": ${item.text}`);
+    return {key: `${stop.id}: ${withoutDot(item.text)}`, title: toHtml(words), text: ''};
+  }
+  const [title, ...explanation] = words;
+  return {
+    key: `${stop.id}: ${withoutDot(title.text)}`, // the progress is saved with this key
+    title: withoutDot(toHtml(title.tokens)),
+    text: toHtml(explanation),
+  };
+}
+
+function readTasks(stop, blocks, heading, problems) {
+  const {heading: found, block: list} = findUnder(blocks, heading, 'list');
+  if (!list) problems.push(`no list of tasks under a heading like "### ⚙️ Platform ${heading.source}"`);
+  return {
+    crew: /app crew/i.test(found) ? 'a' : 'p',
+    tasks: (list?.items || []).map(item => readTask(stop, item, problems)),
+  };
+}
+
+function readMeasure(blocks, problems) {
+  const line = blocks.find(
+    block =>
+      block.type === 'paragraph' && block.tokens[0]?.type === 'strong' && /^measure it:/i.test(block.tokens[0].text),
+  );
+  if (line) {
+    const [question, ...explanation] = line.tokens;
+    return {question: toHtml(question.tokens).replace(/^measure it:\s*/i, ''), text: toHtml(explanation)};
+  }
+  if (blocks.some(block => block.type === 'heading' && /telemetry/i.test(block.text))) {
+    problems.push('the Telemetry section needs a line like "**Measure it: Question?** What to look at."');
+  }
+}
 
 // Never throws: what is missing goes to `problems`, so one bad README cannot break the other missions.
 // tests/check.mjs stops the publication when there is any problem.
 export function readMission(stop, md) {
-  const problems = [], blocks = marked.lexer(md);
-  // the first block of a type between the heading that matches and the next heading
-  const under = (heading, type) => {
-    const start = blocks.findIndex(b => b.type === 'heading' && heading.test(b.text));
-    if (start < 0) return {};
-    const size = blocks.slice(start + 1).findIndex(b => b.type === 'heading');
-    return {heading: blocks[start].text, block: blocks.slice(start + 1, size < 0 ? undefined : start + 1 + size).find(b => b.type === type)};
-  };
-  const tasks = heading => {
-    const found = under(heading, 'list');
-    if (!found.block) problems.push(`no list of tasks under a heading like "### ⚙️ Platform ${heading.source}"`);
-    return {crew: /app crew/i.test(found.heading) ? 'a' : 'p', list: (found.block?.items || []).map(item => {
-      const words = item.tokens.find(t => t.tokens)?.tokens || [], bold = words[0]?.type === 'strong';
-      if (!bold) problems.push(`write the task as "1. **Title.** Explanation": ${item.text}`);
-      const title = (bold ? words[0].text : item.text).replace(/\.$/, '');
-      return {key: `${stop.id}: ${title}`, title: bold ? html(words[0].tokens).replace(/\.$/, '') : html(words), text: bold ? html(words.slice(1)) : ''};
-    })};
-  };
+  const problems = [];
+  const blocks = marked.lexer(md);
 
-  const title = blocks.find(b => b.type === 'heading' && b.depth === 1)?.text.match(/^\P{L}*(?:(Mission \d+) · )?([^:]+): (.+?)(?:\s*\*\(.*)?$/u);
+  const title = blocks.find(block => block.type === 'heading' && block.depth === 1)?.text.match(TITLE);
   if (!title) problems.push('the title must look like "# 🟠 Mission 2 · Venus: GPU as a Service"');
-  const topic = title?.[3] || stop.label.join(' ');
-  const about = under(/^why it matters/i, 'paragraph').block;
-  if (!about) problems.push('no text under "## Why it matters"');
-  const lead = tasks(/crew leads/i), help = tasks(/crew helps/i);
-  const keys = [...lead.list, ...help.list].map(t => t.key);
-  if (new Set(keys).size < keys.length) problems.push('two tasks have the same title');
-  const measure = blocks.find(b => b.type === 'paragraph' && b.tokens[0]?.type === 'strong' && /^measure it:/i.test(b.tokens[0].text));
-  if (!measure && blocks.some(b => b.type === 'heading' && /telemetry/i.test(b.text))) problems.push('the Telemetry section needs a line like "**Measure it: Question?** What to look at."');
+  const [, chapter, name, topic] = title || [];
 
-  return {...stop, md, problems,
-    chapter: title?.[1] || (stop.orbits ? 'Optional' : 'Start'),
-    name: title?.[2] || stop.id[0].toUpperCase() + stop.id.slice(1),
-    topic: topic[0].toUpperCase() + topic.slice(1),
-    about: about ? html(about.tokens) : 'The text of this mission could not be read here. Open the full notes on GitHub.',
-    crew: lead.crew, lead: lead.list, help: help.list,
-    measure: measure && {question: html(measure.tokens[0].tokens).replace(/^measure it:\s*/i, ''), text: html(measure.tokens.slice(1))}};
+  const about = findUnder(blocks, /^why it matters/i, 'paragraph').block;
+  if (!about) problems.push('no text under "## Why it matters"');
+
+  const lead = readTasks(stop, blocks, /crew leads/i, problems);
+  const help = readTasks(stop, blocks, /crew helps/i, problems);
+  const keys = [...lead.tasks, ...help.tasks].map(task => task.key);
+  if (new Set(keys).size < keys.length) problems.push('two tasks have the same title');
+
+  return {
+    ...stop,
+    md,
+    problems,
+    chapter: chapter || (stop.orbits ? 'Optional' : 'Start'),
+    name: name || capitalize(stop.id),
+    topic: capitalize(topic || stop.label.join(' ')),
+    about: about
+      ? toHtml(about.tokens)
+      : 'The text of this mission could not be read here. Open the full notes on GitHub.',
+    crew: lead.crew,
+    lead: lead.tasks,
+    help: help.tasks,
+    measure: readMeasure(blocks, problems),
+  };
 }

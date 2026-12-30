@@ -4,10 +4,18 @@
   "description": "Only for the checks of the site. The site itself needs no build.",
   "type": "module",
   "scripts": {
-    "test": "node tests/check.mjs && playwright test"
+    "test": "node tests/check.mjs && playwright test",
+    "format": "prettier --write index.html site tests playwright.config.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "printWidth": 120,
+    "singleQuote": true,
+    "bracketSpacing": false,
+    "arrowParens": "avoid"
   }
 }

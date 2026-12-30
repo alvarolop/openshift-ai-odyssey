@@ -8,18 +8,23 @@ const test = base.extend({
   page: async ({page, baseURL, allowed}, use) => {
     const bad = [];
     page.on('pageerror', e => bad.push(e.message));
-    page.on('console', m => { if (m.type() === 'error') bad.push(m.text()); });
-    page.on('request', r => { if (!r.url().startsWith(baseURL) && !r.url().startsWith('data:')) bad.push(`outside request: ${r.url()}`); });
+    page.on('console', m => {
+      if (m.type() === 'error') bad.push(m.text());
+    });
+    page.on('request', r => {
+      if (!r.url().startsWith(baseURL) && !r.url().startsWith('data:')) bad.push(`outside request: ${r.url()}`);
+    });
     await use(page);
     expect(bad.filter(b => !allowed.test(b))).toEqual([]);
   },
 });
 const isPhone = page => page.viewportSize().width <= 900;
 const map = page => page.locator('.map svg:visible').first();
-const change = (page, dir, fn) => page.route(`**/missions/${dir}/README.md`, async r => {
-  const response = await r.fetch();
-  await r.fulfill({response, body: fn(await response.text())});
-});
+const change = (page, dir, fn) =>
+  page.route(`**/missions/${dir}/README.md`, async r => {
+    const response = await r.fetch();
+    await r.fulfill({response, body: fn(await response.text())});
+  });
 
 test('the map shows every stop and opens it', async ({page}) => {
   await page.goto('./');
@@ -51,17 +56,35 @@ test('every mission shows its tasks, its notes and Houston', async ({page}) => {
 
 test('nothing is wider than the screen, and long missions give a warning', async ({page}) => {
   await page.goto('./');
-  const sizes = isPhone(page) ? [[360, 740], [412, 915], [768, 1024]] : [[1024, 681], [1280, 600], [1366, 681], [1920, 950], [2560, 1300]];
+  const sizes = isPhone(page)
+    ? [
+        [360, 740],
+        [412, 915],
+        [768, 1024],
+      ]
+    : [
+        [1024, 681],
+        [1280, 600],
+        [1366, 681],
+        [1920, 950],
+        [2560, 1300],
+      ];
   for (const [width, height] of sizes) {
     await page.setViewportSize({width, height});
     for (const id of ['map', ...STOPS.map(s => s.id)]) {
       await page.goto(`./#${id}`);
       await expect(page.locator('#strip [aria-current]')).toHaveAttribute('href', `#${id}`);
-      const [x, y] = await page.evaluate(() => { const m = document.getElementById('main'); return [document.documentElement.scrollWidth - innerWidth, m.scrollHeight - m.clientHeight]; });
+      const [x, y] = await page.evaluate(() => {
+        const m = document.getElementById('main');
+        return [document.documentElement.scrollWidth - innerWidth, m.scrollHeight - m.clientHeight];
+      });
       expect(x, `${id} at ${width}`).toBeLessThanOrEqual(0);
       const cut = await page.locator('.words').evaluateAll(w => w.some(e => e.scrollWidth > e.clientWidth + 1));
       expect(cut, `${id}: text is cut at ${width}`).toBe(false);
-      if (y > 0 && width > 900) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'warning: '}${id} needs ${y} px of scroll at ${width}x${height}`);
+      if (y > 0 && width > 900)
+        console.log(
+          `${process.env.GITHUB_ACTIONS ? '::warning::' : 'warning: '}${id} needs ${y} px of scroll at ${width}x${height}`,
+        );
     }
   }
 });
@@ -85,6 +108,12 @@ test('progress fills the map, survives a reload and can be erased', async ({page
   await expect(page.locator('.start')).toHaveText('Start: Sun');
 });
 
+test('a renamed task does not count as progress', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('openshift-ai-odyssey', '["sun: An old title"]'));
+  await page.goto('./');
+  await expect(page.locator('.start')).toHaveText('Start: Sun');
+});
+
 test('the whole journey can be completed', async ({page}) => {
   test.setTimeout(90_000);
   await page.goto('./');
@@ -92,7 +121,7 @@ test('the whole journey can be completed', async ({page}) => {
     await page.goto(`./#${id}`);
     await expect(page.locator('#strip [aria-current]')).toHaveAttribute('href', `#${id}`);
     const boxes = page.locator('.crew input');
-    for (let i = 0; i < await boxes.count(); i++) await boxes.nth(i).check();
+    for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).check();
   }
   await page.goto('./#map');
   await expect(page.getByText('Journey complete')).toBeVisible();
@@ -119,7 +148,10 @@ test('buttons, keys, Back and odd addresses', async ({page}) => {
   await expect(page.locator('#next')).toBeDisabled();
   for (const odd of ['constructor', 'nothing/notes', '%', 'venus/<b>']) {
     await page.goto(`./#${odd}`);
-    await expect(page.getByRole('heading', {level: 1})).toHaveText(odd.startsWith('venus') ? 'GPU as a Service' : 'OpenShift AI Odyssey', {includeHidden: true});
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(
+      odd.startsWith('venus') ? 'GPU as a Service' : 'OpenShift AI Odyssey',
+      {includeHidden: true},
+    );
   }
 });
 
@@ -143,23 +175,31 @@ test('one bad README does not break the rest', async ({page}) => {
 });
 
 test.describe('with a hostile README', () => {
-test.use({allowed: /content.security.policy|inline event handler/i});
-test('new, longer and stranger text works', async ({page}) => {
-  await change(page, '01-mercury', md => md
-    .replace(/(crew leads\n\n)/, `$11. **A <new> "task" & more.** With \`code\`, [a link](../02-venus/README.md) and ${'many words '.repeat(30)}\n   and a second line.\n1. **${'x'.repeat(90)}.** Fine.\n`)
-    .replace(/$/, '\n## New section\n\n[Here](#done-when) <img src=x onerror="document.title=\'hacked\'"><script>document.title="hacked"</script>\n'));
-  await page.route('**/missions/01-mercury/x', r => r.fulfill({contentType: 'image/svg+xml', body: 'broken'}));
-  await page.goto('./#mercury');
-  await expect(page.locator('.lead input')).toHaveCount(5);
-  await page.locator('.lead input').first().check();
-  await expect(page.locator('.lead input').first()).toBeChecked();
-  await expect(page.locator('.lead a')).toHaveAttribute('href', '#venus');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await page.goto('./#mercury/notes');
-  await expect(page.locator('#text h2', {hasText: 'New section'})).toBeAttached();
-  await expect.poll(() => page.locator('#text img').evaluate(i => i.complete)).toBe(true);
-  await expect(page).not.toHaveTitle('hacked');
-});
+  test.use({allowed: /content.security.policy|inline event handler/i});
+  test('new, longer and stranger text works', async ({page}) => {
+    await change(page, '01-mercury', md =>
+      md
+        .replace(
+          /(crew leads\n\n)/,
+          `$11. **A <new> "task" & more.** With \`code\`, [a link](../02-venus/README.md) and ${'many words '.repeat(30)}\n   and a second line.\n1. **${'x'.repeat(90)}.** Fine.\n`,
+        )
+        .replace(
+          /$/,
+          '\n## New section\n\n[Here](#done-when) <img src=x onerror="document.title=\'hacked\'"><script>document.title="hacked"</script>\n',
+        ),
+    );
+    await page.route('**/missions/01-mercury/x', r => r.fulfill({contentType: 'image/svg+xml', body: 'broken'}));
+    await page.goto('./#mercury');
+    await expect(page.locator('.lead input')).toHaveCount(5);
+    await page.locator('.lead input').first().check();
+    await expect(page.locator('.lead input').first()).toBeChecked();
+    await expect(page.locator('.lead a')).toHaveAttribute('href', '#venus');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.goto('./#mercury/notes');
+    await expect(page.locator('#text h2', {hasText: 'New section'})).toBeAttached();
+    await expect.poll(() => page.locator('#text img').evaluate(i => i.complete)).toBe(true);
+    await expect(page).not.toHaveTitle('hacked');
+  });
 });
 
 // skip-link is off: it takes our #venus addresses for links to a part of the page
