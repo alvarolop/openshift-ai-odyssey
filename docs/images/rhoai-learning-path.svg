@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
+<title id="title">Red Hat OpenShift AI Odyssey learning path</title>
+<desc id="desc">A route through the solar system. Sun: launch the platform. Inner system, led by the platform crew: Mercury, team workspace; Venus, GPU power-up; Earth, serve models on CPU or GPU, with an optional Moon mission, scale with llm-d; Mars, share GPUs with Kueue. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service; Saturn, experiment and train, with an optional Titan mission, evaluate and guardrail; Uranus, agents and tools; Neptune, secure agents. Beyond it, Deep Space bonus topics.</desc>
+<!-- Edit by hand or in Inkscape or Figma. Every stop is a named group; its position is the translate() of the group. -->
+<style>
+  text { font-family: "Red Hat Display", "Red Hat Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #fff; text-anchor: middle; }
+  .name { font-size: 21px; font-weight: 700; letter-spacing: 2.5px; }
+  .topic { font-size: 25px; font-weight: 700; }
+  .inner .name { fill: #ffc078; }
+  .outer .name { fill: #a5c8ff; }
+  .optional { font-size: 17px; font-weight: 600; fill: #c9cce6; }
+  .zone { font-size: 25px; font-weight: 700; letter-spacing: 1px; text-anchor: start; }
+</style>
+<defs>
+  <linearGradient id="space" x1="0" x2="1" y2=".35"><stop stop-color="#2b1420"/><stop offset=".38" stop-color="#14122b"/><stop offset=".7" stop-color="#111a3d"/><stop offset="1" stop-color="#2a1650"/></linearGradient>
+  <radialGradient id="sunGlow"><stop offset=".3" stop-color="#ff9d2e" stop-opacity=".75"/><stop offset=".6" stop-color="#f2621f" stop-opacity=".25"/><stop offset="1" stop-color="#f2621f" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunFill" cx=".6" cy=".35"><stop stop-color="#ffe08a"/><stop offset=".6" stop-color="#ffb52e"/><stop offset="1" stop-color="#f77f1b"/></radialGradient>
+  <linearGradient id="route" gradientUnits="userSpaceOnUse" x1="200" x2="1760" y1="0" y2="0"><stop stop-color="#ffb52e"/><stop offset=".5" stop-color="#ee4b4b"/><stop offset="1" stop-color="#9a8cff"/></linearGradient>
+  <radialGradient id="shade" cx=".3" cy=".28" r=".85"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#05061a" stop-opacity=".62"/></radialGradient>
+  <clipPath id="clip-mercury"><circle r="36"/></clipPath>
+  <clipPath id="clip-venus"><circle r="50"/></clipPath>
+  <clipPath id="clip-earth"><circle r="62"/></clipPath>
+  <clipPath id="clip-mars"><circle r="43"/></clipPath>
+  <clipPath id="clip-jupiter"><circle r="84"/></clipPath>
+  <clipPath id="clip-saturn"><circle r="62"/></clipPath>
+  <clipPath id="clip-uranus"><circle r="52"/></clipPath>
+  <clipPath id="clip-neptune"><circle r="50"/></clipPath>
+  <symbol id="astronaut" viewBox="0 0 100 130" overflow="visible">
+    <rect x="22" y="48" width="56" height="46" rx="12" fill="#8f0000"/>
+    <path d="M34 88 28 118M64 88l10 27" stroke="#c00" stroke-width="17" stroke-linecap="round"/>
+    <path d="M32 60 12 78M68 60l24-16" stroke="#e00" stroke-width="14" stroke-linecap="round"/>
+    <rect x="30" y="48" width="40" height="48" rx="14" fill="#e00"/>
+    <rect x="40" y="66" width="20" height="13" rx="3" fill="#ffd9d9"/>
+    <circle cx="50" cy="28" r="26" fill="#e00"/>
+    <rect x="31" y="14" width="40" height="28" rx="14" fill="#151a3a"/>
+    <path d="M38 24q4-6 12-6" stroke="#9fc4ff" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+</defs>
+
+<rect id="background" width="1800" height="980" rx="28" fill="url(#space)"/>
+<g id="stars" fill="#fff">
+  <circle cx="1329" cy="134" r="1" opacity="0.6"/>
+  <circle cx="521" cy="248" r="1.3" opacity="0.25"/>
+  <circle cx="1405" cy="778" r="1" opacity="0.8"/>
+  <circle cx="85" cy="50" r="1" opacity="0.4"/>
+  <circle cx="496" cy="537" r="1" opacity="0.4"/>
+  <circle cx="1456" cy="578" r="2.4" opacity="0.4"/>
+  <circle cx="939" cy="623" r="1.8" opacity="0.25"/>
+  <circle cx="1574" cy="845" r="1.3" opacity="0.8"/>
+  <circle cx="338" cy="240" r="1.8" opacity="0.25"/>
+  <circle cx="209" cy="409" r="1" opacity="0.6"/>
+  <circle cx="1755" cy="372" r="1.8" opacity="0.25"/>
+  <circle cx="1514" cy="490" r="1" opacity="0.8"/>
+  <circle cx="760" cy="611" r="1.3" opacity="0.25"/>
+  <circle cx="486" cy="811" r="1.8" opacity="0.25"/>
+  <circle cx="1771" cy="258" r="1" opacity="0.8"/>
+  <circle cx="589" cy="484" r="1.8" opacity="0.4"/>
+  <circle cx="1113" cy="766" r="1.3" opacity="0.4"/>
+  <circle cx="966" cy="408" r="1.8" opacity="0.4"/>
+  <circle cx="1422" cy="352" r="1" opacity="0.4"/>
+  <circle cx="1703" cy="52" r="1.8" opacity="0.8"/>
+  <circle cx="1490" cy="342" r="1.3" opacity="0.8"/>
+  <circle cx="1336" cy="489" r="1.3" opacity="0.6"/>
+  <circle cx="305" cy="272" r="1.8" opacity="0.8"/>
+  <circle cx="1215" cy="428" r="1.8" opacity="0.4"/>
+  <circle cx="303" cy="541" r="2.4" opacity="0.25"/>
+  <circle cx="1567" cy="68" r="1" opacity="0.4"/>
+  <circle cx="1305" cy="183" r="2.4" opacity="0.25"/>
+  <circle cx="808" cy="410" r="2.4" opacity="0.6"/>
+  <circle cx="1496" cy="137" r="1.8" opacity="0.6"/>
+  <circle cx="248" cy="320" r="2.4" opacity="0.4"/>
+  <circle cx="1493" cy="289" r="1.3" opacity="0.25"/>
+  <circle cx="427" cy="176" r="1.8" opacity="0.4"/>
+  <circle cx="1124" cy="817" r="1" opacity="0.6"/>
+  <circle cx="249" cy="391" r="1.8" opacity="0.4"/>
+  <circle cx="138" cy="266" r="1" opacity="0.25"/>
+  <circle cx="1518" cy="517" r="1" opacity="0.4"/>
+  <circle cx="993" cy="582" r="1.3" opacity="0.6"/>
+  <circle cx="1262" cy="453" r="1.3" opacity="0.4"/>
+  <circle cx="1480" cy="339" r="2.4" opacity="0.6"/>
+  <circle cx="1079" cy="482" r="1" opacity="0.4"/>
+  <circle cx="480" cy="85" r="1.8" opacity="0.25"/>
+  <circle cx="1224" cy="587" r="1.3" opacity="0.4"/>
+  <circle cx="34" cy="92" r="1" opacity="0.4"/>
+  <circle cx="1072" cy="263" r="1.8" opacity="0.8"/>
+  <circle cx="458" cy="572" r="1.3" opacity="0.8"/>
+  <circle cx="517" cy="823" r="2.4" opacity="0.8"/>
+  <circle cx="409" cy="116" r="1" opacity="0.8"/>
+  <circle cx="745" cy="453" r="2.4" opacity="0.8"/>
+  <circle cx="1513" cy="75" r="1" opacity="0.25"/>
+  <circle cx="844" cy="765" r="1.8" opacity="0.25"/>
+  <circle cx="529" cy="216" r="1.3" opacity="0.8"/>
+  <circle cx="307" cy="452" r="1.3" opacity="0.6"/>
+  <circle cx="967" cy="275" r="1" opacity="0.8"/>
+  <circle cx="1773" cy="583" r="1" opacity="0.25"/>
+  <circle cx="1355" cy="573" r="1" opacity="0.25"/>
+  <circle cx="504" cy="190" r="2.4" opacity="0.8"/>
+  <circle cx="1005" cy="238" r="2.4" opacity="0.25"/>
+  <circle cx="357" cy="408" r="1" opacity="0.8"/>
+  <circle cx="563" cy="822" r="2.4" opacity="0.6"/>
+  <circle cx="1516" cy="822" r="2.4" opacity="0.4"/>
+  <circle cx="408" cy="323" r="1.3" opacity="0.25"/>
+  <circle cx="1206" cy="773" r="1" opacity="0.6"/>
+  <circle cx="137" cy="71" r="2.4" opacity="0.4"/>
+  <circle cx="400" cy="90" r="1" opacity="0.4"/>
+  <circle cx="846" cy="142" r="1.3" opacity="0.25"/>
+  <circle cx="1215" cy="598" r="1.8" opacity="0.6"/>
+  <circle cx="1486" cy="341" r="1.3" opacity="0.6"/>
+  <circle cx="830" cy="154" r="1.8" opacity="0.8"/>
+  <circle cx="667" cy="789" r="1" opacity="0.25"/>
+  <circle cx="456" cy="538" r="1.8" opacity="0.4"/>
+  <circle cx="520" cy="398" r="1.8" opacity="0.4"/>
+  <circle cx="1387" cy="856" r="1.8" opacity="0.25"/>
+  <circle cx="295" cy="290" r="1" opacity="0.25"/>
+  <circle cx="1540" cy="586" r="1.3" opacity="0.6"/>
+  <circle cx="597" cy="639" r="1.3" opacity="0.6"/>
+  <circle cx="560" cy="537" r="2.4" opacity="0.6"/>
+  <circle cx="1752" cy="72" r="1" opacity="0.8"/>
+  <circle cx="1718" cy="303" r="1" opacity="0.25"/>
+  <circle cx="703" cy="809" r="1.3" opacity="0.6"/>
+  <circle cx="350" cy="779" r="2.4" opacity="0.8"/>
+  <circle cx="249" cy="97" r="1.3" opacity="0.25"/>
+  <circle cx="1729" cy="398" r="1.3" opacity="0.8"/>
+  <circle cx="281" cy="62" r="1.8" opacity="0.6"/>
+  <circle cx="752" cy="235" r="1.3" opacity="0.25"/>
+  <circle cx="744" cy="818" r="2.4" opacity="0.4"/>
+  <circle cx="352" cy="839" r="1.3" opacity="0.8"/>
+  <circle cx="1528" cy="360" r="2.4" opacity="0.4"/>
+  <circle cx="566" cy="183" r="1" opacity="0.8"/>
+  <circle cx="983" cy="247" r="1.3" opacity="0.8"/>
+  <circle cx="1700" cy="834" r="1.3" opacity="0.4"/>
+  <circle cx="415" cy="428" r="1.8" opacity="0.6"/>
+  <circle cx="1333" cy="541" r="2.4" opacity="0.6"/>
+  <circle cx="76" cy="138" r="1.8" opacity="0.4"/>
+  <circle cx="1209" cy="291" r="1" opacity="0.25"/>
+  <circle cx="1241" cy="464" r="1.8" opacity="0.6"/>
+  <circle cx="913" cy="640" r="1" opacity="0.8"/>
+  <circle cx="1200" cy="214" r="1.8" opacity="0.25"/>
+  <circle cx="1471" cy="466" r="1" opacity="0.4"/>
+  <circle cx="765" cy="461" r="1" opacity="0.6"/>
+  <circle cx="275" cy="757" r="1.8" opacity="0.6"/>
+  <circle cx="1385" cy="438" r="1.8" opacity="0.8"/>
+  <circle cx="1155" cy="150" r="1.3" opacity="0.8"/>
+  <circle cx="1381" cy="408" r="1.3" opacity="0.6"/>
+  <circle cx="851" cy="581" r="1" opacity="0.6"/>
+  <circle cx="607" cy="235" r="2.4" opacity="0.6"/>
+  <circle cx="972" cy="472" r="2.4" opacity="0.4"/>
+  <circle cx="1066" cy="504" r="1.3" opacity="0.25"/>
+  <circle cx="601" cy="547" r="1.8" opacity="0.25"/>
+  <circle cx="1696" cy="789" r="1.3" opacity="0.6"/>
+  <circle cx="480" cy="845" r="1.3" opacity="0.4"/>
+</g>
+<g id="orbits" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2">
+  <circle cx="-30" cy="520" r="336"/>
+  <circle cx="-30" cy="520" r="511"/>
+  <circle cx="-30" cy="520" r="705"/>
+  <circle cx="-30" cy="520" r="896"/>
+  <circle cx="-30" cy="520" r="1135"/>
+  <circle cx="-30" cy="520" r="1343"/>
+  <circle cx="-30" cy="520" r="1542"/>
+  <circle cx="-30" cy="520" r="1728"/>
+</g>
+<g id="sun">
+  <circle cx="-30" cy="520" r="400" fill="url(#sunGlow)"/>
+  <circle cx="-30" cy="520" r="212" fill="url(#sunFill)"/>
+</g>
+<path id="route" d="M182 520C243 520 243 545 305 545C392 545 392 490 480 490C577 490 577 540 675 540C770 540 770 490 865 490C985 490 985 530 1105 530C1208 530 1208 480 1312 480C1412 480 1412 535 1512 535C1605 535 1605 485 1698 485q40 0 72-34" fill="none" stroke="url(#route)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 15"/>
+<g id="asteroid-belt" fill="#a79c9a">
+  <path transform="translate(947 215) rotate(125)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.7"/>
+  <path transform="translate(952 233) rotate(212)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.9"/>
+  <path transform="translate(986 251) rotate(196)" d="M-5 0-2 -5 5 -2 5 2 0 5z" opacity="0.7"/>
+  <path transform="translate(977 269) rotate(75)" d="M-5 0-2 -5 5 -2 5 2 0 5z" opacity="0.9"/>
+  <path transform="translate(954 287) rotate(217)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.5"/>
+  <path transform="translate(967 305) rotate(25)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.9"/>
+  <path transform="translate(972 323) rotate(233)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.5"/>
+  <path transform="translate(988 341) rotate(226)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.9"/>
+  <path transform="translate(992 359) rotate(280)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.7"/>
+  <path transform="translate(972 377) rotate(230)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.7"/>
+  <path transform="translate(978 395) rotate(266)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.7"/>
+  <path transform="translate(978 413) rotate(225)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.5"/>
+  <path transform="translate(982 431) rotate(139)" d="M-5 0-2 -5 5 -2 5 2 0 5z" opacity="0.7"/>
+  <path transform="translate(985 449) rotate(70)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.5"/>
+  <path transform="translate(979 467) rotate(78)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.9"/>
+  <path transform="translate(979 485) rotate(212)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.7"/>
+  <path transform="translate(987 503) rotate(212)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.5"/>
+  <path transform="translate(979 521) rotate(199)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.9"/>
+  <path transform="translate(967 539) rotate(244)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.5"/>
+  <path transform="translate(988 557) rotate(199)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.7"/>
+  <path transform="translate(999 575) rotate(249)" d="M-5 0-2 -5 5 -2 5 2 0 5z" opacity="0.5"/>
+  <path transform="translate(982 593) rotate(248)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.5"/>
+  <path transform="translate(988 611) rotate(342)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.9"/>
+  <path transform="translate(988 629) rotate(239)" d="M-5 0-2 -5 5 -2 5 2 0 5z" opacity="0.5"/>
+  <path transform="translate(996 647) rotate(201)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.9"/>
+  <path transform="translate(997 665) rotate(42)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.9"/>
+  <path transform="translate(987 683) rotate(236)" d="M-5 0-2 -5 5 -2 5 2 0 5z" opacity="0.5"/>
+  <path transform="translate(962 701) rotate(194)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.7"/>
+  <path transform="translate(970 719) rotate(167)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.7"/>
+  <path transform="translate(980 737) rotate(215)" d="M-7 0-3 -7 7 -3 7 3 0 7z" opacity="0.7"/>
+  <path transform="translate(959 755) rotate(9)" d="M-9 0-4 -9 9 -4 9 4 0 9z" opacity="0.9"/>
+  <path transform="translate(986 773) rotate(179)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.5"/>
+  <path transform="translate(954 791) rotate(15)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.5"/>
+  <path transform="translate(960 809) rotate(318)" d="M-4 0-2 -4 4 -2 4 2 0 4z" opacity="0.5"/>
+</g>
+<g id="mercury" class="inner" transform="translate(305 545)">
+  <g clip-path="url(#clip-mercury)"><circle r="36" fill="#b9b2b0"/><g fill="#8f8887"><circle cx="-12" cy="-8" r="7"/><circle cx="13" cy="9" r="9"/><circle cx="9" cy="-18" r="4"/><circle cx="-13" cy="17" r="5"/></g><circle r="36" fill="url(#shade)"/></g>
+  <text class="name" y="123">1 · MERCURY</text>
+  <text class="topic" y="158">Team</text>
+  <text class="topic" y="189">workspace</text>
+</g>
+<g id="venus" class="inner" transform="translate(480 490)">
+  <g clip-path="url(#clip-venus)"><circle r="50" fill="#f0a35e"/><path d="M-55-22q28-14 55 0t55-4M-55 4q28 14 55 0t55 2M-55 29q28-12 55 0t55-2" stroke="#d97c3c" stroke-width="9" fill="none"/><circle r="50" fill="url(#shade)"/></g>
+  <text class="name" y="178">2 · VENUS</text>
+  <text class="topic" y="213">GPU</text>
+  <text class="topic" y="244">power-up</text>
+</g>
+<g id="earth" class="inner" transform="translate(675 540)">
+  <g clip-path="url(#clip-earth)"><circle r="62" fill="#2f80ed"/><path d="M-50-34q22-26 46-20 6 14-10 22-4 16-18 16-4 14-16 8zM-22 6q22-4 26 14-2 18-16 32-14-14-10-46zM20-36q26-6 40 14 4 22-8 34-14 2-14-14-20-8-18-34z" fill="#4cc38a"/><circle r="62" fill="url(#shade)"/></g>
+  <text class="name" y="128">3 · EARTH</text>
+  <text class="topic" y="163">Serve models</text>
+  <text class="topic" y="194">CPU or GPU</text>
+</g>
+<g id="mars" class="inner" transform="translate(865 490)">
+  <g clip-path="url(#clip-mars)"><circle r="43" fill="#e0533a"/><path d="M-48-6q22-12 44 0t52-6M-30 22q18-8 40 2" stroke="#b23a26" stroke-width="8" fill="none"/><path d="M-18-43q18 12 36 0z" fill="#ffe9e0"/><circle r="43" fill="url(#shade)"/></g>
+  <text class="name" y="178">4 · MARS</text>
+  <text class="topic" y="213">Share GPUs</text>
+  <text class="topic" y="244">with Kueue</text>
+</g>
+<g id="jupiter" class="outer" transform="translate(1105 530)">
+  <g clip-path="url(#clip-jupiter)"><circle r="84" fill="#e9bf8f"/><path d="M-90-46H90M-90 2H90M-90 52H90" stroke="#c07b4d" stroke-width="15"/><path d="M-90-22H90M-90 27H90" stroke="#f7e0c1" stroke-width="9"/><ellipse cx="30" cy="30" rx="20" ry="12" fill="#c2452d"/><circle r="84" fill="url(#shade)"/></g>
+  <text class="name" y="138">5 · JUPITER</text>
+  <text class="topic" y="173">Models as</text>
+  <text class="topic" y="204">a Service</text>
+</g>
+<g id="saturn" class="outer" transform="translate(1312 480)">
+  <path d="M-106 0A106 24 0 0 1 106 0" transform="rotate(-18)" fill="none" stroke="#b98a4a" stroke-width="13"/>
+  <g clip-path="url(#clip-saturn)"><circle r="62" fill="#ecc57c"/><path d="M-70-24H70M-70 16H70" stroke="#d19a4c" stroke-width="11"/><circle r="62" fill="url(#shade)"/></g>
+  <path d="M-106 0A106 24 0 0 0 106 0" transform="rotate(-18)" fill="none" stroke="#f3dba6" stroke-width="13"/>
+  <text class="name" y="188">6 · SATURN</text>
+  <text class="topic" y="223">Experiment</text>
+  <text class="topic" y="254">and train</text>
+</g>
+<g id="uranus" class="outer" transform="translate(1512 535)">
+  <path d="M0-74A13 74 0 0 1 0 74" transform="rotate(14)" fill="none" stroke="#6fb6c4" stroke-width="4"/>
+  <g clip-path="url(#clip-uranus)"><circle r="52" fill="#7fd6de"/><path d="M-20-60q18 60 0 120M14-60q18 60 0 120" stroke="#a8ecef" stroke-width="8" fill="none"/><circle r="52" fill="url(#shade)"/></g>
+  <path d="M0-74A13 74 0 0 0 0 74" transform="rotate(14)" fill="none" stroke="#d6fbff" stroke-width="4"/>
+  <text class="name" y="133">7 · URANUS</text>
+  <text class="topic" y="168">Agents</text>
+  <text class="topic" y="199">and tools</text>
+</g>
+<g id="neptune" class="outer" transform="translate(1698 485)">
+  <g clip-path="url(#clip-neptune)"><circle r="50" fill="#4d63e6"/><path d="M-55-14q30-10 60 0M-10 14q30-10 65 0M-40 32h40" stroke="#8ea0ff" stroke-width="7" fill="none" stroke-linecap="round"/><circle r="50" fill="url(#shade)"/></g>
+  <text class="name" y="183">8 · NEPTUNE</text>
+  <text class="topic" y="218">Secure</text>
+  <text class="topic" y="249">agents</text>
+</g>
+<g id="sun-label" class="inner"><text class="name" x="106" y="775">☀ SUN</text><text class="topic" x="106" y="810">Launch the</text><text class="topic" x="106" y="841">platform</text></g>
+<g id="moon" class="inner" transform="translate(675 378)">
+  <path d="M0 28V90" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <circle r="23" fill="#d9dbe6"/><circle cx="-7" cy="-5" r="5" fill="#a9acbd"/><circle cx="8" cy="7" r="6" fill="#a9acbd"/><circle r="23" fill="url(#shade)"/>
+  <text class="name" y="-114">MOON</text><text class="topic" y="-82">Scale with</text><text class="topic" y="-53">llm-d</text><text class="optional" x="66" y="6">optional</text>
+</g>
+<g id="titan" class="outer" transform="translate(1312 330)">
+  <path d="M0 28V78" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <circle r="23" fill="#e8a94d"/><circle cx="-7" cy="-5" r="5" fill="#c98730"/><circle cx="8" cy="7" r="6" fill="#c98730"/><circle r="23" fill="url(#shade)"/>
+  <text class="name" y="-114">TITAN</text><text class="topic" y="-82">Evaluate</text><text class="topic" y="-53">and guardrail</text><text class="optional" x="66" y="6">optional</text>
+</g>
+<g id="astronauts">
+  <use href="#astronaut" x="222" y="372" width="86" height="112"/>
+  <use href="#astronaut" x="1568" y="318" width="86" height="112"/>
+</g>
+<g id="header">
+  <text x="900" y="82" font-size="54" font-weight="800">Red Hat OpenShift AI Odyssey</text>
+  <text x="900" y="124" font-size="25" fill="#c9cce6">Fly solo or pair up. Pick your crew, then follow the route.</text>
+</g>
+<g id="zones">
+  <text class="zone" x="56" y="205" style="fill:#ffc078">INNER SYSTEM</text>
+  <text class="zone" x="56" y="238" style="font-weight:500;letter-spacing:0">Platform crew leads</text>
+  <text class="zone" x="1744" y="205" style="fill:#a5c8ff;text-anchor:end">OUTER SYSTEM</text>
+  <text class="zone" x="1744" y="238" style="font-weight:500;letter-spacing:0;text-anchor:end">App crew leads</text>
+</g>
+<g id="deep-space">
+  <rect x="250" y="868" width="1494" height="72" rx="36" fill="#fff" fill-opacity=".07" stroke="#b9a7ff" stroke-opacity=".5" stroke-width="2"/>
+  <text class="name" x="290" y="912" style="text-anchor:start;fill:#cbbcff">DEEP SPACE</text>
+  <text x="1090" y="912" font-size="24" font-weight="500">Predictive AI  ·  AutoML and AutoRAG  ·  Registries  ·  Feature Store  ·  Observability  ·  Disconnected</text>
+</g>
+</svg>
