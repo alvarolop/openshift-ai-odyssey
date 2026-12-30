@@ -24,8 +24,10 @@ Everything appears in the mission notes. These parts are also shown on the missi
 ## Try it on your computer
 
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+./run.sh
 ```
+
+It opens the browser, and only needs Python 3. After you change a README, reload the page. If port 8000 is busy: `./run.sh 8001`.
 
 Quick check, without installing anything: `node tests/check.mjs`
 
