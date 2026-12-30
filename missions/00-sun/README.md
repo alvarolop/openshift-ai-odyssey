@@ -91,8 +91,8 @@ Use any cluster with the version, the size and the access above. If you do not h
 ### ⚙️ Platform crew leads
 
 1. **Get a cluster.** Install one on AWS, or use one that is already installed. You need to be its administrator.
-2. **Open the door.** Log in as administrator, and give the app crew a user that can create projects.
-3. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
+2. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
+3. **Install cert-manager.** It creates and renews certificates, and later missions need it. `ocp-on-aws` installs it for you.
 
 ### 💻 App crew helps
 
@@ -109,12 +109,14 @@ Use any cluster with the version, the size and the access above. If you do not h
 
 | Read | To learn |
 |------|----------|
+| [cert-manager on OpenShift](https://github.com/alvarolop/ocp-secured-integration#2-cert-manager) | How to install it, and how to give the cluster trusted certificates |
 | [Add users after the installation](https://github.com/alvarolop/ocp-on-aws#annex-add-users-to-ocp-cluster-after-install) | How to give the app crew its own user |
 
 ## Done when
 
 - [ ] All nodes are `Ready` and all cluster operators are `Available`
 - [ ] There is a default storage class, and a test PVC works with it
+- [ ] The three pods of the `cert-manager` namespace are running
 - [ ] The app crew can log in with its own user, and has a project where it can work
 
 **Next:** ⚪ [Mercury](../01-mercury/README.md).
