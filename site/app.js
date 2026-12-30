@@ -109,9 +109,12 @@ function missionPage(m) {
     ${at(330, 430, size, planet(m.id, part(m)))}${at(255, feet, 1.05, astro('p'))}${at(405, feet, 1.05, astro('a', 1))}${m.measure ? at(500, 95, 1.7, `<g transform="rotate(25)">${sat()}</g>`) : ''}</svg></div></div>`;
 }
 
+// Inside a template nothing loads yet, so links and images can be fixed before the browser asks for them.
+const template = html => Object.assign(document.createElement('template'), {innerHTML: html}).content;
+
 // Links in a README are relative to its folder. Links to another mission stay in the site; the rest open GitHub.
 function fixLinks(box, m) {
-  for (const a of box.querySelectorAll('a[href]:not([href^="#"]), #text a[href^="#"]')) {
+  for (const a of box.querySelectorAll('a[href]')) {
     const url = new URL(a.getAttribute('href'), `${REPO}${folder(m)}README.md`);
     const other = missions.find(x => url.href.split('#')[0] === `${REPO}${folder(x)}README.md`);
     if (other && other !== m) a.href = `#${other.id}`;
@@ -122,13 +125,13 @@ function fixLinks(box, m) {
 
 // ---------- notes: the README in a window. #venus/houston opens it at the section with that word ----------
 function showNotes(m, section) {
-  const box = $('text');
-  box.innerHTML = m.md
+  const box = template(m.md
     ? marked.parse(m.md.replace(/^\s*# .+/, '')).replace(/\[!(\w+)\]\s*/g, (_, kind) => kind === 'NOTE' ? '' : `<b>${kind[0]}${kind.slice(1).toLowerCase()}.</b> `)
-    : '<p>The notes could not be loaded. Try again later, or open them on GitHub.</p>';
+    : '<p>The notes could not be loaded. Try again later, or open them on GitHub.</p>');
   box.querySelectorAll('input').forEach(i => i.remove()); // the boxes of "Done when" cannot be ticked here
   fixLinks(box, m);
   const heads = [...box.querySelectorAll('h2')];
+  $('text').replaceChildren(box);
   $('jump').replaceChildren(...heads.map(h => {
     const b = document.createElement('button');
     b.textContent = h.textContent.replace(/^\P{L}+/u, '');
@@ -138,7 +141,7 @@ function showNotes(m, section) {
   $('notes-title').textContent = `${m.name}: ${m.topic}`;
   $('github').href = `${REPO}${folder(m)}README.md`;
   if (!$('notes').open) $('notes').showModal();
-  box.scrollTop = 0;
+  $('text').scrollTop = 0;
   heads.find(h => h.textContent.toLowerCase().includes(section))?.scrollIntoView();
 }
 
@@ -148,8 +151,9 @@ function draw() {
   const m = find(page);
   document.body.style.background = m ? m.color : '';
   document.title = `${m ? `${m.topic} · ` : ''}OpenShift AI Odyssey`;
-  $('main').innerHTML = m ? missionPage(m) : mapPage();
-  if (m) for (const box of $('main').querySelectorAll('.about, .crew, .measure')) fixLinks(box, m);
+  const content = template(m ? missionPage(m) : mapPage());
+  if (m) for (const box of content.querySelectorAll('.about, .crew, .measure')) fixLinks(box, m);
+  $('main').replaceChildren(content);
   $('count').textContent = countText();
   const link = (id, name, icon) => `<li><a href="#${id}" ${id === page ? 'aria-current="page"' : ''}><svg viewBox="-75 -58 150 116" aria-hidden="true">${icon}</svg>${esc(name)}</a></li>`;
   $('strip').innerHTML = link('map', 'Map', `<path d="M-55 26Q-27 -38 0 0T55 -26" fill="none" stroke="#e00" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 14"/><g fill="#fff" stroke="${INK}" stroke-width="4"><circle cx="-55" cy="26" r="15"/><circle r="13"/><circle cx="55" cy="-26" r="15"/></g>`)

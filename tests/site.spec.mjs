@@ -68,7 +68,9 @@ test('nothing is wider than the screen, and long missions give a warning', async
 
 test('progress fills the map, survives a reload and can be erased', async ({page}) => {
   await page.goto('./#sun');
-  const boxes = page.locator('.crew input'), total = await boxes.count();
+  const boxes = page.locator('.crew input');
+  await expect(boxes.first()).toBeVisible();
+  const total = await boxes.count();
   for (let i = 0; i < total; i++) await boxes.nth(i).check();
   await page.reload();
   await expect(page.locator('.crew input:checked')).toHaveCount(total);
