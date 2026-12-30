@@ -31,6 +31,7 @@ function jumpButton(heading) {
 export function showNotes(mission, missions, section) {
   const content = toFragment(mission.md ? readmeToHtml(mission.md) : NOT_LOADED);
   content.querySelectorAll('input').forEach(box => box.remove()); // the boxes of "Done when" cannot be ticked here
+  content.querySelectorAll('pre').forEach(code => (code.tabIndex = 0)); // long lines can scroll with the keyboard
   fixLinks(content, mission, missions);
   const headings = [...content.querySelectorAll('h2')];
 

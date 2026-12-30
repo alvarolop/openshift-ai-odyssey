@@ -214,7 +214,7 @@ test.describe('with a hostile README', () => {
 
 // skip-link is off: it takes our #venus addresses for links to a part of the page
 test('accessibility', async ({page}) => {
-  for (const id of ['map', 'venus', 'jupiter', 'neptune/notes']) {
+  for (const id of ['map', 'venus', 'jupiter', 'sun/notes', 'neptune/notes']) {
     await page.goto(`./#${id}`);
     await expect(page.locator(id.includes('/') ? '#text h2' : 'h1').first()).toBeVisible();
     const {violations} = await new AxeBuilder({page}).disableRules('skip-link').analyze();

@@ -436,11 +436,21 @@ dialog header h2 {
   padding: 1px 5px;
   border-radius: 5px;
 }
+#text details {
+  margin: 10px 0;
+}
+#text summary {
+  cursor: pointer;
+  font-weight: 600;
+}
 #text pre {
   overflow: auto;
   background: #eeedf5;
   padding: 12px;
   border-radius: 10px;
+}
+#text pre code {
+  padding: 0;
 }
 
 /* small laptops: tighter, so a mission still fits without scrolling */
