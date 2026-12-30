@@ -77,8 +77,10 @@ function changePage(newPage, moveFocus) {
   if (moveFocus && document.activeElement === document.body) main.querySelector('h1').focus({preventScroll: true});
 }
 
+const addressParts = () => location.hash.slice(1).split('/');
+
 function readAddress() {
-  const [id, section] = location.hash.slice(1).split('/');
+  const [id, section] = addressParts();
   const mission = findMission(id);
   const newPage = mission ? id : 'map';
   const samePage = newPage === page;
@@ -93,7 +95,8 @@ function readAddress() {
 }
 
 function step(by) {
-  const index = missions.indexOf(findMission(page)) + by; // the map is -1
+  // the address changes before the page does, so two quick steps are never lost
+  const index = missions.indexOf(findMission(addressParts()[0])) + by; // the map is -1
   if (index >= -1 && index < missions.length) location.hash = index < 0 ? 'map' : missions[index].id;
 }
 

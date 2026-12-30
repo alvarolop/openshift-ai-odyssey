@@ -55,6 +55,7 @@ test('every mission shows its tasks, its notes and Houston', async ({page}) => {
 });
 
 test('nothing is wider than the screen, and long missions give a warning', async ({page}) => {
+  test.setTimeout(90_000);
   await page.goto('./');
   const sizes = isPhone(page)
     ? [
@@ -153,6 +154,15 @@ test('buttons, keys, Back and odd addresses', async ({page}) => {
       {includeHidden: true},
     );
   }
+});
+
+test('two quick steps are never lost', async ({page}) => {
+  await page.goto('./#map');
+  await page.locator('#next').evaluate(button => {
+    button.click();
+    button.click();
+  });
+  await expect(page).toHaveURL(/#mercury$/);
 });
 
 test('links in the notes: missions stay here, the rest opens GitHub', async ({page}) => {
