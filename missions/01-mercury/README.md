@@ -1,130 +1,67 @@
-# Mission 1 — Mercury · Notebook Playground
+# ⚪ Mission 1 · Mercury: OpenShift AI, ready to use
 
 > [!NOTE]
-> **Did you know?** Mercury has no atmosphere, so temperatures swing between 430 °C (800 °F) during the day and −180 °C (−290 °F) at night — all in the same place. It is also the fastest planet, lapping the Sun in just 88 Earth days.
+> **Did you know?** Mercury has almost no atmosphere, so the same spot swings between 430 °C during the day and −180 °C at night. It is also the fastest planet: it goes around the Sun in 88 Earth days.
 
-## Mission Briefing
+## Why it matters
 
-Mercury is the first planet from the Sun — small, fast, and close to the action. This mission is your first contact with the RHOAI science interface: workbenches. You'll spin up a Jupyter notebook environment, run your first AI-adjacent code, and prove that your workspace survives a restart. Think of it as lighting the engines for the first time. 🛸
+OpenShift AI is a set of components that you switch on one by one, and most of them rely on other operators. Knowing which piece depends on which is what separates a quick installation from a lost afternoon. The notebook at the end is not the goal: it is the engine test that proves dashboard, storage, images and permissions work together.
 
-## Pre-launch Checklist
+**Before you launch:** the [Sun](../00-sun/README.md) is healthy. OpenShift AI with all its dependencies needs a good amount of free memory: `rhoai-gitops` asks for about 70 Gi on the workers.
 
-- ☀️ Sun mission complete — `DataScienceCluster` is `Ready` and dashboard is accessible
-- Team project created in the dashboard (e.g. `mission-control`)
+## What you should be able to explain
 
-## Flight Plan
+- What the `DataScienceCluster` and the `DSCInitialization` control
+- What `Managed`, `Unmanaged` and `Removed` mean for a component
+- Which extra operators you need for GPUs, queues, distributed inference and Models as a Service
+- What changed in version 3 of the `DataScienceCluster` API, and what it means for your GitOps repository
+- The difference between a project, a workbench and a connection
 
-### Systems Engineering ⚙️
+## Your challenge
 
-#### 1. Verify the notebook image is pullable
+### Platform crew ⚙️
 
-```bash
-oc get imagestream -n redhat-ods-applications | grep notebook
-```
+1. Install OpenShift AI 3.6. By hand teaches you more; with GitOps you finish sooner. Choose one and explain why.
+2. Enable only the dashboard, workbenches and model serving. You switch on the rest on the planet that needs it.
+3. Decide who is an OpenShift AI administrator and who is a user.
 
-Confirm standard notebook images are present (e.g. `jupyter-minimal-notebook`, `jupyter-datascience-notebook`).
+### App crew 💻
 
-#### 2. Check resource quotas in the project
+1. Create the project `mission-control`. The next missions reuse it.
+2. Start a workbench, run a notebook and save it.
+3. Stop the workbench and start it again. What survived, and why?
 
-```bash
-oc get resourcequota -n mission-control
-oc get limitrange -n mission-control
-```
+### Together 🤝
 
-If no quota exists, the project inherits cluster defaults. Ensure at least **2 CPUs** and **4Gi RAM** are available for a workbench pod.
+Agree on an answer for this customer: *"What do we get with OpenShift AI that we do not get by installing the open source projects ourselves?"*
 
-#### 3. Verify PVC provisioning for home directories
+## 🆘 Houston, we have a problem
 
-```bash
-# A PVC is created automatically when a workbench starts.
-# After the Science Crew launches a workbench, verify:
-oc get pvc -n mission-control
-```
+| Symptom | Where to look first |
+|---------|---------------------|
+| The `DataScienceCluster` does not become ready | Its status conditions: they name the component, and often the operator that is missing |
+| A user gets `404: Page not found` when opening Jupyter | Whether the user belongs to a group that has access to OpenShift AI |
+| A workbench does not start | The events of its pod: resources, image or storage |
+| `pip` says `No matching distribution found` | The minimal images install from the Red Hat Python index, not from PyPI. The package may have another name there |
+| A notebook says `No space left on device` | The size of the workbench volume |
 
-Expected: a PVC in `Bound` state named after the workbench.
+**Simulator:** ask for a workbench with more memory than any node has. Find the event that explains why it never starts, and tell your partner how a user would see it in the dashboard.
 
-### Science Crew 💻
+## Star charts
 
-#### 1. Launch a workbench
+| Read | To learn |
+|------|----------|
+| [Introduction to OpenShift AI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/discover-rhoai_3_discover_openshift_ai) | All the pieces, on one page |
+| [Install OpenShift AI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/install-rhoai_3_install_and_deploy_openshift_ai_in_connected_environments) | Requirements, operator and components |
+| [Release notes](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes) | What is new, what is a preview and what was removed |
+| [Manage and troubleshoot workbenches](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-manage_and_troubleshoot_workbenches) | Images, packages and common failures |
+| [alvarolop/rhoai-gitops](https://github.com/alvarolop/rhoai-gitops) | OpenShift AI and its dependencies, installed with GitOps |
 
-In the dashboard: **Data Science Projects** → `mission-control` → **Workbenches** → **Create workbench**
+## Done when
 
-Recommended settings:
-- **Name**: `mercury-lab`
-- **Image**: `Standard Data Science` (latest)
-- **Container size**: Small (2 CPU / 4Gi RAM)
-- **Cluster storage**: Create new persistent storage (`1Gi` is enough)
+- [ ] The `DataScienceCluster` is ready and the dashboard opens
+- [ ] A user who is not an administrator can work in `mission-control`
+- [ ] A notebook is still there after a restart
+- [ ] You can answer the customer question in two minutes, without notes
 
-Click **Create workbench** and wait for status `Running`.
-
-#### 2. Open JupyterLab and run a notebook
-
-Click **Open** to launch JupyterLab in a new tab.
-
-Create a new notebook (`File → New → Notebook`, select Python 3 kernel) and run:
-
-```python
-import pandas as pd
-import matplotlib.pyplot as plt
-
-data = pd.DataFrame({
-    'planet': ['Mercury', 'Venus', 'Earth', 'Mars'],
-    'distance_from_sun_au': [0.39, 0.72, 1.0, 1.52]
-})
-
-data.plot(kind='bar', x='planet', y='distance_from_sun_au', legend=False)
-plt.title('Distance from the Sun (AU)')
-plt.ylabel('AU')
-plt.tight_layout()
-plt.show()
-
-print("Mission Mercury: notebook online ✅")
-```
-
-Expected: a bar chart renders in the output cell and the print statement appears.
-
-#### 3. Install an extra package
-
-In a new cell:
-
-```python
-import subprocess
-subprocess.run(['pip', 'install', 'httpx'], check=True)
-
-import httpx
-print(f"httpx version: {httpx.__version__}")
-```
-
-#### 4. Save your work and restart the workbench
-
-Save the notebook (`Ctrl+S`). Go back to the dashboard and **stop** the workbench, then **start** it again.
-
-After restart, open JupyterLab and verify the notebook file is still there.
-
-> [!NOTE]
-> Packages installed with `pip` do NOT persist across restarts — only files on the persistent storage do. This is intentional: use `requirements.txt` or a custom notebook image for persistent dependencies.
-
-## GO / NO-GO Checks
-
-- [ ] GO — `oc get notebooks -n mission-control` shows workbench with `Ready` condition
-- [ ] GO — `oc get pvc -n mission-control` shows a `Bound` PVC for the workbench
-- [ ] GO — Notebook cell with `pandas` plot runs without error
-- [ ] GO — After workbench restart, notebook file is present in JupyterLab
-- [ ] GO — `oc get pods -n mission-control` shows workbench pod as `Running`
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| Workbench stays in `Starting` | Image pull failure or insufficient quota | `oc describe pod -n mission-control -l app=<workbench-name>` → check `Events` section |
-| JupyterLab tab shows "503 Service Unavailable" | Pod started but Jupyter process not yet ready | Wait 60s and refresh; if persistent, check pod logs: `oc logs -n mission-control <pod>` |
-| PVC stays in `Pending` | No suitable storage class | `oc get pvc -n mission-control` → check events; verify a default storage class exists |
-| Notebook file missing after restart | File saved outside the persistent volume mount | Ensure files are saved under `/opt/app-root/src` (the default home in JupyterLab) |
-
-## Mission Success Criteria
-
-A workbench is running, a Python notebook produces output (including a plot), and after a full stop/start cycle the notebook file is still accessible on persistent storage.
-
-## Bonus Mission Objective
-
-Create a second notebook that uses the `requests` or `httpx` library to call a public REST API (e.g. `https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true`) and display the result as a `pandas` DataFrame. This proves your workbench can reach external endpoints — a useful sanity check before you start calling inference APIs in later missions.
+**Next:** 🟠 [Venus](../02-venus/README.md), or 🌍 [Earth](../03-earth/README.md) if you have no GPU.

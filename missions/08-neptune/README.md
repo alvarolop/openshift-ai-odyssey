@@ -1,213 +1,82 @@
-# Mission 8 — Neptune · Agentic RAG with OGX
+# 🌊 Mission 8 · Neptune: AgentOps with OpenShell
 
 > [!NOTE]
-> **Did you know?** Neptune was the first planet discovered through mathematics rather than direct observation. Astronomers noticed Uranus was not moving quite as predicted and worked backwards to find the culprit — spotting Neptune in 1846 within one degree of where the equations said it would be. It also has the strongest winds in the solar system, reaching 2,100 km/h (1,300 mph).
+> **Did you know?** Neptune was found with mathematics before anyone recognised it through a telescope. Uranus was not moving as expected, so astronomers calculated what was pulling it. In 1846 they found Neptune within one degree of the prediction.
 
-## Mission Briefing
+## Why it matters
 
-Neptune is the last planet — cold, distant, and the most complex to reach. This mission is the culmination of the Odyssey: you'll deploy OGX (an OpenAI-compatible agentic API server), wire it to your model endpoint, upload documents to a vector store, and build a RAG application that retrieves from your own data. The agent reasons across documents, calls tools, and cites its sources. That's not just AI — that's enterprise-grade agentic intelligence running on your cluster. 🌊🤖
+An agent that writes and runs code is a program that nobody reviewed, with your credentials. AgentOps is about running it anyway, safely: in a sandbox, with its own identity, with access only to what it needs, and with a record of every step. This is the newest part of the route and the one customers ask about most.
 
-## Pre-launch Checklist
+> [!WARNING]
+> OpenShell is a **Technology Preview** in OpenShift AI 3.6: learn it and show it, but do not promise it for production. Running its sandboxes in Kata virtual machines is still experimental.
 
-- ☀️ Sun mission complete — `DataScienceCluster` is `Ready`
-- 🌍 Earth mission complete — a model endpoint is reachable from inside the cluster (OGX uses it as its LLM backend)
-- 🪐 Uranus mission complete *(optional)* — use the MaaS endpoint as the OGX backend for a fully governed agentic API
-- `oc` access with `cluster-admin`
-- Python 3.11 or later on your workstation (for the agentic starter kit)
+**Before you launch:** [Uranus](../07-uranus/README.md) is done, and you have a model behind [Jupiter](../05-jupiter/README.md).
 
-## Flight Plan
+## What you should be able to explain
 
-### Systems Engineering ⚙️
+- What can go wrong when an agent runs code, with three examples
+- What each layer does: OpenShell decides what the agent may touch, Agent Sandbox creates the pod, and Kata puts it in a virtual machine
+- How an agent can use a model without ever seeing the API key
+- Why an agent needs its own identity, different from the user's
+- What a trace shows that a log does not
 
-#### 1. Deploy OGX on the cluster
+## Your challenge
 
-```bash
-# Clone the OGX repo (or apply the Helm chart)
-helm repo add ogx https://ogx-ai.github.io/helm-charts
-helm repo update
+### Platform crew ⚙️
 
-helm install ogx ogx/ogx \
-  --namespace ogx \
-  --create-namespace \
-  --set llm.endpoint="http://earth-model.mission-control.svc.cluster.local/v1" \
-  --set llm.model="earth-model" \
-  --set vectorStore.type=pgvector \
-  --set vectorStore.pgvector.connectionString="postgresql://ogx:ogx@postgresql.ogx.svc.cluster.local:5432/ogxdb"
-```
+1. Install OpenShell, with users who log in through your identity provider.
+2. Write a policy that allows the model and one website, and nothing else.
+3. Show where every allowed and denied action is recorded.
 
-Verify OGX is running:
-```bash
-oc get pods -n ogx
-```
+### App crew 💻
 
-#### 2. Deploy a vector store backend (PGVector)
+1. Create a sandbox with a coding agent and give it a small task.
+2. Ask it to print its API key. What does it find?
+3. Ask it to download something from a website that is not allowed.
 
-```bash
-oc new-app postgresql-ephemeral \
-  -p POSTGRESQL_USER=ogx \
-  -p POSTGRESQL_PASSWORD=ogx \
-  -p POSTGRESQL_DATABASE=ogxdb \
-  -n ogx
+### Together 🤝
 
-# Enable the pgvector extension
-oc exec -it -n ogx \
-  $(oc get pod -n ogx -l name=postgresql -o jsonpath='{.items[0].metadata.name}') \
-  -- psql -U ogx -d ogxdb -c "CREATE EXTENSION IF NOT EXISTS vector;"
-```
+Agree on an answer for this customer: *"Our developers already run coding agents on their laptops. Why should we move them to the platform?"*
 
-#### 3. Expose OGX routes
+## 📡 Telemetry
 
-```bash
-oc expose svc ogx -n ogx
-OGX_ROUTE=$(oc get route ogx -n ogx -o jsonpath='{.spec.host}')
-echo "http://$OGX_ROUTE"
-```
+**The question to answer:** what did the agent do, and why?
 
-#### 4. Wire your model or MaaS endpoint as OGX backend
+| Signal | Where | What it tells you |
+|--------|-------|-------------------|
+| Traces: prompts, tool calls and duration of each step | **Observe & monitor**, *Agent traces* (MLflow) | Why the agent took that decision, and where the time went |
+| Allowed and denied actions | OpenShell dashboard, or `openshell logs <agent> --source sandbox` | What it tried to do, even if it failed |
+| Tokens per agent | The *Usage* dashboard from Jupiter, with one subscription per agent | What each agent costs |
 
-If using the MaaS endpoint from Uranus instead of a direct model service:
+A trace needs help from your application: if the agent is not instrumented, there is nothing to see.
 
-```bash
-oc set env deployment/ogx -n ogx \
-  LLM_ENDPOINT="https://$(oc get route maas-gateway -n redhat-ods-applications -o jsonpath='{.spec.host}')/v1" \
-  LLM_API_KEY="$USER_TOKEN"
-```
+## 🆘 Houston, we have a problem
 
-### Science Crew 💻
+| Symptom | Where to look first |
+|---------|---------------------|
+| *Agent traces* is empty | The selected project first, and then whether the agent sends any trace at all |
+| The experiment exists, but only under *Experiments* | It was classified as model training. Look at its `mlflow.experimentKind` tag |
+| The agent cannot reach a service that it needs | The sandbox log: a denied connection is usually the policy doing its job |
+| A sandbox does not start | The OpenShell gateway, then the Agent Sandbox operator and the events of the pod |
+| You want to create agents with `oc apply` | OpenShell creates them through its API or CLI. A resource made by hand skips its policy and its audit |
 
-#### 1. Verify OGX is healthy
+**Simulator:** give the agent a task that its policy makes impossible. Without asking it, find out from the records what it tried and what stopped it.
 
-```bash
-OGX_ROUTE=$(oc get route ogx -n ogx -o jsonpath='{.spec.host}')
+## Star charts
 
-curl "http://$OGX_ROUTE/health"
-```
+| Read | To learn |
+|------|----------|
+| [Run agents with OpenShell](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-run_agents_with_openshell) | Sandboxes, policies and identities |
+| [Install OpenShell](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/install-install_and_enable_openshell) | Requirements and installation |
+| [Inspect agent traces](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-agent_trace_inspection_with_mlflow) | Record, find and read a trace |
+| [Agentic starter kits](https://red-hat-data-services.github.io/agentic-starter-kits/) | Agents that are ready to deploy |
+| [alvarolop/rhoai-agentic](https://github.com/alvarolop/rhoai-agentic) | A complete demo: models, tools, sandbox and governance |
 
-Expected: `{"status":"ok"}`
+## Done when
 
-```bash
-# Verify OGX sees your LLM backend
-curl "http://$OGX_ROUTE/v1/models" | jq '.data[].id'
-```
+- [ ] An agent finishes a task inside a sandbox
+- [ ] A forbidden action is denied, and you can show the record
+- [ ] You can explain one decision of the agent from its trace
+- [ ] You can answer the customer question in two minutes, without notes
 
-#### 2. Upload documents to the vector store
-
-Prepare a set of markdown or text documents (e.g. your team's architecture docs, or the OpenShift AI docs).
-
-```python
-import httpx
-import os
-
-OGX_URL = f"http://{os.environ.get('OGX_ROUTE', 'ogx-route')}"
-
-# Create a vector store
-r = httpx.post(f"{OGX_URL}/v1/vector_stores", json={"name": "odyssey-docs"})
-vs_id = r.json()["id"]
-print(f"Vector store ID: {vs_id}")
-
-# Upload a document
-with open("my-architecture.md", "rb") as f:
-    r = httpx.post(
-        f"{OGX_URL}/v1/files",
-        files={"file": ("my-architecture.md", f, "text/markdown")},
-    )
-file_id = r.json()["id"]
-
-# Add the file to the vector store
-httpx.post(
-    f"{OGX_URL}/v1/vector_stores/{vs_id}/files",
-    json={"file_id": file_id},
-)
-print("Document indexed in vector store")
-```
-
-Wait for the file to be processed:
-```python
-import time
-
-while True:
-    r = httpx.get(f"{OGX_URL}/v1/vector_stores/{vs_id}/files/{file_id}")
-    status = r.json().get("status")
-    print(f"Status: {status}")
-    if status == "completed":
-        break
-    time.sleep(5)
-```
-
-#### 3. Build a RAG flow using the OGX Responses API
-
-```python
-response = httpx.post(
-    f"{OGX_URL}/v1/responses",
-    json={
-        "model": "earth-model",
-        "input": "What is the architecture of our AI platform?",
-        "tools": [
-            {
-                "type": "file_search",
-                "vector_store_ids": [vs_id]
-            }
-        ]
-    },
-    timeout=60
-)
-
-result = response.json()
-print("Answer:", result["output"][0]["content"][0]["text"])
-
-# Check citations
-for annotation in result["output"][0]["content"][0].get("annotations", []):
-    if annotation["type"] == "file_citation":
-        print(f"  → cited from: {annotation.get('filename')}")
-```
-
-Expected: a relevant answer that references your uploaded document.
-
-#### 4. Try an agentic starter kit
-
-Clone the Red Hat agentic starter kits:
-```bash
-git clone https://github.com/red-hat-data-services/agentic-starter-kits.git
-cd agentic-starter-kits/langgraph-rag
-```
-
-Configure the kit to point at your OGX endpoint:
-```bash
-export OPENAI_BASE_URL="http://$OGX_ROUTE/v1"
-export OPENAI_API_KEY="dummy"  # OGX uses its own auth model
-export VECTOR_STORE_ID="$vs_id"
-```
-
-Run the starter kit:
-```bash
-pip install -r requirements.txt
-python app.py
-```
-
-Ask the agent questions that require document retrieval — confirm it cites your uploaded files.
-
-## GO / NO-GO Checks
-
-- [ ] GO — `curl "http://$OGX_ROUTE/health"` returns `{"status":"ok"}`
-- [ ] GO — `curl "http://$OGX_ROUTE/v1/models"` returns a list including your model
-- [ ] GO — A document uploaded to the vector store reaches `status: completed`
-- [ ] GO — A Responses API call returns an answer with at least one `file_citation` annotation
-- [ ] GO — An agentic RAG query returns a contextually relevant answer from your documents
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| OGX pod `CrashLoopBackOff` | LLM endpoint unreachable or misconfigured | `oc logs -n ogx <ogx-pod>` — check `LLM_ENDPOINT` value; test with `curl` from inside the pod |
-| Document stuck in `processing` | PGVector extension not enabled | `oc exec` into PostgreSQL pod and run `\dx` to verify `vector` extension is listed |
-| Responses API returns empty citations | File not added to vector store, or embedding failed | Check `GET /v1/vector_stores/<id>/files/<file_id>` for error status; re-upload the document |
-| Agent hallucinating instead of retrieving | `file_search` tool not included in the request | Verify the `tools` array in the Responses API call includes `{"type": "file_search"}` |
-| MaaS token rejected by OGX | API key not passed in request headers | Ensure `LLM_API_KEY` env var is set in the OGX deployment and matches your MaaS token |
-
-## Mission Success Criteria
-
-OGX is deployed and healthy, at least one document is indexed in a vector store, and an agentic Responses API call returns an answer with citations pointing to your uploaded document. The mission is complete when your agent can answer questions from your own data.
-
-## Bonus Mission Objective
-
-Extend the RAG agent with a custom tool that queries a live API (e.g. a Prometheus metrics endpoint or a REST service from your cluster) alongside document retrieval. The agent should decide dynamically whether to query documents, call the API, or combine both sources to answer a question — demonstrating true multi-tool agentic reasoning.
+**Next:** 🌌 [Deep Space](../../README.md#-deep-space), or go back and show somebody else the way.

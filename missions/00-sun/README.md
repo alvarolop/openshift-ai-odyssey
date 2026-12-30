@@ -1,19 +1,22 @@
-# ☀️ Sun · OpenShift + OpenShift AI
+# ☀️ Sun: the OpenShift cluster
 
 > [!NOTE]
-> **Did you know?** The Sun contains 99.86 % of all the mass in the solar system. Every planet, moon, asteroid, and comet combined makes up just the remaining 0.14 %. Everything in this Odyssey literally orbits around it.
+> **Did you know?** The Sun contains 99.86 % of all the mass in the solar system. Every planet, moon, asteroid and comet combined makes up the remaining 0.14 %. Everything in this Odyssey orbits around it.
 
-## Mission Briefing
+## Why it matters
 
-Every star system needs a sun — and ours is OpenShift. This mission ignites the core: an OCP 4.22 cluster on AWS with Red Hat OpenShift AI 3.4 installed and ready for science. Your job is to launch the cluster, install the AI stack, and hand the keys to the Science Crew. Without a functioning sun, nothing else in the solar system can orbit. Don't rush this one — a solid foundation means all future missions go smoothly. Countdown begins now. 🔥
+OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes, storage, network, identity and operators. When something fails on a later planet, the cause is often down here. Get a healthy cluster, and know how to tell that it is healthy.
 
-## Pre-launch Checklist
+**Before you launch:** install the `oc` CLI ([download](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.22/)).
 
-- `oc` CLI installed on your workstation ([download](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.22/))
-- Access to the cluster API URL and a `cluster-admin` user (created by the installer or provided by your cluster admin)
-- OpenShift 4.22 cluster running on AWS (see "Launch Sequence" below for provisioning options)
+## What you should be able to explain
 
-## Launch Sequence — Obtain Your Cluster
+- What the installer creates for you on AWS, and what a MachineSet does
+- What a cluster operator is, and how it differs from an operator that you install yourself
+- What a default storage class is for, and which later missions depend on it
+- Why AI workloads need larger workers than a typical web application
+
+## Get your cluster
 
 ### Option A — Red Hatters: AWS account from RHDP + `ocp-on-aws`
 
@@ -57,187 +60,48 @@ You need an OpenShift 4.22 cluster on AWS. The cluster must have:
 
 If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) documentation and return here once the cluster is up.
 
----
+## Your challenge
 
-## Flight Plan
+### Platform crew ⚙️
 
-### Systems Engineering ⚙️
+1. Install the cluster, or get `cluster-admin` access to one.
+2. Prove that it is healthy: nodes, cluster operators and a default storage class.
+3. Find out how much CPU and memory is free on the workers. You need that number on Mercury.
 
-#### 1. Log in to the cluster
+### App crew 💻
 
-```bash
-# Export the API URL of your cluster
-export OCP_API="https://api.<cluster-name>.<domain>:6443"
+1. Log in with the web console and with `oc`.
+2. Create a project, deploy any small web application and open it through a Route.
+3. Delete its pod and watch what brings it back.
 
-# Log in with your cluster-admin user
-oc login "$OCP_API" -u <user> -p <password>
-```
+### Together 🤝
 
-Expected:
-```
-Login successful.
-You have access to N projects, the list has been suppressed.
-```
+Agree on an answer for this customer: *"We already have a Kubernetes cluster. Why should our AI platform run on OpenShift?"*
 
-#### 2. Verify cluster health
+## 🆘 Houston, we have a problem
 
-```bash
-oc get nodes
-oc get clusteroperators
-```
+| Symptom | Where to look first |
+|---------|---------------------|
+| The installer stops while it creates machines | The AWS quota of that region for the instance type you chose |
+| `oc login` fails with an `x509` error | The cluster uses a certificate that your laptop does not trust. Add its CA instead of getting used to skipping the check |
+| A cluster operator is `Degraded` | `oc describe clusteroperator <name>`: the condition message names the cause |
+| A MachineSet does not reach its replicas | `oc get machines -n openshift-machine-api`, then describe the machine that is stuck |
+| A PVC stays `Pending` | Its events, and whether there is a default storage class. Some classes also wait until a pod uses the volume |
 
-Expected: all nodes `Ready`, all cluster operators `Available=True, Progressing=False, Degraded=False`.
+**Simulator:** ask for a PVC with a storage class that does not exist. Find the event that explains the problem without looking at your own YAML.
 
-#### 3. Create the RHOAI operator namespace
+## Star charts
 
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: redhat-ods-operator
-EOF
-```
+| Read | To learn |
+|------|----------|
+| [Install OpenShift on AWS](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) | What the installer needs and what it creates |
+| [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) | An automated installation to use or copy from |
 
-#### 4. Install the Red Hat OpenShift AI Operator
+## Done when
 
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: operators.coreos.com/v1alpha1
-kind: OperatorGroup
-metadata:
-  name: rhods-operator
-  namespace: redhat-ods-operator
-spec:
-  upgradeStrategy: Default
----
-apiVersion: operators.coreos.com/v1alpha1
-kind: Subscription
-metadata:
-  name: rhods-operator
-  namespace: redhat-ods-operator
-spec:
-  channel: stable-3.x
-  installPlanApproval: Automatic
-  name: rhods-operator
-  source: redhat-operators
-  sourceNamespace: openshift-marketplace
-EOF
-```
+- [ ] All nodes are `Ready` and all cluster operators are `Available`
+- [ ] There is a default storage class, and a test PVC works with it
+- [ ] Both crews can log in
+- [ ] You can answer the customer question in two minutes, without notes
 
-Wait for the operator to become ready:
-```bash
-oc get csv -n redhat-ods-operator -w
-```
-
-Expected:
-```
-NAME                      DISPLAY                  VERSION   PHASE
-rhods-operator.v3.x.x    Red Hat OpenShift AI     3.x.x     Succeeded
-```
-
-> [!NOTE]
-> This step can take 5–10 minutes as the operator pod pulls its images. The CSV will transition through `Installing` before reaching `Succeeded`.
-
-#### 5. Create the DataScienceCluster
-
-The `DataScienceCluster` enables individual RHOAI components. In this mission we bring up only the core baseline — additional components are activated in the mission that needs them.
-
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: datasciencecluster.opendatahub.io/v2
-kind: DataScienceCluster
-metadata:
-  name: default-dsc
-spec:
-  components:
-    # --- Sun baseline (enabled now) ---
-    dashboard:
-      managementState: Managed
-    workbenches:
-      workbenchNamespace: rhods-notebooks
-      managementState: Managed
-    aipipelines:
-      managementState: Managed
-    kserve:
-      managementState: Managed
-      rawDeploymentServiceConfig: Headless
-
-    # --- Mission 4 · Mars (distributed workloads) ---
-    ray:
-      managementState: Removed
-    trainingoperator:
-      managementState: Removed
-    kueue:
-      managementState: Removed
-
-    # --- Mission 5 · Jupiter (experimentation & tracking) ---
-    mlflowoperator:
-      managementState: Removed
-
-    # --- Mission 6 · Saturn (model evaluation & guardrails) ---
-    trustyai:
-      managementState: Removed
-
-    # --- Deep Space (optional stretch goals) ---
-    modelregistry:
-      managementState: Removed
-    feastoperator:
-      managementState: Removed
-    llamastackoperator:
-      managementState: Removed
-EOF
-```
-
-Monitor progress:
-```bash
-oc get datasciencecluster default-dsc -o jsonpath='{.status.phase}'
-```
-
-Expected: `Ready` (this may take several minutes while all component pods start).
-
-### Science Crew 💻
-
-#### 1. Log in to the OpenShift AI dashboard
-
-```bash
-# Get the dashboard route
-oc get route rhods-dashboard -n redhat-ods-applications -o jsonpath='{.spec.host}'
-```
-
-Open the URL in a browser. Log in with your OpenShift credentials (kubeadmin or your configured identity provider).
-
-#### 2. Create the team project
-
-In the dashboard: **Data Science Projects** → **Create project**
-
-Name it `mission-control` (or your team name). This namespace is used throughout all missions.
-
-#### 3. Verify core sections appear
-
-Confirm the following sections are visible inside the project:
-- **Workbenches**
-- **Pipelines**
-- **Models** (or Model Serving)
-
-## GO / NO-GO Checks
-
-- [ ] GO — `oc get nodes` shows all nodes as `Ready`
-- [ ] GO — `oc get clusteroperators` shows all operators `Available=True`
-- [ ] GO — `oc get csv -n redhat-ods-operator` shows operator as `Succeeded`
-- [ ] GO — `oc get datasciencecluster default-dsc -o jsonpath='{.status.phase}'` returns `Ready`
-- [ ] GO — Dashboard route is reachable in a browser
-- [ ] GO — Team project `mission-control` exists with Workbenches and Pipelines sections visible
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| `oc login` fails with `x509` error | Self-signed cluster cert | Add `--insecure-skip-tls-verify=true` to the login command; download the CA cert once logged in |
-| CSV stays in `Installing` | Operator image pull failure or dependency missing | `oc describe csv -n redhat-ods-operator` → check `reason`; `oc get events -n redhat-ods-operator --sort-by='.lastTimestamp'` |
-| `DataScienceCluster` stays in `Progressing` | Component image pull failing or cert-manager missing | `oc get pods -n redhat-ods-applications` — identify pods in `CrashLoopBackOff` or `ImagePullBackOff` and check their logs |
-| Dashboard route returns 503 | Dashboard pod not yet running | `oc get pods -n redhat-ods-applications -l app=rhods-dashboard` — wait for `Running`; check events if stuck |
-
-## Mission Success Criteria
-
-An OpenShift 4.22 cluster is running on AWS, the Red Hat OpenShift AI Operator is installed on the `stable-3.x` channel, the `DataScienceCluster` is `Ready`, the dashboard is reachable, and the team project `mission-control` is created.
+**Next:** ⚪ [Mercury](../01-mercury/README.md).

@@ -1,263 +1,79 @@
-# Mission 2 — Venus · GPU Power-up
+# 🟠 Mission 2 · Venus: GPU as a Service
 
 > [!NOTE]
-> **Did you know?** A day on Venus is longer than a year on Venus. It rotates so slowly — and backwards compared to most planets — that the Sun rises in the west and sets in the east. Also, at 465 °C on the surface, it is hotter than Mercury despite being twice as far from the Sun.
+> **Did you know?** A day on Venus is longer than its year, and it spins backwards, so the Sun rises in the west. At about 465 °C it is hotter than Mercury, although it is almost twice as far from the Sun.
 
-## Mission Briefing
+## Why it matters
 
-Venus is shrouded in heat and mystery — and so is the GPU. This mission electrifies the cluster: you'll either bring real NVIDIA GPU nodes online on AWS, or deploy the fake-gpu-operator to simulate them for learning purposes. Without this mission, model serving stays firmly in CPU territory. Pick your track, fire your thrusters, and get those accelerators online. ⚡🔥
+GPUs are the most expensive part of the platform, and the usual problem is not that there are too few: it is that one team holds them while another one waits. GPU as a Service means that people ask for a type of hardware and the platform decides who gets it, when, and who gives it back. Many customers start their OpenShift AI conversation right here.
 
-## Pre-launch Checklist
+**Before you launch:** [Mercury](../01-mercury/README.md) is done. For real GPUs, check your AWS quota first. Without quota, the [fake GPU operator](https://github.com/run-ai/fake-gpu-operator) lets you practise scheduling and quotas, but it cannot run a model.
 
-- ☀️ Sun mission complete — `DataScienceCluster` is `Ready` and the cluster has worker nodes available
-- AWS GPU quota approved *(Track A only)* — check `g6` or `p3` instance limits in your region via the AWS console
-- `oc` access with `cluster-admin` privileges
+## What you should be able to explain
 
-## Flight Plan
+- How a GPU becomes visible to a pod: node discovery, driver, and device plugin or DRA
+- The difference between time slicing, MIG and a whole GPU, and which cards support MIG
+- What a hardware profile gives to the user, and what it hides
+- How Kueue shares GPUs: quotas, borrowing, priorities and preemption
+- Why a workbench and a training job should not share the same queue rules
 
----
+## Your challenge
 
-### Track A — Real GPUs on AWS
+### Platform crew ⚙️
 
-#### Systems Engineering ⚙️
+1. Add a GPU node and make its GPU available to workloads.
+2. Offer it through a hardware profile, so that nobody needs to know the node name.
+3. Create two queues that share the GPU: model serving owns it, and batch work borrows it while it is idle.
 
-##### 1. Add a GPU MachineSet
+### App crew 💻
 
-```bash
-# Get the existing worker MachineSet as a template
-oc get machineset -n openshift-machine-api -o name | head -1
+1. Start a workload with the GPU profile and confirm that it sees the card.
+2. Fill the queue with batch work, then ask for the GPU for a model. Who wins, and what happens to the other one?
+3. Describe what a data scientist sees while waiting.
 
-# Export and edit it
-oc get machineset <existing-machineset> -n openshift-machine-api -o yaml > gpu-machineset.yaml
-```
+### Together 🤝
 
-Edit `gpu-machineset.yaml`:
-- Change `.metadata.name` to `<cluster-id>-gpu-worker-<az>`
-- Change `.spec.selector.matchLabels` and `.spec.template.metadata.labels` to match the new name
-- Change `.spec.template.spec.providerSpec.value.instanceType` to `g6.2xlarge` (or your preferred GPU instance)
-- Set `.spec.replicas` to `1`
+Agree on an answer for this customer: *"We bought eight GPUs. Every team says it has none, and the dashboard says they are 20 % busy. What do we do?"*
 
-Apply:
-```bash
-oc apply -f gpu-machineset.yaml
-oc get machineset -n openshift-machine-api -w
-```
+## 📡 Telemetry
 
-Wait until `READY` count equals `DESIRED`.
+**The question to answer:** are we using the GPUs we pay for?
 
-##### 2. Install Node Feature Discovery (NFD) Operator
+| Signal | Where | What it tells you |
+|--------|-------|-------------------|
+| Quota, borrowing and pending workloads | OpenShift AI dashboard, **Infrastructure**, *Cluster queue utilization* | Whether teams wait because GPUs are full or because the quotas are wrong |
+| GPU utilization per project | **Observe & monitor**, *Cluster* | Who has the GPUs, and who uses them |
+| Tensor activity, memory bandwidth and power | NVIDIA DCGM metrics in Prometheus | Whether a busy GPU does useful work |
 
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: operators.coreos.com/v1alpha1
-kind: Subscription
-metadata:
-  name: nfd
-  namespace: openshift-nfd
-spec:
-  channel: stable
-  installPlanApproval: Automatic
-  name: nfd
-  source: redhat-operators
-  sourceNamespace: openshift-marketplace
-EOF
+Beware: GPU utilization only says that *something* was running. GPU memory misleads too, because vLLM reserves most of it at the start.
 
-# Create NodeFeatureDiscovery CR
-cat <<EOF | oc apply -f -
-apiVersion: nfd.openshift.io/v1
-kind: NodeFeatureDiscovery
-metadata:
-  name: nfd-instance
-  namespace: openshift-nfd
-spec:
-  operand:
-    image: registry.redhat.io/openshift4/ose-node-feature-discovery
-    imagePullPolicy: Always
-  workerConfig:
-    configData: |
-      sources:
-        pci:
-          deviceClassWhitelist: ["0200","03","12"]
-          deviceLabelFields: ["vendor"]
-EOF
-```
+## 🆘 Houston, we have a problem
 
-##### 3. Install NVIDIA GPU Operator
+| Symptom | Where to look first |
+|---------|---------------------|
+| The node does not offer `nvidia.com/gpu` | Node Feature Discovery labels first, then the pods of the NVIDIA GPU Operator. If you use DRA, the GPU is not listed there at all |
+| The GPU machine never appears | The AWS quota for that instance family, in that region |
+| A workload is rejected when you create it | The project is managed by Kueue and the workload has no queue. Check the `kueue.x-k8s.io/queue-name` label |
+| A workload waits forever | `oc describe workload`: the conditions say whether it lacks quota or its queue does not exist |
+| Kueue ignores a project | The `kueue.openshift.io/managed=true` label on the namespace |
 
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: operators.coreos.com/v1alpha1
-kind: Subscription
-metadata:
-  name: gpu-operator-certified
-  namespace: nvidia-gpu-operator
-spec:
-  channel: v24.9
-  installPlanApproval: Automatic
-  name: gpu-operator-certified
-  source: certified-operators
-  sourceNamespace: openshift-marketplace
-EOF
+**Simulator:** ask for more GPUs than the queue has. Find the reason in the `Workload` object, then tell apart "waiting for its turn" and "will never run".
 
-# Create ClusterPolicy
-cat <<EOF | oc apply -f -
-apiVersion: nvidia.com/v1
-kind: ClusterPolicy
-metadata:
-  name: gpu-cluster-policy
-spec:
-  operator:
-    defaultRuntime: crio
-  driver:
-    enabled: true
-  toolkit:
-    enabled: true
-  devicePlugin:
-    enabled: true
-  dcgmExporter:
-    enabled: true
-  gfd:
-    enabled: true
-EOF
-```
+## Star charts
 
-Wait for `ClusterPolicy` to become `Ready`:
-```bash
-oc get clusterpolicy gpu-cluster-policy -o jsonpath='{.status.state}'
-```
+| Read | To learn |
+|------|----------|
+| [GPU as a Service with Kueue](https://developers.redhat.com/articles/2026/06/29/implement-gpu-as-a-service-kueue) | The whole pattern, from quotas to MIG |
+| [Hardware profiles and accelerators](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_set_up_hardware_profiles_and_accelerators) | How to offer hardware to users |
+| [Manage workloads at scale](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/administer-managing_workloads_with_kueue) | How Kueue fits into OpenShift AI, and its restrictions |
+| [Observability dashboards](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-observability_dashboards) | What each built-in dashboard shows |
+| `rhoai-gitops` notes on [MIG](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/gpu-mig.md) and [DRA](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/gpu-dra.md) | Two ways to split and request GPUs |
 
-Expected: `ready`
+## Done when
 
-##### 4. Verify `nvidia-smi` from a GPU pod
+- [ ] A workload gets a GPU through a hardware profile
+- [ ] You have seen a workload wait in a queue, and later run
+- [ ] You can show who is using the GPUs right now
+- [ ] You can answer the customer question in two minutes, without notes
 
-```bash
-oc run gpu-test --image=nvidia/cuda:12.3.0-base-ubi9 \
-  --restart=Never --rm -it \
-  --limits='nvidia.com/gpu=1' \
-  -n mission-control \
-  -- nvidia-smi
-```
-
-Expected: NVIDIA-SMI output showing the GPU model and driver version.
-
-#### Science Crew 💻
-
-##### 1. Verify accelerator profile in the dashboard
-
-In the dashboard: **Settings** → **Accelerator profiles**
-
-Confirm `NVIDIA GPU` appears as an available profile.
-
-##### 2. Launch a GPU workbench
-
-Create a new workbench in `mission-control`:
-- **Image**: `Standard Data Science` (latest)
-- **Accelerator**: `NVIDIA GPU` — set count to `1`
-
-Wait for `Running`, then open JupyterLab and run:
-
-```python
-import subprocess
-result = subprocess.run(['nvidia-smi'], capture_output=True, text=True)
-print(result.stdout)
-```
-
-Expected: nvidia-smi output inside the notebook.
-
----
-
-### Track B — Fake GPUs for learning
-
-#### Systems Engineering ⚙️
-
-##### 1. Deploy fake-gpu-operator
-
-```bash
-# Clone the repo
-git clone https://github.com/run-ai/fake-gpu-operator.git
-cd fake-gpu-operator
-
-# Deploy using the provided manifests
-kubectl apply -f deployments/fake-gpu-operator/
-```
-
-Or use Helm:
-```bash
-helm repo add fake-gpu-operator https://run-ai.github.io/fake-gpu-operator
-helm repo update
-helm install fake-gpu-operator fake-gpu-operator/fake-gpu-operator \
-  --namespace fake-gpu-operator \
-  --create-namespace \
-  --set gpu.count=2 \
-  --set gpu.vram=24576
-```
-
-##### 2. Confirm nodes advertise GPUs
-
-```bash
-oc describe node <worker-node> | grep -A5 "Capacity:"
-```
-
-Expected: `nvidia.com/gpu: 2` (or your configured count) under `Capacity` and `Allocatable`.
-
-#### Science Crew 💻
-
-##### 1. Schedule a GPU-requesting pod
-
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: v1
-kind: Pod
-metadata:
-  name: fake-gpu-test
-  namespace: mission-control
-spec:
-  containers:
-  - name: test
-    image: busybox
-    command: ["sleep", "300"]
-    resources:
-      limits:
-        nvidia.com/gpu: "1"
-  restartPolicy: Never
-EOF
-
-oc get pod fake-gpu-test -n mission-control
-```
-
-Expected: Pod reaches `Running` status (fake GPUs are allocated, no CUDA execution happens).
-
-```bash
-# Cleanup
-oc delete pod fake-gpu-test -n mission-control
-```
-
-##### 2. Verify dashboard shows GPU capacity
-
-In the dashboard: **Settings** → **Accelerator profiles** — confirm a GPU profile appears.
-
-## GO / NO-GO Checks
-
-**Track A**
-- [ ] GO — `oc get nodes -l nvidia.com/gpu.present=true` returns GPU nodes
-- [ ] GO — `oc get clusterpolicy -o jsonpath='{.items[0].status.state}'` returns `ready`
-- [ ] GO — `nvidia-smi` from a GPU pod shows driver version and GPU model
-- [ ] GO — Accelerator profile visible in RHOAI dashboard Settings
-
-**Track B**
-- [ ] GO — `oc describe node <worker> | grep nvidia.com/gpu` shows non-zero capacity
-- [ ] GO — Pod requesting `nvidia.com/gpu: 1` reaches `Running` state
-- [ ] GO — RHOAI dashboard shows GPU accelerator profile
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| MachineSet stuck in `Provisioning` (Track A) | AWS quota exceeded or wrong instance type | Check EC2 console for provisioning errors; request quota increase for `g6` via AWS Service Quotas |
-| `ClusterPolicy` stays `notReady` (Track A) | Driver install failed or node not tainted correctly | `oc get pods -n nvidia-gpu-operator` → find failing pod; `oc logs <pod>` for details |
-| `nvidia-smi` fails with "no NVIDIA devices" | GPU Operator toolkit not fully initialised | Wait 5 min after ClusterPolicy `ready` and retry; toolkit validation sometimes lags |
-| Fake GPU pod stays `Pending` | fake-gpu-operator DaemonSet not running on target node | `oc get pods -n fake-gpu-operator` — ensure DaemonSet pod is `Running` on target node |
-
-## Mission Success Criteria
-
-At least one node in the cluster exposes `nvidia.com/gpu` capacity, an accelerator profile is visible in the RHOAI dashboard, and a workload (real or fake) successfully requests and is allocated a GPU unit.
+**Next:** 🌍 [Earth](../03-earth/README.md).

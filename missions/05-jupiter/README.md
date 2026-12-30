@@ -1,184 +1,78 @@
-# Mission 5 — Jupiter · Experimenting
+# 🟤 Mission 5 · Jupiter: Models as a Service
 
 > [!NOTE]
-> **Did you know?** Jupiter's Great Red Spot is a storm that has been raging for at least 350 years — and it is wide enough to swallow three Earths. Despite being the largest planet, Jupiter has the shortest day: it completes one full rotation in just under 10 hours. It also acts as the solar system's bouncer, its gravity deflecting or capturing many comets and asteroids that might otherwise head toward the inner planets.
+> **Did you know?** Jupiter is more massive than all the other planets together, more than twice over. It also has the shortest day of them all: it turns once in just under 10 hours.
 
-## Mission Briefing
+## Why it matters
 
-Jupiter is the largest planet in the solar system — and this mission is the broadest in the Odyssey. You've crossed the asteroid belt. Now the Science Crew takes the helm. Jupiter is where experiments run at scale: Kubeflow Pipelines for reproducibility, MLflow for tracking, and Training Hub for fine-tuning. Connect the dots between data, models, and metrics. This is where good science becomes great engineering. 🔭🧪
+Once a company has two models and three teams, it needs answers: who can use which model, how much, and who pays. Models as a Service puts one gateway in front of all the models, your own and external ones. Teams get an API key in minutes and the platform keeps control. For the app crew, this is where the cluster disappears and only an API remains.
 
-## Pre-launch Checklist
+**Before you launch:** at least one model works ([Earth](../03-earth/README.md) or [Mars](../04-mars/README.md)).
 
-- ☀️ Sun mission complete — `aipipelines` component enabled in `DataScienceCluster`
-- ♂️ Mars mission complete — Kueue and the training operator are enabled (needed for Training Hub jobs)
-- S3-compatible storage available for pipeline artifacts (AWS S3 bucket is sufficient)
-- `oc` access with `cluster-admin` privileges
+## What you should be able to explain
 
-## Flight Plan
+- What a subscription controls, what an authorization policy controls, and why a model needs both
+- What the difference is between `401`, `403` and `429` for the person who calls
+- Why the limit is in tokens and not in requests
+- What you gain by putting an external model behind the same gateway
+- When a tenant is worth it, and when a subscription is enough
 
-### Systems Engineering ⚙️
+## Your challenge
 
-#### 1. Verify pipelines and MLflow components
+### Platform crew ⚙️
 
-```bash
-oc get datasciencecluster default-dsc \
-  -o jsonpath='{.spec.components.datasciencepipelines.managementState}'
-```
+1. Enable Models as a Service and publish one model.
+2. Create two subscriptions for two teams, with different limits.
+3. Add an external model behind the same gateway. *(optional, needs a key from a provider)*
 
-Expected: `Managed`
+### App crew 💻
 
-```bash
-# Verify pipeline backend pods
-oc get pods -n redhat-ods-applications | grep -E 'pipeline|mlflow'
-```
+1. Create your own API key and call the model from code, with any OpenAI client.
+2. Reach your limit. What should a good application do then?
+3. Connect a tool that you already use, such as a chat interface or a coding assistant.
 
-#### 2. Connect S3 storage for pipeline artifacts
+### Together 🤝
 
-In the dashboard: **Data Science Projects** → `mission-control` → **Data connections** → **Add data connection**
+Agree on an answer for this customer: *"Every department pays for its own AI provider with a credit card. How do we bring order without slowing anybody down?"*
 
-Fill in your S3 credentials (key, secret, region, endpoint, bucket). This connection is used by both pipelines and MLflow.
+## 📡 Telemetry
 
-#### 3. Wire the MLflow tracking URI into the namespace
+**The question to answer:** who consumes, and how much?
 
-```bash
-# Get the MLflow route
-MLFLOW_URL=$(oc get route mlflow -n redhat-ods-applications -o jsonpath='{.spec.host}')
-echo "http://$MLFLOW_URL"
+| Signal | Where | What it tells you |
+|--------|-------|-------------------|
+| Tokens per subscription and model | **Observe & monitor**, *Usage* *(Technology Preview, exports CSV)* | What to show, or charge, to each team |
+| Requests rejected by the limit | Same dashboard, *Rate limited* | Whether a limit is too low or somebody abuses it |
+| Gateway latency and errors | Istio and Authorino metrics in Prometheus | Whether the time is lost before the model |
 
-# Create a ConfigMap so notebooks and jobs can pick it up
-cat <<EOF | oc apply -f -
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: mlflow-config
-  namespace: mission-control
-data:
-  MLFLOW_TRACKING_URI: "http://$MLFLOW_URL"
-EOF
-```
+The metrics do not name users by default. Turning that on is a privacy decision, so ask before you do it.
 
-#### 4. Expose MLflow UI for the Science Crew
+## 🆘 Houston, we have a problem
 
-The MLflow UI is accessible at the route above. Share the URL with the Science Crew.
+| Symptom | Where to look first |
+|---------|---------------------|
+| ⚠️ A call without an API key answers `200` | Connectivity Link started before its dependencies and enforces nothing. Check that `Kuadrant` is ready, and restart its operator |
+| A published model stays `Pending` | It needs a subscription *and* an authorization policy, even if its pods are healthy |
+| A valid key gets `403` | The authorization policy of that model |
+| Long answers are cut after about 45 seconds | The Connectivity Link version: 1.5.0 has this bug, and 1.5.1 fixes it |
+| A client uses the model but its token count does not move | The endpoint. Only `/v1/chat/completions` counts tokens; `/v1/messages` and `/v1/responses` do not |
 
-### Science Crew 💻
+**Simulator:** produce a `401`, a `403` and a `429` on purpose. Your partner must say, from the response alone, what you broke.
 
-#### 1. Run your first Kubeflow Pipeline
+## Star charts
 
-In the dashboard: **Data Science Projects** → `mission-control` → **Pipelines** → **Create pipeline**
+| Read | To learn |
+|------|----------|
+| [Configure and manage Models as a Service](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas) | Installation, subscriptions and policies |
+| [Monitor usage](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-maas_observability) | The dashboard, and what each number means |
+| [Set up several tenants](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-set_up_maas_multi_tenancy) | How to isolate teams from each other |
+| [MaaS scripts in `rhoai-serving`](https://github.com/alvarolop/rhoai-serving/blob/main/docs/011-maas.md) | Subscriptions, keys and tests to copy from |
 
-**Option A — Import a sample YAML pipeline:**
+## Done when
 
-Download the sample pipeline from the RHOAI examples:
-```bash
-curl -L https://raw.githubusercontent.com/kubeflow/pipelines/master/samples/core/condition/condition.py \
-  -o condition_pipeline.py
-```
+- [ ] Two teams call the same model with different limits
+- [ ] A call without a key is rejected
+- [ ] You can show the tokens used by each team
+- [ ] You can answer the customer question in two minutes, without notes
 
-Or use the RHOAI Python SDK to compile a pipeline:
-
-```python
-from kfp import dsl, compiler
-
-@dsl.component(base_image='python:3.11')
-def prepare_data(message: str) -> str:
-    return f"Jupiter data prepared: {message}"
-
-@dsl.component(base_image='python:3.11')
-def train_model(data: str) -> str:
-    import time
-    time.sleep(5)
-    return f"Model trained on: {data}"
-
-@dsl.pipeline(name='jupiter-sample-pipeline')
-def sample_pipeline(message: str = 'Hello from Jupiter!'):
-    prep = prepare_data(message=message)
-    train_model(data=prep.output)
-
-compiler.Compiler().compile(sample_pipeline, 'jupiter_pipeline.yaml')
-```
-
-Upload `jupiter_pipeline.yaml` via the dashboard and create a run.
-
-**Monitor the run:**
-```bash
-oc get pipelinerun -n mission-control -w
-```
-
-Expected final state: `Succeeded`
-
-#### 2. Run a Training Hub experiment
-
-In the dashboard: **Training Hub** → **Create training run**
-
-Settings:
-- **Base model**: a small HuggingFace model (e.g. `facebook/opt-125m` or from the model catalog)
-- **Training type**: SFT (Supervised Fine-Tuning) or LoRA
-- **Dataset**: use a small sample dataset (or upload a JSONL file with 50–100 examples)
-- **Compute**: use the Kueue `training-queue` from Mars
-
-While the Training Hub job runs:
-```bash
-oc get trainingjob -n mission-control -w
-```
-
-#### 3. Track experiments in MLflow
-
-In your workbench, create a notebook:
-
-```python
-import mlflow
-import os
-
-mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "http://mlflow-route"))
-mlflow.set_experiment("jupiter-experiments")
-
-# Log a simulated run
-with mlflow.start_run(run_name="manual-experiment-1"):
-    mlflow.log_param("model", "opt-125m")
-    mlflow.log_param("lr", 0.001)
-    mlflow.log_param("epochs", 3)
-    mlflow.log_metric("train_loss", 2.34)
-    mlflow.log_metric("eval_loss", 2.41)
-    print("Run logged to MLflow")
-```
-
-Open the MLflow UI and navigate to the `jupiter-experiments` experiment — verify the run appears with all logged params and metrics.
-
-#### 4. (Stretch) Chain Training Hub into a pipeline step
-
-Add a pipeline step that submits a Training Hub job and waits for completion before logging results to MLflow. This creates a fully reproducible training pipeline.
-
-```python
-@dsl.component(base_image='python:3.11', packages_to_install=['mlflow'])
-def log_to_mlflow(tracking_uri: str, run_name: str, loss: float):
-    import mlflow
-    mlflow.set_tracking_uri(tracking_uri)
-    with mlflow.start_run(run_name=run_name):
-        mlflow.log_metric("final_loss", loss)
-        print(f"Logged {run_name} with loss={loss}")
-```
-
-## GO / NO-GO Checks
-
-- [ ] GO — `oc get pipelinerun -n mission-control` shows at least one run with `Succeeded` condition
-- [ ] GO — MLflow UI shows the `jupiter-experiments` experiment with at least two logged runs
-- [ ] GO — Training Hub job reaches `Succeeded` state
-- [ ] GO — S3 data connection is visible in the dashboard project
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| Pipeline run stuck in `Running` | Component step failing or image pull error | `oc get pods -n mission-control -l pipelines.kubeflow.org/v2_component=true` → check failing pod logs |
-| MLflow logs not appearing | Wrong `MLFLOW_TRACKING_URI` in the notebook | Print `mlflow.get_tracking_uri()` in the notebook — ensure it matches the route |
-| Training Hub job `Pending` indefinitely | Kueue queue from Mars not correctly linked | Verify `LocalQueue` `training-queue` exists in `mission-control`; check quota |
-| S3 upload fails in pipeline | IAM permissions on the S3 bucket | Test with `aws s3 cp test.txt s3://<bucket>/test.txt` from a pod; check bucket policy |
-
-## Mission Success Criteria
-
-A Kubeflow Pipeline run completes successfully, a Training Hub experiment finishes, and both appear as tracked runs in the MLflow UI with logged parameters and metrics.
-
-## Bonus Mission Objective
-
-Build a pipeline that: (1) downloads a small dataset, (2) runs a Training Hub fine-tuning job, (3) evaluates the fine-tuned model on a test set, and (4) logs all metrics to MLflow — creating a fully end-to-end reproducible ML workflow.
+**Next:** 🛡️ [Ganymede](../05-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).

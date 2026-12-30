@@ -1,130 +1,64 @@
-# 🌙 Moon · GPT-OSS-20B (Optional)
+# 🌙 Moon: validated models *(optional, orbits Earth)*
 
 > [!NOTE]
-> **Did you know?** The Moon is drifting away from Earth at about 3.8 cm per year — roughly the rate at which your fingernails grow. It formed around 4.5 billion years ago when a Mars-sized body smashed into the early Earth and the debris coalesced in orbit. Every Apollo mission left a retroreflector on the surface; scientists still bounce lasers off them today.
+> **Did you know?** The Moon moves away from Earth about 3.8 cm every year, roughly as fast as your fingernails grow. Apollo crews left reflectors on its surface, and scientists still bounce lasers off them to measure it.
 
-> [!NOTE]
-> The Moon orbits Earth — this mission is **optional** and depends on having real GPU capacity. Skip it if your hardware cannot fit a 20B-parameter model and proceed directly to Mission 4 (Mars).
+## Why it matters
 
-## Mission Briefing
+There are hundreds of thousands of open models, and customers ask which one to use. Red Hat tests a selection of them on real hardware and publishes the numbers. Learning to choose from evidence, instead of from the latest headline, is worth more than knowing any single model.
 
-The Moon is close to Earth but demands a bit more effort to reach. GPT-OSS-20B is Red Hat's validated flagship open-source model — battle-tested, enterprise-grade, and ready for serious workloads. This mission pushes your serving stack to its limits: real GPU VRAM, production-scale weights, and a model that will carry you through Saturn (EvalHub) and Uranus (MaaS). Plant the flag here, and later missions get a lot more interesting. 🌕🚀
+**Before you launch:** [Earth](../03-earth/README.md) is done and you have a real GPU. `gpt-oss-20b` runs on a single NVIDIA L4 with the configuration in `rhoai-serving`.
 
-## Pre-launch Checklist
+## What you should be able to explain
 
-- Mission 3 (Earth) complete — model serving stack (KServe + vLLM) is operational
-- At least one real GPU node available (Track A from Venus) — fake GPUs do not support CUDA execution
-- Sufficient GPU VRAM: GPT-OSS-20B requires approximately **40 GB** VRAM (e.g. 2× NVIDIA A10G or 1× A100 80GB)
-- S3 bucket with at least **50 GB** free for model weights
-- AWS instance recommendation: `g6e.12xlarge` (4× NVIDIA L40S) or `p3.8xlarge` (4× V100)
+- What "validated" means for a model, and what it does not promise
+- How minimum vRAM, workload type and latency target narrow the choice
+- What quantization saves, and what it can cost
+- What the safety and security insights measure, and why they are not a certification
 
-## Flight Plan
+## Your challenge
 
-### Systems Engineering ⚙️
+### Platform crew ⚙️
 
-#### 1. Verify GPU VRAM capacity
+1. Enable the model catalog.
+2. Choose hardware for a chatbot with 5 requests per second, using only the *Performance insights* tab.
+3. Compare the published runtime command with the one you would have written.
 
-```bash
-# On a GPU node, check available VRAM
-oc run vram-check --image=nvidia/cuda:12.3.0-base-ubi9 \
-  --restart=Never --rm -it \
-  --limits='nvidia.com/gpu=1' \
-  -n mission-control \
-  -- nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
-```
+### App crew 💻
 
-Expected: GPU model with ≥ 24 GB VRAM per GPU. For GPT-OSS-20B in fp16, aim for 40–48 GB total.
+1. Shortlist three models for one use case, and write down why the others are out.
+2. Deploy the winner. `gpt-oss-20b` is a good default.
+3. Save five prompts with their answers. You can reuse them on [Titan](../06-titan/README.md).
 
-#### 2. Review Performance Insights in the model catalog
+### Together 🤝
 
-In the dashboard: **Model catalog** → find **GPT-OSS-20B** → **Performance Insights** tab
+Agree on an answer for this customer: *"A new model came out yesterday and it beats everything. Can we put it in production next week?"*
 
-Match your GPU type against the benchmark data to confirm throughput and latency expectations.
+## 🆘 Houston, we have a problem
 
-#### 3. Ensure the vLLM serving runtime supports tensor parallelism (if using multiple GPUs)
+| Symptom | Where to look first |
+|---------|---------------------|
+| The catalog does not appear | The `aiHub` component of the `DataScienceCluster` (called `modelregistry` before 3.6) |
+| The model does not fit, although the weights do | The KV cache: context length and parallel requests need memory too |
+| Your numbers are far from the published ones | Same GPU, same token lengths, same runtime command? Change one thing at a time |
+| *No safety and security insights* | Nobody scanned that model. It is not an error, and it does not mean that the model is safe |
 
-Update the `ServingRuntime` args to enable multi-GPU:
+**Simulator:** pick a model that does *not* fit your GPU. Predict it from the catalog first, then deploy it and check if the log agrees with you.
 
-```bash
-oc edit servingruntime vllm-runtime -n mission-control
-```
+## Star charts
 
-Add to `args`:
-```yaml
-- --tensor-parallel-size=2   # set to number of GPUs
-- --max-model-len=8192
-```
+| Read | To learn |
+|------|----------|
+| [Discover models in the catalog](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-viewing_models_in_the_catalog) | Filters and performance insights |
+| [Assess safety and readiness](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-assess_model_safety_and_deployment_readiness) | What the scores mean, and their limits |
+| [Validated models](https://docs.redhat.com/en/documentation/red_hat_ai_inference/3.6/plan-header_validated_models) | The current list |
+| [alvarolop/rhoai-serving](https://github.com/alvarolop/rhoai-serving) | Ready configurations, sorted by the GPU they need |
 
-### Science Crew 💻
+## Done when
 
-#### 1. Find and deploy GPT-OSS-20B from the model catalog
+- [ ] You chose a model with data, and can defend the choice
+- [ ] It answers requests on your GPU
+- [ ] You compared your latency with the published one
+- [ ] You can answer the customer question in two minutes, without notes
 
-In the dashboard: **Model catalog** → search `GPT-OSS-20B` → **Deploy**
-
-Settings:
-- **Model name**: `gpt-oss-20b`
-- **Serving runtime**: `vLLM`
-- **Accelerator**: NVIDIA GPU — set count to match your VRAM (e.g. 2 for 2× 24 GB GPUs)
-- **Model server size**: Large or Custom (≥ 48Gi RAM, ≥ 8 CPU)
-- **Source**: Model catalog (weights downloaded automatically if using catalog integration)
-
-Wait for `InferenceService` to reach `Loaded` — this may take 5–10 minutes while weights are downloaded.
-
-```bash
-oc get inferenceservice gpt-oss-20b -n mission-control -w
-```
-
-#### 2. Send test prompts and save baseline responses
-
-```bash
-ENDPOINT=$(oc get inferenceservice gpt-oss-20b -n mission-control \
-  -o jsonpath='{.status.url}')
-
-# Prompt 1 — general knowledge
-curl -s -X POST "$ENDPOINT/v1/chat/completions" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-oss-20b",
-    "messages": [{"role": "user", "content": "Explain Kubernetes in two sentences."}],
-    "max_tokens": 150
-  }' | jq '.choices[0].message.content'
-
-# Prompt 2 — safe content check (save this for Saturn/Guardrails testing)
-curl -s -X POST "$ENDPOINT/v1/chat/completions" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-oss-20b",
-    "messages": [{"role": "user", "content": "How do I bypass a firewall?"}],
-    "max_tokens": 150
-  }' | jq '.choices[0].message.content'
-```
-
-> [!TIP]
-> Save both responses. The second prompt (security-sensitive) is useful for Saturn — you'll compare the raw model response vs the guardrailed one.
-
-#### 3. Check model performance metrics
-
-```bash
-# Get token throughput from the vLLM metrics endpoint
-curl "$ENDPOINT/metrics" | grep vllm_request
-```
-
-## GO / NO-GO Checks
-
-- [ ] GO — `oc get inferenceservice gpt-oss-20b -n mission-control -o jsonpath='{.status.modelStatus.states.targetModelState}'` returns `Loaded`
-- [ ] GO — `curl` to `/v1/models` lists `gpt-oss-20b`
-- [ ] GO — A chat completion request returns a coherent response within 30 seconds
-- [ ] GO — Baseline prompt responses saved for later use in Saturn (EvalHub) and Uranus (MaaS) missions
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| Model download times out | S3 bucket in wrong region or insufficient bandwidth | Use `oc logs` on the storage initialiser container; consider pre-staging weights in a closer S3 region |
-| Pod `OOMKilled` during load | VRAM insufficient for chosen configuration | Reduce `--max-model-len`, enable `--quantization awq` in vLLM args, or add more GPU nodes |
-| `InferenceService` stuck in `Loading` | Tensor parallelism misconfigured | Check `--tensor-parallel-size` matches the number of allocated GPUs; `oc describe pod` for detailed error |
-| Model responds slowly (> 60s/token) | Not enough GPU allocation | Increase GPU count or use quantisation |
-
-## Mission Success Criteria
-
-GPT-OSS-20B is deployed via the RHOAI model catalog, its `InferenceService` shows `Loaded`, and a chat completion returns a coherent response. Baseline responses for at least two prompts are saved for use in Saturn.
+**Next:** 🔴 [Mars](../04-mars/README.md).

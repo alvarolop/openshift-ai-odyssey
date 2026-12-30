@@ -1,181 +1,68 @@
-# Mission 7 — Uranus · Models-as-a-Service (MaaS)
+# 🔵 Mission 7 · Uranus: agentic AI with OGX and MCP
 
 > [!NOTE]
-> **Did you know?** Uranus rotates on its side — its axial tilt is 98 degrees, probably the result of a massive ancient collision. This means each pole gets around 42 years of continuous sunlight followed by 42 years of darkness. It is also the coldest planetary atmosphere in the solar system, reaching −224 °C, despite not being the farthest planet.
+> **Did you know?** Uranus spins on its side, tilted 98 degrees, probably after a huge collision long ago. Each pole gets about 42 years of sunlight, followed by 42 years of darkness.
 
-## Mission Briefing
+## Why it matters
 
-Uranus rotates on its side — unorthodox, and quietly powerful. MaaS is your model governance layer: token-gated access, usage tracking, and quota enforcement for any deployed model. Think of it as Mission Control issuing launch authorisations — not every crew member can fire the rockets whenever they want. This mission publishes your model through a governed API gateway and verifies that only authorised callers get through. 🔐🛸
+A chatbot answers. An agent does things: it searches your documents, calls your systems and decides the next step. That is where the value is, and also where the risk starts. This mission is about giving a model knowledge and tools through standard interfaces, so that you can change the model or the framework without starting again.
 
-## Pre-launch Checklist
+**Before you launch:** a model that supports tool calling, better if it is behind [Jupiter](../05-jupiter/README.md). A small model works, but it will choose the wrong tool more often.
 
-- ☀️ Sun mission complete — `DataScienceCluster` is `Ready`
-- 🌍 Earth mission complete — at least one model endpoint is deployed and serving inference
-- `oc` access with `cluster-admin`
-- Database available for the MaaS gateway (an in-cluster PostgreSQL ephemeral instance is enough for learning)
+## What you should be able to explain
 
-## Flight Plan
+- What turns a chat into an agent: the loop, the tools and the memory
+- What OGX does for you, and when you would run the loop in your own code
+- What RAG solves, and why most bad answers are really bad searches
+- What MCP standardizes, and why a gateway in front of the MCP servers matters
+- Which parts are generally available in 3.6, and which are still a preview
 
-### Systems Engineering ⚙️
+## Your challenge
 
-#### 1. Verify MaaS prerequisites
+### Platform crew ⚙️
 
-```bash
-# Check that MaaS (llm-d gateway / RHOAI MaaS component) is enabled
-oc get datasciencecluster default-dsc \
-  -o jsonpath='{.spec.components}'
-```
+1. Enable OGX and the Gen AI Studio playground.
+2. Deploy an MCP server and publish it through the MCP gateway.
+3. Give two groups different tools from the same address.
 
-MaaS in RHOAI 3.4 is managed via the dashboard and requires:
-- A database backend (for storing subscriptions/tokens)
-- TLS configured on the cluster ingress
-- Dashboard feature flag enabled
+### App crew 💻
 
-Enable via dashboard feature flags:
-```bash
-oc edit configmap odh-dashboard-config -n redhat-ods-applications
-```
+1. In the playground, ask about a document of yours, first without RAG and then with it.
+2. Add an MCP tool and watch when the model decides to call it.
+3. Move the same idea to code: with OGX and the Responses API, or with a framework such as LangGraph.
 
-Add under `dashboardConfig`:
-```yaml
-disableModelServing: false
-disableKServe: false
-disableModelMesh: false
-```
+### Together 🤝
 
-#### 2. Create the database secret for MaaS gateway
+Agree on an answer for this customer: *"We want an agent that opens support tickets. What can go wrong, and who is responsible?"*
 
-```bash
-# If using an in-cluster PostgreSQL (for learning purposes):
-oc new-app postgresql-ephemeral \
-  -p POSTGRESQL_USER=maas \
-  -p POSTGRESQL_PASSWORD=maas-secret \
-  -p POSTGRESQL_DATABASE=maasdb \
-  -n redhat-ods-applications
+## 🆘 Houston, we have a problem
 
-# Create the MaaS gateway database secret
-cat <<EOF | oc apply -f -
-apiVersion: v1
-kind: Secret
-metadata:
-  name: maas-db-secret
-  namespace: redhat-ods-applications
-type: Opaque
-stringData:
-  DATABASE_URL: "postgresql://maas:maas-secret@postgresql.redhat-ods-applications.svc.cluster.local:5432/maasdb"
-EOF
-```
+| Symptom | Where to look first |
+|---------|---------------------|
+| An OpenAI client cannot talk to OGX | The base URL: it must end in `/v1` |
+| The model never calls a tool | Whether it supports tool calling, and whether vLLM runs with `--enable-auto-tool-choice` |
+| The answer ignores your documents | The search first: is the right passage found? Only then look at the prompt |
+| Tools are listed, but every call ends in `504` | The network policy of the MCP server does not admit the gateway pods. Set `spec.network.ingressFrom` |
+| An MCP server disappears from the gateway after an edit | The dashboard removes that field when it saves. Edit those servers with `oc` |
+| You cannot deploy the OpenShift MCP server from the catalog | It requires an MCP gateway with guardrails first |
 
-#### 3. Verify MaaS gateway health
+**Simulator:** give a tool a vague description, such as "does things with data". See how often the agent picks it, then fix only the description.
 
-```bash
-oc get pods -n redhat-ods-applications | grep maas
-```
+## Star charts
 
-Expected: MaaS gateway pod(s) in `Running` state.
+| Read | To learn |
+|------|----------|
+| [Hospital help desk tutorial](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/get_started-learn_openshift_ai_through_a_hospital_helpdesk_example) | RAG, tools and an agent, step by step |
+| [The Gen AI playground](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-rhoai_3_use_the_gen_ai_playground) | Try models, documents and tools without code |
+| [OGX overview and APIs](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-ogx_overview_and_apis) | What it offers, and the support level of each part |
+| [Configure agentic workflows](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-configure_agentic_workflows) | MCP servers and permissions |
+| [MCP on OpenShift](https://github.com/alvarolop/rhoai-agentic/blob/main/docs/003-mcp-on-openshift.md) | A gateway with tools per group |
 
-```bash
-MAAS_ROUTE=$(oc get route maas-gateway -n redhat-ods-applications -o jsonpath='{.spec.host}')
-curl "https://$MAAS_ROUTE/healthz"
-```
+## Done when
 
-Expected: `{"status":"ok"}` or HTTP 200.
+- [ ] An answer cites your own document
+- [ ] An agent calls a tool, and you can show the call
+- [ ] Two users see different tools at the same address
+- [ ] You can answer the customer question in two minutes, without notes
 
-### Science Crew 💻
-
-#### 1. Publish a model through MaaS
-
-In the dashboard: **Model serving** → select your deployed model (e.g. `gpt-oss-20b` or `earth-model`) → **Publish via MaaS**
-
-Or via API:
-```bash
-MAAS_ROUTE=$(oc get route maas-gateway -n redhat-ods-applications -o jsonpath='{.spec.host}')
-
-# Publish the model (admin token required)
-curl -X POST "https://$MAAS_ROUTE/v1/models" \
-  -H "Authorization: Bearer <admin-token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "my-published-model",
-    "endpoint": "http://earth-model.mission-control.svc.cluster.local/v1",
-    "description": "Earth mission model published through MaaS"
-  }'
-```
-
-#### 2. Create a subscription token for a consumer
-
-In the dashboard: **Models-as-a-Service** → select your model → **Create subscription**
-
-Assign:
-- **Consumer name**: `team-science-crew`
-- **Rate limit**: 100 requests/hour
-- **Quota**: 10,000 tokens/day
-
-Note the generated token — you'll use it in the next step.
-
-Or via API:
-```bash
-curl -X POST "https://$MAAS_ROUTE/v1/subscriptions" \
-  -H "Authorization: Bearer <admin-token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "my-published-model",
-    "consumer": "team-science-crew",
-    "rate_limit": 100,
-    "token_quota": 10000
-  }' | jq '.access_token'
-```
-
-Save the returned `access_token`.
-
-#### 3. Call the governed endpoint
-
-**With a valid token (should succeed):**
-```bash
-USER_TOKEN="<access_token_from_step_2>"
-MAAS_ROUTE=$(oc get route maas-gateway -n redhat-ods-applications -o jsonpath='{.spec.host}')
-
-curl -X POST "https://$MAAS_ROUTE/v1/chat/completions" \
-  -H "Authorization: Bearer $USER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "my-published-model",
-    "messages": [{"role": "user", "content": "Tell me about mission Uranus."}],
-    "max_tokens": 50
-  }' | jq '{status: .choices[0].message.content}'
-```
-
-Expected: HTTP 200 with a response.
-
-**Without a token (should fail):**
-```bash
-curl -X POST "https://$MAAS_ROUTE/v1/chat/completions" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "my-published-model",
-    "messages": [{"role": "user", "content": "Unauthorised call."}]
-  }'
-```
-
-Expected: HTTP 401 Unauthorized.
-
-## GO / NO-GO Checks
-
-- [ ] GO — MaaS gateway pod is `Running` in `redhat-ods-applications`
-- [ ] GO — `curl https://$MAAS_ROUTE/healthz` returns HTTP 200
-- [ ] GO — Published model appears in the MaaS catalog in the dashboard
-- [ ] GO — `curl` with a valid token returns HTTP 200 with a model response
-- [ ] GO — `curl` without a token (or with an invalid token) returns HTTP 401
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| MaaS gateway pod fails to start | Database connection error | `oc logs -n redhat-ods-applications <maas-pod>` — check `DATABASE_URL` in the secret; verify PostgreSQL is running |
-| Model publish fails with 404 | Dashboard config flags not set or restart needed | `oc rollout restart deployment rhods-dashboard -n redhat-ods-applications` after setting config flags |
-| Valid token returns 401 | Token not yet propagated to gateway | Wait 30s for sync and retry; check gateway logs for token validation errors |
-| Rate limiting not enforced | Gateway not in enforcing mode | Check MaaS gateway config — some deployments default to audit mode |
-
-## Mission Success Criteria
-
-A model is published through the MaaS gateway, a consumer token is created, a request with the valid token returns a model response (HTTP 200), and a request without a token is rejected (HTTP 401).
+**Next:** 🌊 [Neptune](../08-neptune/README.md).

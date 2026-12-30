@@ -1,229 +1,79 @@
-# Mission 4 — Mars · Distributed Workloads
+# 🔴 Mission 4 · Mars: distributed inference
 
 > [!NOTE]
-> **Did you know?** Mars is home to Olympus Mons, the tallest volcano in the solar system at 21 km high and 600 km wide — roughly the size of France. It is so wide that if you stood on the rim, the opposite edge would be below the horizon. A Martian day (sol) is just 37 minutes longer than an Earth day, which made it easier for NASA to schedule rover operations.
+> **Did you know?** Mars is home to Olympus Mons, a volcano about 22 km high and 600 km wide. It is so wide that, from its edge, the slope hides behind the horizon. A Martian day is only about 40 minutes longer than ours.
 
-## Mission Briefing
+## Why it matters
 
-Mars is the last frontier of the inner system — red, rugged, and demanding real engineering muscle. This mission transforms your cluster from a single-model server into a distributed AI training platform. You'll enable Kueue for workload queuing, configure hardware profiles, and submit your first multi-node training job. This is the last stop before the asteroid belt. Cross it only when everything here is working. ⚔️🪐
+One replica of a model is a demo. With several replicas, a plain load balancer sends each request anywhere, and every replica computes the same system prompt again. llm-d routes each request to the replica that already has part of the work done. The result is a faster answer with the same GPUs, and that is an easy argument to defend in front of a customer.
 
-## Pre-launch Checklist
+**Before you launch:** [Earth](../03-earth/README.md) is done. You need two replicas to see the effect. With one GPU or none, use the CPU example of the docs or two small models: you lose the speed, not the lesson.
 
-- ☀️ Sun mission complete — `DataScienceCluster` is `Ready`
-- 🌋 Venus mission complete — at least one GPU node pool is available (real GPUs recommended for actual training; fake GPUs work for scheduling tests)
-- `cluster-admin` access to enable operators and configure quotas
+## What you should be able to explain
 
-## Flight Plan
+- What the KV cache and the prefix cache are, and why routing should know about them
+- What the endpoint picker (EPP) looks at before it chooses a replica
+- The difference between `InferenceService` and `LLMInferenceService`
+- What splitting prefill and decode solves, and when it is not worth it
+- Why you scale a model on queue length and not on GPU utilization
 
-### Systems Engineering ⚙️
+## Your challenge
 
-#### 1. Enable distributed workloads components in DataScienceCluster
+### Platform crew ⚙️
 
-```bash
-oc edit datasciencecluster default-dsc
-```
+1. Prepare the gateway and the operators that llm-d needs.
+2. Deploy a model with two replicas and the scheduler.
+3. Decide how it scales: which signal, which limits, and how long a new replica takes to be useful.
 
-Set these components to `Managed`:
-```yaml
-spec:
-  components:
-    kueue:
-      managementState: Managed
-    trainingoperator:
-      managementState: Managed
-    ray:
-      managementState: Managed
-```
+### App crew 💻
 
-Wait for all pods to be ready:
-```bash
-oc get pods -n redhat-ods-applications | grep -E 'kueue|training|ray'
-```
+1. Send many requests that share a long system prompt, and note the time to first token.
+2. Repeat with a different system prompt in every request. Explain the difference.
+3. Write down three targets that a chatbot user would notice.
 
-#### 2. Create a ClusterQueue and ResourceFlavour
+### Together 🤝
 
-```bash
-# Define a resource flavour for GPU nodes
-cat <<EOF | oc apply -f -
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: ResourceFlavor
-metadata:
-  name: gpu-flavor
-spec:
-  nodeLabels:
-    nvidia.com/gpu.present: "true"
-EOF
+Agree on an answer for this customer: *"Our chatbot is slow at ten in the morning. Do we buy more GPUs?"*
 
-# Create a ClusterQueue with GPU quota
-cat <<EOF | oc apply -f -
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: ClusterQueue
-metadata:
-  name: ai-training-queue
-spec:
-  namespaceSelector: {}
-  resourceGroups:
-    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
-      flavors:
-        - name: gpu-flavor
-          resources:
-            - name: cpu
-              nominalQuota: "16"
-            - name: memory
-              nominalQuota: 64Gi
-            - name: nvidia.com/gpu
-              nominalQuota: "4"
-EOF
+## 📡 Telemetry
 
-# Create a LocalQueue in your project namespace
-cat <<EOF | oc apply -f -
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: LocalQueue
-metadata:
-  name: training-queue
-  namespace: mission-control
-spec:
-  clusterQueueName: ai-training-queue
-EOF
-```
+**The question to answer:** why is it slow?
 
-#### 3. Configure hardware profiles in RHOAI dashboard
+| Signal | Where | What it tells you |
+|--------|-------|-------------------|
+| Request rate, errors and tokens | **Observe & monitor**, *LLM Traffic* | Whether there is a problem at all |
+| Time to first token, inter-token latency and cache hit rate | *LLM Performance* | Whether the time goes into the queue, the prompt or the answer |
+| Waiting requests and KV cache per replica | *LLM Utilization* | Whether replicas are full, or only one of them is |
 
-In the dashboard: **Settings** → **Hardware profiles** → **Create hardware profile**
+Read them in that order. Use percentiles, never averages: users remember the slow answers.
 
-Create a profile named `GPU Training Node`:
-- **Identifier**: `nvidia.com/gpu`
-- **Count**: `1` (minimum)
-- **Tolerations**: Add toleration for GPU taint if nodes are tainted
+## 🆘 Houston, we have a problem
 
-#### 4. Verify Kueue is admitting workloads
+| Symptom | Where to look first |
+|---------|---------------------|
+| The dashboards are empty | The Cluster Observability Operator, the monitoring stack, and whether anyone has sent traffic yet |
+| The service stays in `HTTPRoutesNotReady` | The gateway, then the `istiod` pod of the OpenShift gateway. The 3.6 release notes describe a crash with no workaround yet |
+| ⚠️ Requests without a token answer `200` | Connectivity Link started before its dependencies and enforces nothing. Check that `Kuadrant` is ready, and restart its operator |
+| One replica does all the work | The scheduler: ready endpoints, and requests per pod |
+| First token is slow and the queue is empty | Long prompts. More replicas will not help |
 
-```bash
-oc get clusterqueue ai-training-queue
-```
+**Simulator:** send steady traffic and remove one replica. Watch the queue, the cache and the first token, and say which one warned you first.
 
-Expected:
-```
-NAME                  COHORT   PENDING WORKLOADS   ADMITTED WORKLOADS
-ai-training-queue              0                   0
-```
+## Star charts
 
-### Science Crew 💻
+| Read | To learn |
+|------|----------|
+| [Distributed inference with llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-deploying_models_using_distributed_inference) | How to deploy it |
+| [Observability for llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-enabling_llmd_observability) | The three dashboards, and how to investigate with them |
+| [Scale model serving](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/optimize-header_rhoai_3_scale_model_serving) | Autoscaling from metrics |
+| [Intelligent routing test](https://github.com/alvarolop/rhoai-serving/blob/main/testing/05-intelligent-routing/README.md) | A way to measure the effect of the routing |
+| [Monitoring models at every level](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/monitoring-models.md) | Which metric to read for each symptom |
 
-#### 1. Submit a sample distributed PyTorchJob
+## Done when
 
-```bash
-cat <<EOF | oc apply -f -
-apiVersion: kubeflow.org/v1
-kind: PyTorchJob
-metadata:
-  name: mars-training-job
-  namespace: mission-control
-  labels:
-    kueue.x-k8s.io/queue-name: training-queue
-spec:
-  pytorchReplicaSpecs:
-    Master:
-      replicas: 1
-      restartPolicy: OnFailure
-      template:
-        spec:
-          containers:
-            - name: pytorch
-              image: quay.io/modh/training:rhoai-3.4
-              command:
-                - python
-                - -c
-                - |
-                  import torch
-                  import torch.distributed as dist
-                  dist.init_process_group(backend='gloo')
-                  rank = dist.get_rank()
-                  world_size = dist.get_world_size()
-                  print(f"Rank {rank}/{world_size} — Mars training job online!")
-                  dist.barrier()
-                  if rank == 0:
-                      print("Distributed training complete. All ranks reporting in.")
-              resources:
-                requests:
-                  cpu: "2"
-                  memory: 4Gi
-    Worker:
-      replicas: 1
-      restartPolicy: OnFailure
-      template:
-        spec:
-          containers:
-            - name: pytorch
-              image: quay.io/modh/training:rhoai-3.4
-              command:
-                - python
-                - -c
-                - |
-                  import torch
-                  import torch.distributed as dist
-                  dist.init_process_group(backend='gloo')
-                  rank = dist.get_rank()
-                  world_size = dist.get_world_size()
-                  print(f"Rank {rank}/{world_size} — worker node reporting in!")
-                  dist.barrier()
-              resources:
-                requests:
-                  cpu: "2"
-                  memory: 4Gi
-EOF
-```
+- [ ] Two replicas answer behind one address
+- [ ] You can show with a chart that shared prompts are faster
+- [ ] A request without a token is rejected
+- [ ] You can answer the customer question in two minutes, without notes
 
-#### 2. Observe Kueue queuing and admission
-
-```bash
-# Watch the Kueue Workload object
-oc get workloads -n mission-control -w
-```
-
-Observe the workload moving through `Pending` → `Admitted` → deleted (once the job completes).
-
-#### 3. Monitor the job
-
-```bash
-oc get pytorchjob mars-training-job -n mission-control -w
-```
-
-Expected final state: `Succeeded`
-
-```bash
-# Check logs from the master
-oc logs -n mission-control \
-  $(oc get pod -n mission-control -l training.kubeflow.org/job-name=mars-training-job,training.kubeflow.org/replica-type=master -o name)
-```
-
-Expected log lines:
-```
-Rank 0/2 — Mars training job online!
-Distributed training complete. All ranks reporting in.
-```
-
-## GO / NO-GO Checks
-
-- [ ] GO — `oc get clusterqueue ai-training-queue` shows `ClusterQueue` exists with non-zero quota
-- [ ] GO — `oc get localqueue training-queue -n mission-control` exists and references the ClusterQueue
-- [ ] GO — `oc get workloads -n mission-control` showed the job moving through `Admitted` state
-- [ ] GO — `oc get pytorchjob mars-training-job -n mission-control -o jsonpath='{.status.conditions[-1].type}'` returns `Succeeded`
-- [ ] GO — Hardware profile appears in RHOAI dashboard Settings
-
-## Abort Conditions & Recovery
-
-| Symptom | Likely cause | Recovery procedure |
-|---------|-------------|--------------------|
-| Workload stays `Pending` indefinitely | ClusterQueue quota exhausted or LocalQueue not linked correctly | `oc describe workload -n mission-control` → check `Status.Conditions` for admission reason; verify LocalQueue `clusterQueueName` matches |
-| PyTorchJob pods `CrashLoopBackOff` | Training image pull failure or entrypoint error | `oc logs <pod> -n mission-control` — check for Python import errors or image issues |
-| `kueue` controller not found | Component not yet `Managed` in DataScienceCluster | `oc get datasciencecluster default-dsc -o jsonpath='{.spec.components.kueue}'` — verify `Managed` and wait for pod |
-| `dist.init_process_group` hangs | Network policy blocking inter-pod communication | Check NetworkPolicy in `mission-control` namespace; ensure master/worker pods can reach each other |
-
-## Mission Success Criteria
-
-Kueue ClusterQueue and LocalQueue are configured, a PyTorchJob is submitted, Kueue admits it through the queue, and the job completes with `Succeeded` status. A hardware profile is visible in the RHOAI dashboard.
-
-## Bonus Mission Objective
-
-Submit two PyTorchJobs simultaneously with the ClusterQueue set to only admit one at a time (lower the `nominalQuota` for GPU to `1`). Observe Kueue queue the second job and admit it only after the first completes. This simulates real multi-team resource governance.
+**Next:** cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
