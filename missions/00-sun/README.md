@@ -65,12 +65,12 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 ### ⚙️ Platform crew leads
 
 1. **Get a cluster.** Install one on AWS, or ask for admin access to one that already exists.
-2. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
-3. **Measure the free space.** Find out how much CPU and memory is left. OpenShift AI will need it.
+2. **Open the door.** Log in as administrator, and give the app crew a user that can create projects.
+3. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
 
 ### 💻 App crew helps
 
-1. **Deploy a small web app.** Open it in your browser, delete its pod and see what brings it back.
+1. **Log in to the cluster.** Create a new project, or check that you can edit one that already exists.
 
 ### Together 🤝
 
@@ -99,7 +99,7 @@ Agree on an answer for this customer: *"We already have a Kubernetes cluster. Wh
 
 - [ ] All nodes are `Ready` and all cluster operators are `Available`
 - [ ] There is a default storage class, and a test PVC works with it
-- [ ] Both crews can log in
+- [ ] The app crew can log in with its own user, and has a project where it can work
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** ⚪ [Mercury](../01-mercury/README.md).
