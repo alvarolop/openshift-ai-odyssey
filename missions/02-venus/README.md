@@ -1,8 +1,5 @@
 # 🟠 Mission 2 · Venus: GPU as a Service
 
-> [!NOTE]
-> **Did you know?** A day on Venus is longer than its year, and it spins backwards, so the Sun rises in the west. At about 465 °C it is hotter than Mercury, although it is almost twice as far from the Sun.
-
 ## Why it matters
 
 GPUs are the most expensive part of the platform, and the usual problem is not that there are too few: it is that one team holds them while another one waits. GPU as a Service means that people ask for a type of hardware and the platform decides who gets it, when, and who gives it back. Many customers start their OpenShift AI conversation right here.
@@ -77,3 +74,7 @@ Beware: GPU utilization only says that *something* was running. GPU memory misle
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🌍 [Earth](../03-earth/README.md).
+
+---
+
+🔭 **Did you know?** Venus takes 243 days to turn once, but its highest clouds [circle the planet in about four](https://www.esa.int/Science_Exploration/Space_Science/Chasing_clouds_on_Venus).

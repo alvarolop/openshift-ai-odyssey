@@ -1,8 +1,5 @@
 # 🪐 Mission 6 · Saturn: MLOps and training
 
-> [!NOTE]
-> **Did you know?** Saturn is less dense than water: in a large enough bathtub, it would float. Its rings are up to 280,000 km wide, but in most places only about 10 metres thick.
-
 ## Why it matters
 
 A notebook that works is not a process. MLOps makes the same result repeatable: the data, the code, the parameters and the model are recorded, and anybody can run it again. Training is one step of that loop. Many customers will never train a large model, but almost all of them need to know which version is in production and where it came from.
@@ -68,3 +65,7 @@ Agree on an answer for this customer: *"The data scientist who built our model h
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🟡 [Titan](../06a-titan/README.md) *(optional)* or 🔵 [Uranus](../07-uranus/README.md).
+
+---
+
+🔭 **Did you know?** The Cassini mission completed almost 300 orbits of Saturn, ran 2.5 million commands and [collected 635 GB of data](https://science.nasa.gov/resource/cassini-huygens-by-the-numbers/).

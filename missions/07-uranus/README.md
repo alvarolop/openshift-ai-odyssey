@@ -1,8 +1,5 @@
 # 🔵 Mission 7 · Uranus: agentic AI with OGX and MCP
 
-> [!NOTE]
-> **Did you know?** Uranus spins on its side, tilted 98 degrees, probably after a huge collision long ago. Each pole gets about 42 years of sunlight, followed by 42 years of darkness.
-
 ## Why it matters
 
 A chatbot answers. An agent does things: it searches your documents, calls your systems and decides the next step. That is where the value is, and also where the risk starts. This mission is about giving a model knowledge and tools through standard interfaces, so that you can change the model or the framework without starting again.
@@ -66,3 +63,7 @@ Agree on an answer for this customer: *"We want an agent that opens support tick
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🌊 [Neptune](../08-neptune/README.md).
+
+---
+
+🔭 **Did you know?** When Voyager 2 reached Uranus, a message and its reply took [about 5.5 hours](https://ntrs.nasa.gov/api/citations/19910073731/downloads/19910073731.pdf). It followed a plan from Earth, but reacted to faults on its own.

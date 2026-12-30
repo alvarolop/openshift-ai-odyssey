@@ -1,8 +1,5 @@
 # ⚪ Mission 1 · Mercury: OpenShift AI, ready to use
 
-> [!NOTE]
-> **Did you know?** Mercury has almost no atmosphere, so the same spot swings between 430 °C during the day and −180 °C at night. It is also the fastest planet: it goes around the Sun in 88 Earth days.
-
 ## Why it matters
 
 OpenShift AI is a set of components that you switch on one by one, and most of them rely on other operators. Knowing which piece depends on which is what separates a quick installation from a lost afternoon. The notebook at the end is not the goal: it is the engine test that proves dashboard, storage, images and permissions work together.
@@ -65,3 +62,7 @@ Agree on an answer for this customer: *"What do we get with OpenShift AI that we
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🟠 [Venus](../02-venus/README.md), or 🌍 [Earth](../03-earth/README.md) if you have no GPU.
+
+---
+
+🔭 **Did you know?** MESSENGER, the first spacecraft to orbit Mercury, needed [six planetary flybys](https://science.nasa.gov/mission/messenger/) before it could get there.

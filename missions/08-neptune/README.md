@@ -1,8 +1,5 @@
 # 🌊 Mission 8 · Neptune: AgentOps with OpenShell
 
-> [!NOTE]
-> **Did you know?** Neptune was found with mathematics before anyone recognised it through a telescope. Uranus was not moving as expected, so astronomers calculated what was pulling it. In 1846 they found Neptune within one degree of the prediction.
-
 ## Why it matters
 
 An agent that writes and runs code is a program that nobody reviewed, with your credentials. AgentOps is about running it anyway, safely: in a sandbox, with its own identity, with access only to what it needs, and with a record of every step. This is the newest part of the route and the one customers ask about most.
@@ -80,3 +77,7 @@ A trace needs help from your application: if the agent is not instrumented, ther
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🌌 [Deep Space](../../README.md#-deep-space), or go back and show somebody else the way.
+
+---
+
+🔭 **Did you know?** Neptune was [the first planet located with mathematics](https://science.nasa.gov/neptune/neptune-facts/): something unseen was disturbing the orbit of Uranus.

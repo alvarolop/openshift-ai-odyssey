@@ -1,8 +1,5 @@
 # 🌍 Mission 3 · Earth: AI inference, on CPU or GPU
 
-> [!NOTE]
-> **Did you know?** Earth is the densest planet in the solar system and the only one not named after a Greek or Roman deity. "Earth" comes from Old English and Germanic roots meaning simply "the ground." It is also, so far, the only confirmed address for intelligence in the universe — though this cluster is working on that.
-
 ## Why it matters
 
 A model is worth nothing until an application can call it. This is where every customer conversation gets concrete: which model, on which hardware, at what cost. Earth is the planet with land and sea, and you can live on both: small models run on plain CPUs, large ones need a GPU. Knowing when each one is enough is the skill you take from here.
@@ -69,3 +66,7 @@ Good first models in `rhoai-serving`: [Granite 3.3 2B](https://github.com/alvaro
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🌙 [Moon](../03a-moon/README.md) *(optional)* or 🔴 [Mars](../04-mars/README.md).
+
+---
+
+🔭 **Did you know?** In 2020, the ɸ-sat-1 satellite carried [an AI chip to filter out cloudy photos](https://www.esa.int/articles/artificial-intelligence-for-earth-observation) and send only the useful ones to Earth.

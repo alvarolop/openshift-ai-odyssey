@@ -1,8 +1,5 @@
 # 🌙 Moon: validated models *(optional, orbits Earth)*
 
-> [!NOTE]
-> **Did you know?** The Moon moves away from Earth about 3.8 cm every year, roughly as fast as your fingernails grow. Apollo crews left reflectors on its surface, and scientists still bounce lasers off them to measure it.
-
 ## Why it matters
 
 There are hundreds of thousands of open models, and customers ask which one to use. Red Hat tests a selection of them on real hardware and publishes the numbers. Learning to choose from evidence, instead of from the latest headline, is worth more than knowing any single model.
@@ -62,3 +59,7 @@ Agree on an answer for this customer: *"A new model came out yesterday and it be
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🔴 [Mars](../04-mars/README.md).
+
+---
+
+🔭 **Did you know?** On Apollo 15, David Scott [dropped a hammer and a feather](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html) on the Moon. They landed together, as Galileo had concluded centuries before.
