@@ -29,7 +29,7 @@ One copy of a model is a demo; real users need several. Distributed inference wi
 
 1. **Feel the difference.** Send many requests with the same long instructions, then with different ones. Which are faster?
 
-**Going further:** write down three speed targets that a chatbot user would notice.
+**Extended mission: Set speed targets.** Write down three that a user would notice.
 
 ### Together 🤝
 

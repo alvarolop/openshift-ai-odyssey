@@ -29,7 +29,7 @@
 
 1. **Deploy EvalHub.** Connect it to MLflow, so every score is saved.
 
-**Going further:** send the evaluation jobs through Kueue, so that they never take a GPU away from a production model.
+**Extended mission: Queue the evaluations.** Use the batch queue from Venus, so that they never take a GPU away from a production model.
 
 ### Together 🤝
 

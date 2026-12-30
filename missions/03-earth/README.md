@@ -31,7 +31,7 @@ A model is worth nothing until an application can call it. Small models run well
 1. **Deploy and call a model.** Start with a small one on CPU, then try a GPU if you have it.
 2. **Compare the two.** Send the same prompt to both. Which one starts to answer first?
 
-**Going further:** keep one of the models running, for example as `earth-model` in the project `mission-control`. Later missions need a model to call.
+**Extended mission: Keep a model running.** For example as `earth-model` in the project `mission-control`. Later missions need a model to call.
 
 ### Together 🤝
 

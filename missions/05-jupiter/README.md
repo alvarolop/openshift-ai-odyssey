@@ -30,7 +30,7 @@ With several models and several teams, somebody has to decide who can use what, 
 1. **Publish a model.** Enable Models as a Service and put one of your models behind it.
 2. **Create two subscriptions.** Give two teams the same model with different limits.
 
-**Going further:** add an external model behind the same gateway. You need a key from a provider.
+**Extended mission: Add an external model.** Put it behind the same gateway. You need a key from a provider.
 
 ### Together 🤝
 

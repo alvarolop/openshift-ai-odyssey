@@ -24,6 +24,7 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 
 - **What you should be able to explain:** if you already can, skip the mission.
 - **Your challenge:** goals without the commands. Finding the way is how you learn it.
+- 🚀 **Extended mission:** an extra for when you want more. It does not count for your progress. Space agencies use this name for the work that a probe does after it has met its goals.
 - **Together:** a real customer question to answer in two minutes.
 - 📡 **Telemetry:** on the four planets with a satellite, which signals to watch and the question they answer.
 - 🧭 **Not sure where to start?** A few hints for when you are stuck or short of time.

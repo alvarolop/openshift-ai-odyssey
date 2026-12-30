@@ -33,7 +33,7 @@ An agent that writes and runs code is a program that nobody has reviewed, using 
 1. **Install OpenShell.** Let users log in with your identity provider.
 2. **Write a strict policy.** Allow the model and one website, and nothing else.
 
-**Going further:** find where every allowed and denied action is recorded.
+**Extended mission: Follow the records.** Find where every allowed and denied action is recorded.
 
 ### Together 🤝
 

@@ -14,6 +14,7 @@ Everything appears in the mission notes. These parts are also shown on the missi
 | First paragraph under `## Why it matters` | The explanation under the title |
 | List under `### ⚙️ Platform crew leads` (or `### 💻 App crew leads`) | The big box, for the crew that leads |
 | List under `### 💻 App crew helps` (or `### ⚙️ Platform crew helps`) | The small box |
+| `**Extended mission: Title.** One or two sentences.` | The line with the rocket. It is optional, and does not count for the progress |
 | `**Measure it: Question?** What to look at.` | The line with the satellite. Only for missions with a Telemetry section |
 
 - Write each task as `1. **Short title.** One sentence that explains it.`

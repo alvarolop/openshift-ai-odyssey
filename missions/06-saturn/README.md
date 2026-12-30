@@ -28,9 +28,9 @@ A notebook that works is not yet a process. MLOps records the data, the code, th
 ### ⚙️ Platform crew helps
 
 1. **Prepare the tools.** Give the project a pipeline server, MLflow and a model registry.
-2. **Queue the training jobs.** Enable Kubeflow Trainer and use the batch queue from Venus.
+2. **Prepare the training.** Enable Kubeflow Trainer and check that a small `TrainJob` can run.
 
-**Going further:** fine-tune a small model with a `TrainJob`, and decide how long to keep the results.
+**Extended mission: Fine-tune a small model.** Use a `TrainJob`. If you have the queues from Venus, send it through the batch queue.
 
 ### Together 🤝
 
@@ -45,7 +45,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 3. **Write the pipeline.** With the Kubeflow Pipelines SDK, each step is a Python function. Compile it to YAML and import it in the dashboard. Two steps are enough: prepare the data and train.
 4. **Record the runs.** Log the settings and the results with the MLflow SDK. You will find them in **Develop & train** > **Experiments**, inside your project.
 5. **Close the loop.** Register the better model, and deploy it from the registry and not from the notebook.
-6. **Queue the training.** Add the label `kueue.x-k8s.io/queue-name` to the `TrainJob`, with the name of your batch queue.
+6. **Extended mission.** To use a queue, add the label `kueue.x-k8s.io/queue-name` to the `TrainJob`, with the name of your batch queue.
 
 ## 🆘 Houston, we have a problem
 
@@ -56,7 +56,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 | The route of the pipeline server is not created | The length of the project name: keep it under 40 characters |
 | An MLflow experiment is missing | The selected project: each one is a separate MLflow workspace |
 | The trainer component is not ready | The JobSet operator, and its `JobSetOperator` resource called `cluster` |
-| A `TrainJob` never starts | Its Kueue workload: quota, queue name and priority |
+| A `TrainJob` never starts | The events of its pods. If you use queues, also its `Workload`: quota, queue name and priority |
 
 **Simulator:** make the second step of your pipeline fail. Your partner must find the cause from the dashboard, without opening your code.
 
