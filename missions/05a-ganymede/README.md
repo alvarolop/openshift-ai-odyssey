@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-A model does what the prompt asks, including things you never wanted. Guardrails check each question before it reaches the model, and each answer before it reaches the user. Set once at the gateway, they protect every application.
+A model does what the prompt asks, including things you never wanted. Guardrails check every question and every answer.
+
+They check the question before it reaches the model, and the answer before it reaches the user. Set once at the gateway, they protect every application.
 
 **Before you launch:** [Jupiter](../05-jupiter/README.md) is done, because the policies attach to its tenants and subscriptions.
 

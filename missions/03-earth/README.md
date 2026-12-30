@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-A model is worth nothing until an application can call it. Small models run well on a normal CPU, and large ones need a GPU. Here you serve your first model, call it from an application, and learn when each type of hardware is enough.
+A model is worth nothing until an application can call it. Here you serve your first one, and learn when a CPU is enough.
+
+Small models run well on a normal CPU, and large ones need a GPU.
 
 **Before you launch:** Mercury is done (OpenShift AI works). You need Venus only for the GPU half. Without a GPU, do the CPU half and move on.
 
@@ -28,10 +30,8 @@ A model is worth nothing until an application can call it. Small models run well
 
 ### 💻 App crew helps
 
-1. **Deploy and call a model.** Start with a small one on CPU, then try a GPU if you have it.
-2. **Compare the two.** Send the same prompt to both. Which one starts to answer first?
-
-**Extended mission: Keep a model running.** For example as `earth-model` in the project `mission-control`. Later missions need a model to call.
+1. **Deploy your first model.** Name it `earth-model` and leave it running: later missions need a model.
+2. **Compare CPU and GPU.** Send the same prompt to a model on each. Which one starts to answer first?
 
 ### Together 🤝
 
@@ -43,7 +43,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 1. **Find the runtimes.** In the dashboard: **Settings** > **Model resources and operations** > **Serving runtimes**. The names already tell you the hardware.
 2. **Create the profiles.** It is the same page as on Venus. The CPU profile only asks for CPU and memory.
-3. **Deploy the model.** Open your project and deploy one of the small models listed in the star charts. Then look at the `InferenceService` that appears: that is the object KServe works with.
+3. **Deploy the model.** Open the project `mission-control` and deploy one of the small models listed in the star charts. Start on CPU. Then look at the `InferenceService` that appears: that is the object KServe works with.
 4. **Ask for a token.** The deployment form has an option to require one. Call the model with and without it.
 5. **Call it.** Use `curl` against `/v1/chat/completions`. Add `"stream": true` to see when the first word arrives.
 
@@ -73,6 +73,7 @@ Good first models in `rhoai-serving`: [Granite 3.3 2B](https://github.com/alvaro
 ## Done when
 
 - [ ] A model on CPU answers a chat request
+- [ ] `earth-model` is running in the project `mission-control`
 - [ ] A model on GPU answers the same request *(skip without a GPU)*
 - [ ] You have both sets of numbers side by side, and can explain the difference
 - [ ] You can answer the customer question in two minutes, without notes

@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-“It looks good to me” is not a reason to release a model. Evaluation turns that opinion into a score that you can compare and repeat. It decides if a model is ready to go out; guardrails protect it afterwards.
+“It looks good to me” is not a reason to release a model. Evaluation turns that opinion into a score that you can compare.
+
+It decides if a model is ready to go out; guardrails protect it afterwards.
 
 **Before you launch:** a model with an endpoint, and MLflow from [Saturn](../06-saturn/README.md).
 

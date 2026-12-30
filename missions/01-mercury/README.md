@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-OpenShift AI is a set of components that you switch on one by one, and most of them need other operators first. Here you install the platform, enable only the basics, and start a first workbench to prove that everything works together.
+OpenShift AI is a set of components that you switch on one by one. Here you install it, enable only the basics and start a first workbench.
+
+Most components need other operators first. The workbench proves that everything works together.
 
 **Before you launch:** the [Sun](../00-sun/README.md) is healthy. OpenShift AI with all its dependencies needs a good amount of free memory: `rhoai-gitops` asks for about 70 Gi on the workers.
 

@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-GPUs are the most expensive part of the platform. The usual problem is not that there are too few, but that one team holds them while another one waits. Here you learn to offer them as a shared service. For one team, that is enough. When several teams share the GPUs, you also need a queue.
+GPUs are expensive, and often one team holds them while another one waits. Here you learn to offer them as a shared service.
+
+For one team, that is enough. When several teams share the GPUs, you also need a queue.
 
 **Before you launch:** [Mercury](../01-mercury/README.md) is done. For real GPUs, check your AWS quota first. Without quota, the [fake GPU operator](https://github.com/run-ai/fake-gpu-operator) lets you practise scheduling and quotas, but it cannot run a model.
 
@@ -36,14 +38,14 @@ Both work. You can start without a queue, and add one when several teams want th
 
 ### ⚙️ Platform crew leads
 
-1. **Add a GPU node.** Let Node Feature Discovery (NFD) find the card and label the node.
-2. **Install the NVIDIA GPU Operator.** It prepares the driver, so that workloads can use the card.
-3. **Create a hardware profile.** Users choose it from a list, and never need to know the node.
+1. **Add a GPU node.** Let Node Feature Discovery (NFD) find the card.
+2. **Install the GPU operator.** The one from NVIDIA makes the card ready to use.
+3. **Create a hardware profile.** Users choose it from a list, without knowing the node.
 
 ### 💻 App crew helps
 
-1. **Run something on the GPU.** Pick the hardware profile and check that you can see the card.
-2. **Ask for too much.** Use all the GPUs and ask for one more. What does a person see while waiting?
+1. **Run something on the GPU.** Pick the hardware profile and look for the card.
+2. **Ask for too much.** Use all the GPUs and ask for one more. What do you see?
 
 **Extended mission: Share GPUs with queues.** Model serving owns them, and batch jobs borrow the idle ones. You will need it in production.
 

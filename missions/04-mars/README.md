@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-One copy of a model is a demo; real users need several. Distributed inference with llm-d sends each request to the copy that already has part of the work done, so people get faster answers from the same GPUs.
+One copy of a model is a demo; real users need several. Here llm-d sends each request to the copy that can answer it sooner.
+
+That is the copy that already has part of the work done, so people get faster answers from the same GPUs.
 
 **Before you launch:** [Earth](../03-earth/README.md) is done. You need two replicas to see the effect. With one GPU or none, use the CPU example of the docs or two small models: you lose the speed, not the lesson.
 

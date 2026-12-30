@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes, storage, network and users. When something fails later in the journey, the cause is often here. Start with a healthy cluster, and learn how to tell that it is healthy.
+OpenShift AI uses the nodes, storage, network and users of OpenShift. Start with a healthy cluster, and learn how to tell that it is healthy.
+
+When something fails later in the journey, the cause is often here.
 
 **Before you launch:** install the `oc` CLI ([download](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.22/)).
 

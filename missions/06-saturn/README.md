@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-A notebook that works is not yet a process. MLOps records the data, the code, the settings and the model, so anybody can repeat the result. Here you automate that path, from an experiment to a model in production.
+A notebook that works is not yet a process. Here you automate the path from an experiment to a model in production.
+
+MLOps records the data, the code, the settings and the model, so anybody can repeat the result.
 
 **Before you launch:** [Mercury](../01-mercury/README.md) is done and you have S3-compatible storage. A GPU helps with training, but the pipeline half runs on CPU.
 

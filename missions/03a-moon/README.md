@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-There are thousands of open models, and everybody asks which one to use. Red Hat tests a selection on real hardware and publishes the results. Here you learn to choose with evidence instead of headlines.
+There are thousands of open models, and everybody asks which one to use. Here you learn to choose with evidence.
+
+Red Hat tests a selection on real hardware and publishes the results, so you do not have to trust the headlines.
 
 **Before you launch:** [Earth](../03-earth/README.md) is done and you have a real GPU. `gpt-oss-20b` runs on a single NVIDIA L4 with the configuration in `rhoai-serving`.
 

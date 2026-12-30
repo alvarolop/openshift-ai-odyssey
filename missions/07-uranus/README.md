@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-A chatbot answers; an agent also does things. It searches your documents, calls your systems and decides the next step. Here you give a model knowledge and tools through standard interfaces, so you can change the model later without starting again.
+A chatbot answers; an agent also does things. Here you give a model knowledge and tools, and let it decide the next step.
+
+It searches your documents and calls your systems through standard interfaces, so you can change the model later without starting again.
 
 **Before you launch:** a model that supports tool calling, better if it is behind [Jupiter](../05-jupiter/README.md). A small model works, but it will choose the wrong tool more often.
 

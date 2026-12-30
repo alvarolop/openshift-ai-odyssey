@@ -5,7 +5,9 @@
 
 ## Why it matters
 
-With several models and several teams, somebody has to decide who can use what, and how much. Models as a Service puts one door in front of every model. Teams get a key in minutes, and the platform keeps control of access and consumption.
+With several models and teams, somebody has to decide who can use what, and how much. Here you put one door in front of every model.
+
+That is Models as a Service. Teams get a key in minutes, and the platform keeps control of access and consumption.
 
 **Before you launch:** at least one model works ([Earth](../03-earth/README.md) or [Mars](../04-mars/README.md)).
 
