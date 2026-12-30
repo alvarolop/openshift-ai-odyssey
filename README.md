@@ -2,6 +2,8 @@
 
 A direction for learning Red Hat OpenShift AI when you do not have much time. 🚀
 
+**[Open the interactive map](https://alvarolop.github.io/openshift-ai-odyssey/)** and color it as you go. It shows the same missions as this repository.
+
 ![Map of the route, from the Sun (OpenShift) to Neptune (AgentOps)](docs/images/rhoai-learning-path.svg)
 
 This is not a course or a step-by-step tutorial: good ones already exist, and each mission links to them. The Odyssey tells you **what is worth learning, in which order, and how to know that you have learned it**.
@@ -77,3 +79,5 @@ For when you have finished the route, or when a customer asks:
 Written for **OpenShift 4.22** and **OpenShift AI 3.6** ([documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6)). Previews are marked as such in each mission; check the [release notes](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes) before you promise anything to a customer.
 
 The examples come from four repositories: [ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) (cluster), [rhoai-gitops](https://github.com/alvarolop/rhoai-gitops) (platform), [rhoai-serving](https://github.com/alvarolop/rhoai-serving) (models) and [rhoai-agentic](https://github.com/alvarolop/rhoai-agentic) (agents).
+
+To change a mission or the site, read [CONTRIBUTING.md](CONTRIBUTING.md).

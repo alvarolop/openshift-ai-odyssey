@@ -1,0 +1,42 @@
+# Change a mission or the site
+
+The words live in one place: `missions/*/README.md`. The [site](https://alvarolop.github.io/openshift-ai-odyssey/) reads those files when it opens, so you never copy text.
+
+Push to `main`, and GitHub Actions checks everything and publishes. **If a check fails, the site that is already online stays as it is.** The error says which file to fix.
+
+## What the site takes from a README
+
+Everything appears in the mission notes. These parts are also shown on the mission page:
+
+| Part of the README | On the site |
+|--------------------|-------------|
+| `# 🟠 Mission 2 · Venus: GPU as a Service` | Mission number, planet and title |
+| First paragraph under `## Why it matters` | The explanation under the title |
+| List under `### ⚙️ Platform crew leads` (or `### 💻 App crew leads`) | The big box, for the crew that leads |
+| List under `### 💻 App crew helps` (or `### ⚙️ Platform crew helps`) | The small box |
+| `**Measure it: Question?** What to look at.` | The line with the satellite. Only for missions with a Telemetry section |
+
+- Write each task as `1. **Short title.** One sentence that explains it.`
+- To fit on a laptop without scrolling: about three tasks for the crew that leads, one or two for the other, and up to three lines of explanation. Longer text works too, but the page scrolls and the checks print a warning.
+- Everything else in the README is free: add, remove or rename sections as you like.
+- The progress of each person is saved by task title. If you rename a task, it becomes a new one.
+
+## Try it on your computer
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Quick check, without installing anything: `node tests/check.mjs`
+
+All the checks, in real browsers:
+
+```bash
+npm ci
+npx playwright install chromium firefox
+npx playwright test --project=chromium --project=firefox --project=phone
+```
+
+## Add or remove a stop
+
+Change the list in `site/missions.js` (name on the map, color and position). A new stop also needs its drawing in `site/art.js`.
