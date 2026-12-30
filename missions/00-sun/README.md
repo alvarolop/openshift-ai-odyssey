@@ -5,45 +5,57 @@
 
 ## Mission Briefing
 
-Every star system needs a sun — and ours is OpenShift. This mission ignites the core: an OCP 4.20 cluster on AWS with Red Hat OpenShift AI 3.4 installed and ready for science. The cluster arrives pre-installed; your job is to configure it, install the AI stack, and hand the keys to the Science Crew. Without a functioning sun, nothing else in the solar system can orbit. Don't rush this one — a solid foundation means all future missions go smoothly. Countdown begins now. 🔥
+Every star system needs a sun — and ours is OpenShift. This mission ignites the core: an OCP 4.22 cluster on AWS with Red Hat OpenShift AI 3.4 installed and ready for science. Your job is to launch the cluster, install the AI stack, and hand the keys to the Science Crew. Without a functioning sun, nothing else in the solar system can orbit. Don't rush this one — a solid foundation means all future missions go smoothly. Countdown begins now. 🔥
 
 ## Pre-launch Checklist
 
-- `oc` CLI installed on your workstation ([download](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.20/))
-- Access to the cluster API URL and kubeadmin credentials (provided by RHDP or your cluster admin)
-- OpenShift 4.20 cluster running on AWS (see "Launch Sequence" below for provisioning options)
+- `oc` CLI installed on your workstation ([download](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.22/))
+- Access to the cluster API URL and a `cluster-admin` user (created by the installer or provided by your cluster admin)
+- OpenShift 4.22 cluster running on AWS (see "Launch Sequence" below for provisioning options)
 
 ## Launch Sequence — Obtain Your Cluster
 
-### Option A — Red Hatters: RHDP Catalog
+### Option A — Red Hatters: AWS account from RHDP + `ocp-on-aws`
 
 > [!IMPORTANT]
-> Order your lab environment from the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog/babylon-catalog-prod?item=babylon-catalog-prod/sandboxes-gpte.sandbox-ocp.prod&utm_source=webapp&utm_medium=share-link) — select **OpenShift on AWS Sandbox**.
+> Get your AWS credentials from the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod&utm_source=webapp&utm_medium=share-link): order **Red Hat Open Environments** > **AWS Blank Open Environment**. It is an empty AWS account, so you install OpenShift yourself in the next steps.
 
-When configuring the catalog request, use these settings:
+1. Order the environment and wait for the email with the AWS access key, the secret key and the Route 53 domain.
+2. Copy your pull secret from the [OpenShift Cluster Manager](https://console.redhat.com/openshift/downloads#tool-pull-secret).
+3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and create your own config file:
 
-| Setting | Value |
-|---------|-------|
-| **Activity** | Practice / Enablement — Trying out a technical solution |
-| **Cert-manager** | **Uncheck** (do not install cert-manager) |
-| **Configure Authentication** | **Check** (enable) |
-| **Region** | `eu-central-1` |
-| **OpenShift Version** | `4.20` |
-| **Control Plane count** | `1` |
-| **Control Plane Instance Type** | `m6a.4xlarge` *(the default does not have sufficient compute for RHOAI and related operators)* |
+   ```bash
+   git clone https://github.com/alvarolop/ocp-on-aws.git
+   cd ocp-on-aws
+   cp aws-ocp4-config aws-ocp4-config-labs
+   ```
 
-Submit the order and wait for the environment to provision (typically 20–40 minutes). You will receive:
-- Cluster console URL
-- kubeadmin credentials
-- A service account with cluster-admin privileges
+4. Fill in these values in `aws-ocp4-config-labs`:
+
+   | Variable | Value |
+   |----------|-------|
+   | `RHPDS_TOP_LEVEL_ROUTE53_DOMAIN` | Domain from the email, without the leading dot |
+   | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | Credentials from the email |
+   | `AWS_DEFAULT_REGION` | The region closest to you (default `eu-central-1`) |
+   | `RHOCM_PULL_SECRET` | Your pull secret, between single quotes |
+   | `WORKER_REPLICAS` | `3` *(the default, `1`, is too small for OpenShift AI and its operators)* |
+
+5. Install the cluster:
+
+   ```bash
+   ./aws-ocp4-install.sh ./aws-ocp4-config-labs
+   ```
+
+> [!CAUTION]
+> `aws-ocp4-config-labs` contains your AWS keys and pull secret: never commit it. Keep the installation directory too, because the script that destroys the cluster needs it. Stop or destroy the cluster when you are not using it.
 
 ### Option B — Everyone else: Bring your own cluster
 
-You need an OpenShift 4.20 cluster on AWS. The cluster must have:
+You need an OpenShift 4.22 cluster on AWS. The cluster must have:
 - At least 3 worker nodes with a minimum of `m6a.4xlarge` instance type (or equivalent)
 - `cluster-admin` access
 
-If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/installing_on_aws/index) documentation and return here once the cluster is up.
+If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) documentation and return here once the cluster is up.
 
 ---
 
@@ -54,11 +66,11 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 #### 1. Log in to the cluster
 
 ```bash
-# Export the API URL provided by RHDP or your cluster admin
+# Export the API URL of your cluster
 export OCP_API="https://api.<cluster-name>.<domain>:6443"
 
-# Log in as kubeadmin
-oc login "$OCP_API" -u kubeadmin -p <kubeadmin-password>
+# Log in with your cluster-admin user
+oc login "$OCP_API" -u <user> -p <password>
 ```
 
 Expected:
@@ -228,4 +240,4 @@ Confirm the following sections are visible inside the project:
 
 ## Mission Success Criteria
 
-An OpenShift 4.20 cluster is running on AWS, the Red Hat OpenShift AI Operator is installed on the `stable-3.x` channel, the `DataScienceCluster` is `Ready`, the dashboard is reachable, and the team project `mission-control` is created.
+An OpenShift 4.22 cluster is running on AWS, the Red Hat OpenShift AI Operator is installed on the `stable-3.x` channel, the `DataScienceCluster` is `Ready`, the dashboard is reachable, and the team project `mission-control` is created.
