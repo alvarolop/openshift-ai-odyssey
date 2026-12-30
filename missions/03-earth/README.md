@@ -20,8 +20,6 @@ A model is worth nothing until an application can call it. Small models run well
 
 ## Your challenge
 
-Flying solo? Start with your own crew, then try the other one.
-
 ### ⚙️ Platform crew leads
 
 1. **Explore the serving runtimes.** See which ones are installed, and which work without a GPU.

@@ -31,9 +31,6 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 
 ## The route
 
-> [!IMPORTANT]
-> **Red Hatters:** get your AWS credentials from the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod&utm_source=webapp&utm_medium=share-link): order **Red Hat Open Environments** > **AWS Blank Open Environment**. Then install OpenShift on that account with [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws). Short of time? Order an [OpenShift cluster that is already installed](https://catalog.demo.redhat.com/catalog/babylon-catalog-prod?item=babylon-catalog-prod/published.ocp4-cluster.prod&utm_source=webapp&utm_medium=share-link). The [Sun mission](missions/00-sun/README.md) has the steps.
-
 ### Inner system · the platform crew leads
 
 | Stop | Mission | You learn to |

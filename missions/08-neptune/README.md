@@ -8,7 +8,7 @@
 An agent that writes and runs code is a program that nobody has reviewed, using your permissions. Here you let it work inside a sandbox: it reaches only what it needs, and every step is recorded. OpenShell is still a Technology Preview.
 
 > [!WARNING]
-> OpenShell is a **Technology Preview** in OpenShift AI 3.6: learn it and show it, but do not promise it for production. Running its sandboxes in Kata virtual machines is still experimental.
+> Learn OpenShell and show it, but do not promise it for production yet. Running its sandboxes in Kata virtual machines is still experimental.
 
 **Before you launch:** [Uranus](../07-uranus/README.md) is done, and you have a model behind [Jupiter](../05-jupiter/README.md).
 

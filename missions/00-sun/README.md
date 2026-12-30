@@ -18,12 +18,11 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 
 ## Get your cluster
 
+Choose one option. The rest of the journey needs OpenShift 4.22, at least 3 workers of the size of `m6a.4xlarge` (16 vCPU and 64 GiB), and a user that is `cluster-admin`.
+
 ### Option A — Red Hatters: an empty AWS account + `ocp-on-aws`
 
-> [!IMPORTANT]
-> Get your AWS credentials from the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod&utm_source=webapp&utm_medium=share-link): order **Red Hat Open Environments** > **AWS Blank Open Environment**. It is an empty AWS account, so you install OpenShift yourself in the next steps.
-
-1. Order the environment and wait for the email with the AWS access key, the secret key and the Route 53 domain.
+1. In the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod&utm_source=webapp&utm_medium=share-link), order **Red Hat Open Environments** > **AWS Blank Open Environment**. Wait for the email with the AWS access key, the secret key and the Route 53 domain.
 2. Copy your pull secret from the [OpenShift Cluster Manager](https://console.redhat.com/openshift/downloads#tool-pull-secret).
 3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and copy the example files, for the configuration and for the users:
 
@@ -37,7 +36,10 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 
    The last two create the administrator `redhat` with the password `redhat!1`. Everybody has the same user, so it is easier to help each other. The password is public: use it only for labs.
 
-   Want your own user too, or one for the app crew? Change the two values and run this before you install. It needs `htpasswd`, from the package `httpd-tools`:
+   <details>
+   <summary>Add your own user, or one for the app crew</summary>
+
+   Change the two values and run this before you install. It needs `htpasswd`, from the package `httpd-tools`:
 
    ```bash
    LAB_USER='my-user'
@@ -48,6 +50,8 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
    ```
 
    For the app crew, skip the last line: by default, a normal user can create projects.
+
+   </details>
 
 4. Fill in these values in `aws-ocp4-config-labs`:
 
@@ -72,7 +76,7 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 
 Short of time? Order an [OpenShift cluster on AWS](https://catalog.demo.redhat.com/catalog/babylon-catalog-prod?item=babylon-catalog-prod/published.ocp4-cluster.prod&utm_source=webapp&utm_medium=share-link) from the Red Hat Demo Platform. You skip the installation, and start with the second task of the challenge.
 
-In the order form, look for OpenShift 4.22 and at least 3 workers of the size of `m6a.4xlarge` (16 vCPU and 64 GiB). When the cluster is ready, check that your user is `cluster-admin`:
+Choose the version and the size in the order form. When the cluster is ready, check that your user is `cluster-admin`:
 
 ```bash
 oc auth can-i '*' '*' --all-namespaces
@@ -80,11 +84,7 @@ oc auth can-i '*' '*' --all-namespaces
 
 ### Option C — Everyone else: bring your own cluster
 
-You need an OpenShift 4.22 cluster on AWS. The cluster must have:
-- At least 3 worker nodes with a minimum of `m6a.4xlarge` instance type (or equivalent)
-- `cluster-admin` access
-
-If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) documentation and return here once the cluster is up.
+Use any cluster with the version, the size and the access above. If you do not have one, follow the [Installing on AWS IPI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) documentation and return here once the cluster is up.
 
 ## Your challenge
 
@@ -109,8 +109,6 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 
 | Read | To learn |
 |------|----------|
-| [Install OpenShift on AWS](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) | What the installer needs and what it creates |
-| [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) | An automated installation to use or copy from |
 | [Add users after the installation](https://github.com/alvarolop/ocp-on-aws#annex-add-users-to-ocp-cluster-after-install) | How to give the app crew its own user |
 
 ## Done when
