@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
 <title id="title">Red Hat OpenShift AI Odyssey learning path</title>
-<desc id="desc">A route through the solar system. Sun: launch the platform. Inner system, led by the platform crew: Mercury, team workspace; Venus, GPU as a Service; Earth, AI inference on CPU or GPU, with an optional Moon mission, validated models; Mars, distributed inference. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service; Saturn, MLOps and training, with an optional Titan mission, AI safety and evaluations; Uranus, agentic AI with OGX and MCP; Neptune, AgentOps and OpenShell. Beyond it, Deep Space bonus topics.</desc>
+<desc id="desc">A route through the solar system. Sun: the OpenShift cluster. Inner system, led by the platform crew: Mercury, OpenShift AI and your first notebook; Venus, GPU as a Service; Earth, AI inference on CPU or GPU, with an optional Moon mission, validated models; Mars, distributed inference. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service; Saturn, MLOps and training, with an optional Titan mission, AI safety and evaluations; Uranus, agentic AI with OGX and MCP; Neptune, AgentOps and OpenShell. Beyond it, Deep Space bonus topics.</desc>
 <!-- Edit by hand or in Inkscape or Figma. Every stop is a named group; its position is the translate() of the group. -->
 <style>
   text { font-family: "Red Hat Display", "Red Hat Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #fff; text-anchor: middle; }
@@ -96,23 +96,23 @@
 <path id="route" d="M190 515H1655" stroke="#fff" stroke-opacity=".4" stroke-width="4"/>
 <g id="sun" class="inner">
   <g clip-path="url(#innerClip)"><circle cx="40" cy="515" r="178" fill="#ffb52e" opacity=".16"/><circle cx="40" cy="515" r="148" fill="url(#sunFill)"/></g>
-  <text class="name" x="128" y="703">SUN</text><text class="topic" x="128" y="738">Launch the</text><text class="topic" x="128" y="769">platform</text>
+  <text class="name" x="126" y="703">SUN</text><text class="topic" x="126" y="738">OpenShift</text><text class="topic" x="126" y="769">cluster</text>
 </g>
-<g id="mercury" class="inner" transform="translate(285 515)">
+<g id="mercury" class="inner" transform="translate(298 515)">
   <circle r="51" fill="#cfc8c5" opacity=".16"/>
   <g clip-path="url(#clip-mercury)"><circle r="36" fill="#b9b2b0"/><g fill="#8f8887"><circle cx="-12" cy="-8" r="7"/><circle cx="13" cy="9" r="9"/><circle cx="9" cy="-18" r="4"/><circle cx="-13" cy="17" r="5"/></g><circle r="36" fill="url(#shade)"/></g>
   <text class="name" y="188">1 · MERCURY</text>
-  <text class="topic" y="223">Team</text>
-  <text class="topic" y="254">workspace</text>
+  <text class="topic" y="223">OpenShift AI</text>
+  <text class="topic" y="254">first notebook</text>
 </g>
-<g id="venus" class="inner" transform="translate(440 515)">
+<g id="venus" class="inner" transform="translate(462 515)">
   <circle r="65" fill="#f0a35e" opacity=".16"/>
   <g clip-path="url(#clip-venus)"><circle r="50" fill="#f0a35e"/><path d="M-55-22q28-14 55 0t55-4M-55 4q28 14 55 0t55 2M-55 29q28-12 55 0t55-2" stroke="#d97c3c" stroke-width="9" fill="none"/><circle r="50" fill="url(#shade)"/></g>
   <text class="name" y="188">2 · VENUS</text>
   <text class="topic" y="223">GPU as</text>
   <text class="topic" y="254">a Service</text>
 </g>
-<g id="earth" class="inner" transform="translate(612 515)">
+<g id="earth" class="inner" transform="translate(618 515)">
   <circle r="77" fill="#5aa2ff" opacity=".16"/>
   <g clip-path="url(#clip-earth)"><circle r="62" fill="#2f80ed"/><path d="M-50-34q22-26 46-20 6 14-10 22-4 16-18 16-4 14-16 8zM-22 6q22-4 26 14-2 18-16 32-14-14-10-46zM20-36q26-6 40 14 4 22-8 34-14 2-14-14-20-8-18-34z" fill="#4cc38a"/><circle r="62" fill="url(#shade)"/></g>
   <text class="name" y="188">3 · EARTH</text>
@@ -156,7 +156,7 @@
   <text class="topic" y="223">AgentOps</text>
   <text class="topic" y="254">OpenShell</text>
 </g>
-<g id="moon" class="inner left" transform="translate(612 350)">
+<g id="moon" class="inner left" transform="translate(618 350)">
   <path d="M0 34V83" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
   <circle r="33" fill="#d9dbe6" opacity=".16"/><circle r="24" fill="#d9dbe6"/><circle cx="-7" cy="-5" r="5" fill="#a9acbd"/><circle cx="8" cy="7" r="6" fill="#a9acbd"/><circle r="24" fill="url(#shade)"/>
   <text class="name" x="50" y="-20">MOON · OPTIONAL</text><text class="topic" x="50" y="12">Validated</text><text class="topic" x="50" y="42">models</text>
