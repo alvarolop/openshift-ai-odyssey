@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2120 870" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 870" role="img" aria-labelledby="title desc">
 <title id="title">Red Hat OpenShift AI Odyssey learning path</title>
 <desc id="desc">A route through the solar system. Sun: the OpenShift cluster. Inner system, led by the platform crew: Mercury, OpenShift AI ready to use; Venus, GPU as a Service; Earth, AI inference on CPU or GPU, with an optional Moon mission, validated models; Mars, distributed inference. After the asteroid belt, the outer system, led by the app crew: Jupiter, Models as a Service, with an optional Ganymede mission, AI guardrails; Saturn, MLOps and training, with an optional Titan mission, AI evaluation; Uranus, agentic AI with OGX and MCP; Neptune, AgentOps and OpenShell. Beyond it, Deep Space bonus topics. Satellites orbit Venus, Mars, Jupiter and Neptune, the stops that teach telemetry.</desc>
 <!-- Edit by hand or in Inkscape or Figma. Every stop is a named group; its position is the translate() of the group. -->
@@ -44,36 +44,36 @@
     <path d="M38 24q4-6 12-6" stroke="#9fc4ff" stroke-width="4" stroke-linecap="round" fill="none"/>
   </symbol>
 </defs>
-<rect id="background" width="2120" height="870" rx="28" fill="#0f1126"/>
+<rect id="background" width="2000" height="870" rx="28" fill="#0f1126"/>
 <g id="stars" fill="#fff" opacity=".5">
-  <circle cx="1947" cy="44" r="1.2"/>
+  <circle cx="1827" cy="44" r="1.2"/>
   <circle cx="419" cy="65" r="1.2"/>
-  <circle cx="1734" cy="47" r="2.4"/>
+  <circle cx="1614" cy="47" r="2.4"/>
   <circle cx="92" cy="116" r="2.4"/>
-  <circle cx="1899" cy="41" r="2.4"/>
+  <circle cx="1779" cy="41" r="2.4"/>
   <circle cx="256" cy="34" r="1.2"/>
-  <circle cx="1667" cy="57" r="1.2"/>
+  <circle cx="1547" cy="57" r="1.2"/>
   <circle cx="298" cy="107" r="1.2"/>
-  <circle cx="1907" cy="55" r="2.4"/>
+  <circle cx="1787" cy="55" r="2.4"/>
   <circle cx="372" cy="119" r="2.4"/>
-  <circle cx="1834" cy="58" r="1.8"/>
+  <circle cx="1714" cy="58" r="1.8"/>
   <circle cx="341" cy="65" r="1.2"/>
-  <circle cx="2008" cy="133" r="1.2"/>
+  <circle cx="1888" cy="133" r="1.2"/>
   <circle cx="397" cy="84" r="1.8"/>
-  <circle cx="1762" cy="49" r="1.2"/>
+  <circle cx="1642" cy="49" r="1.2"/>
   <circle cx="430" cy="73" r="1.2"/>
-  <circle cx="1667" cy="78" r="1.2"/>
+  <circle cx="1547" cy="78" r="1.2"/>
   <circle cx="223" cy="138" r="1.8"/>
-  <circle cx="1929" cy="63" r="1.2"/>
+  <circle cx="1809" cy="63" r="1.2"/>
   <circle cx="413" cy="88" r="2.4"/>
-  <circle cx="1683" cy="78" r="1.2"/>
+  <circle cx="1563" cy="78" r="1.2"/>
   <circle cx="322" cy="67" r="2.4"/>
-  <circle cx="1936" cy="140" r="1.8"/>
+  <circle cx="1816" cy="140" r="1.8"/>
   <circle cx="335" cy="54" r="2.4"/>
 </g>
 <g id="header">
-  <text x="1060" y="84" font-size="54" font-weight="800">Red Hat OpenShift AI Odyssey</text>
-  <text x="1060" y="126" font-size="25" style="fill:#c9cce6">Fly solo or pair up. Pick your crew, then follow the route.</text>
+  <text x="1000" y="84" font-size="54" font-weight="800">Red Hat OpenShift AI Odyssey</text>
+  <text x="1000" y="126" font-size="25" style="fill:#c9cce6">Fly solo or pair up. Pick your crew, then follow the route.</text>
 </g>
 <g id="inner-system" class="inner left">
   <rect x="40" y="165" width="850" height="650" rx="32" fill="url(#innerPanel)"/>
@@ -100,7 +100,7 @@
   <path transform="translate(939 734) rotate(157)" d="M-13 0-6 -13 13 -6 13 6 0 13z"/>
   <path transform="translate(927 783) rotate(204)" d="M-7 0-3 -7 7 -3 7 3 0 7z"/>
 </g>
-<path id="route" d="M190 515H1812" stroke="#fff" stroke-opacity=".4" stroke-width="4"/>
+<path id="route" d="M190 515H1800" stroke="#fff" stroke-opacity=".4" stroke-width="4"/>
 <g id="sun" class="inner">
   <g clip-path="url(#innerClip)"><circle cx="40" cy="515" r="178" fill="#ffb52e" opacity=".16"/><circle cx="40" cy="515" r="148" fill="url(#sunFill)"/></g>
   <text class="name" x="126" y="703">SUN</text><text class="topic" x="126" y="738">OpenShift</text><text class="topic" x="126" y="769">cluster</text>
@@ -183,15 +183,17 @@
   <g id="satellite-mars" transform="translate(785 515)"><circle r="68" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(48 -48) rotate(45)"/></g>
   <g id="satellite-jupiter" transform="translate(1085 515)"><circle r="109" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(77 -77) rotate(45)"/></g>
   <g id="satellite-neptune" transform="translate(1700 515)"><circle r="75" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><use href="#satellite" x="-24" y="-12" width="48" height="24" transform="translate(53 -53) rotate(45)"/></g>
-  <use href="#satellite" x="790" y="832" width="48" height="24"/><text class="crew" x="852" y="852" style="text-anchor:start">Telemetry stop: learn what to measure there</text>
+  <use href="#satellite" x="730" y="832" width="48" height="24"/><text class="crew" x="792" y="852" style="text-anchor:start">Telemetry stop: learn what to measure there</text>
 </g>
-<g id="deep-space" class="left">
-  <text class="zone" x="1840" y="222" style="fill:#cbbcff">Deep space</text><text class="crew" x="1840" y="254">After Neptune</text>
-  <g transform="translate(1812 515) rotate(-40)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Registries</text></g>
-  <g transform="translate(1812 515) rotate(-20)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Predictive AI</text></g>
-  <g transform="translate(1812 515) rotate(0)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">AutoML + AutoRAG</text></g>
-  <g transform="translate(1812 515) rotate(20)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Feature Store</text></g>
-  <g transform="translate(1812 515) rotate(40)"><path d="M14 0H52" stroke="#cbbcff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="66" r="7" fill="#cbbcff"/><text class="crew" x="82" y="8">Disconnected</text></g>
-  <circle cx="1812" cy="515" r="7" fill="#cbbcff"/>
+<g id="deep-space">
+  <path d="M1808 515H1850" stroke="#cbbcff" stroke-opacity=".6" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g transform="translate(1900 515) rotate(-25)" fill="none" stroke="#cbbcff" stroke-linecap="round">
+    <ellipse rx="44" ry="19" fill="#cbbcff" fill-opacity=".12" stroke="none"/>
+    <path d="M8 -3C20 -10 34 -4 30 5C25 15 -10 19 -34 8" stroke-width="4" stroke-opacity=".75"/>
+    <path d="M-8 3C-20 10 -34 4 -30 -5C-25 -15 10 -19 34 -8" stroke-width="4" stroke-opacity=".75"/>
+    <ellipse rx="11" ry="7" fill="#fff" stroke="none"/>
+  </g>
+  <text class="zone" x="1900" y="738" style="fill:#cbbcff;text-anchor:middle;font-size:26px">Deep space</text>
+  <text class="crew" x="1900" y="769" style="text-anchor:middle">What is next</text>
 </g>
 </svg>
