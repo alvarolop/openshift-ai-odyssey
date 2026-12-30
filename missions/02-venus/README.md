@@ -36,8 +36,9 @@ Both work. You can start without a queue, and add one when several teams want th
 
 ### ⚙️ Platform crew leads
 
-1. **Add a GPU.** Bring in a GPU node and make its card available to workloads.
-2. **Offer it to users.** Create a hardware profile, so nobody has to know the node.
+1. **Add a GPU node.** Let Node Feature Discovery (NFD) find the card and label the node.
+2. **Install the NVIDIA GPU Operator.** It prepares the driver, so that workloads can use the card.
+3. **Create a hardware profile.** Users choose it from a list, and never need to know the node.
 
 ### 💻 App crew helps
 
@@ -66,8 +67,8 @@ Beware: GPU utilization only says that *something* was running. GPU memory misle
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Add the node.** Copy a `MachineSet` of your cluster, and change its name and its instance type. On AWS, a `g6.2xlarge` has one NVIDIA L4.
-2. **Make the card visible.** Install the Node Feature Discovery Operator and create a `NodeFeatureDiscovery`. Then install the NVIDIA GPU Operator and create a `ClusterPolicy`. The node must end up offering `nvidia.com/gpu`.
+1. **Add the node.** Copy a `MachineSet` of your cluster, and change its name and its instance type. On AWS, a `g6.2xlarge` has one NVIDIA L4. Then install the Node Feature Discovery Operator and create a `NodeFeatureDiscovery`.
+2. **Install the NVIDIA GPU Operator.** Create a `ClusterPolicy` with the default values, and wait: the driver takes some minutes. The node must end up offering `nvidia.com/gpu`.
 3. **Create the hardware profile.** In the dashboard: **Settings** > **Environment setup** > **Hardware profiles**. If the node has a taint, the profile needs the toleration.
 4. **Check it as a user.** Run `nvidia-smi` in the terminal of a workbench. Then ask for too much, and read the events of the pod that waits.
 5. **Extended mission: the queues.** Install the Red Hat build of Kueue Operator and set `kueue` to `Unmanaged` in the `DataScienceCluster`. You need a `ResourceFlavor`, two `ClusterQueue` objects in the same cohort, and a `LocalQueue` in each project.
