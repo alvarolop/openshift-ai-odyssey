@@ -82,10 +82,6 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 
 1. **Log in to the cluster.** Create a new project, or check that you can edit one that already exists.
 
-### Together 🤝
-
-Agree on an answer for this customer: *"We already have a Kubernetes cluster. Why should our AI platform run on OpenShift?"*
-
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
@@ -110,6 +106,5 @@ Agree on an answer for this customer: *"We already have a Kubernetes cluster. Wh
 - [ ] All nodes are `Ready` and all cluster operators are `Available`
 - [ ] There is a default storage class, and a test PVC works with it
 - [ ] The app crew can log in with its own user, and has a project where it can work
-- [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** ⚪ [Mercury](../01-mercury/README.md).
