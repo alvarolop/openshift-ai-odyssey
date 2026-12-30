@@ -34,6 +34,15 @@ A model does what the prompt asks, including things you never wanted. Guardrails
 
 Agree on an answer for this customer: *"If we turn on guardrails, are we safe?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Start the service.** Set `trustyai` to `Managed` in the `DataScienceCluster`, and create a `NemoGuardrails` object with a preconfigured policy.
+2. **Describe the checks.** An `AIGuardrail` object points to that service. It lists each check, and says if it runs on the input, the output or both.
+3. **Attach them.** Reference the `AIGuardrail` from the `AITenant` to protect every team, or from a `MaaSSubscription` to protect only one.
+4. **Test them.** Write a small script that sends your ten prompts. For each one, note if it was blocked and how long it took. Run it again without guardrails.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

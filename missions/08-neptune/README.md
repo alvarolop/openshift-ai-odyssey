@@ -51,6 +51,16 @@ Agree on an answer for this customer: *"Our developers already run coding agents
 
 A trace needs help from your application: if the agent is not instrumented, there is nothing to see.
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Install it.** OpenShell is not a component of the `DataScienceCluster`: it has its own installer. Before you start, you need an identity provider with OIDC, such as Keycloak.
+2. **Connect.** Register the gateway in the `openshell` CLI and log in. Each user also needs to be a member of a workspace.
+3. **Add the model as a provider.** The key from Jupiter stays in OpenShell. The agent uses the model and never sees the key.
+4. **Write the policy.** Deny everything first, and then allow the model and one website. You give the image, the provider and the policy to `openshell sandbox create`.
+5. **Look at what happened.** `openshell logs <sandbox> --source sandbox` shows what was allowed and denied. For the traces, turn on MLflow tracing in the code of the agent.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

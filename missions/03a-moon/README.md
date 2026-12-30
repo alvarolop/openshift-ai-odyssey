@@ -33,6 +33,16 @@ There are thousands of open models, and everybody asks which one to use. Red Hat
 
 Agree on an answer for this customer: *"A new model came out yesterday and it beats everything. Can we put it in production next week?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Open the catalog.** Set `aiHub` to `Managed` in the `DataScienceCluster`. Then, in the dashboard: **AI hub** > **Models** > **Catalog**.
+2. **Read the numbers.** Open a validated model and look at its performance data. Choose the workload that looks like yours, and note the GPU and the time to first token.
+3. **Deploy it.** You can start from the page of the model, or from a ready configuration in `rhoai-serving`.
+4. **Measure your own.** [GuideLLM](https://github.com/vllm-project/guidellm) sends traffic and reports the same metrics. Use the same GPU and the same token lengths, or the comparison means nothing.
+5. **Keep the prompts.** A text file with each question and its answer is enough.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

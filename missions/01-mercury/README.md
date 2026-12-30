@@ -34,6 +34,18 @@ OpenShift AI is a set of components that you switch on one by one, and most of t
 
 Agree on an answer for this customer: *"What do we get with OpenShift AI that we do not get by installing the open source projects ourselves?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Install the operator.** In the web console, open the software catalog, find *Red Hat OpenShift AI* and install it. Then check that there is a `DSCInitialization` object.
+2. **Create the `DataScienceCluster`.** It is one object with a list of components. Set the dashboard, `workbenches` and `kserve` to `Managed`, and leave the rest as `Removed`.
+3. **Set the permissions.** The object `Auth`, called `auth`, has two lists of groups: `adminGroups` and `allowedGroups`. Create the groups in OpenShift first.
+4. **Open the dashboard.** Its link is in the applications menu of the web console. Create the project and a workbench with a minimal image: it is small and starts sooner.
+5. **Prepare the restart.** Save a file and install a package with `pip`. Stop the workbench, start it again and look for both.
+
+In a hurry? `rhoai-gitops` does the first three for you. Open the objects that it creates and find these same fields.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

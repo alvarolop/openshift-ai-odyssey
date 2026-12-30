@@ -26,6 +26,7 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 - **Your challenge:** goals without the commands. Finding the way is how you learn it.
 - **Together:** a real customer question to answer in two minutes.
 - 📡 **Telemetry:** on the four planets with a satellite, which signals to watch and the question they answer.
+- 🧭 **Not sure where to start?** A few hints for when you are stuck or short of time.
 - 🆘 **Houston, we have a problem:** typical failures and where to look first, plus a simulator where you break something on purpose.
 - **Star charts:** what to read, and examples to copy from.
 

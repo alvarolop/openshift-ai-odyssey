@@ -48,6 +48,16 @@ Agree on an answer for this customer: *"Every department pays for its own AI pro
 
 The metrics do not name users by default. Turning that on is a privacy decision, so ask before you do it.
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Prepare the base.** Models as a Service needs Red Hat Connectivity Link, a PostgreSQL database and a `Gateway` called `maas-default-gateway` in `openshift-ingress`.
+2. **Turn it on.** In the `DataScienceCluster`, set `aigateway` and its `modelsAsAService` to `Managed`.
+3. **Publish a model.** Deploy it behind that gateway, and create a `MaaSModelRef` that points to it.
+4. **Give access and limits.** `MaaSAuthPolicy` says who may call the model. `MaaSSubscription` says how many tokens they get. You need both, and one subscription for each team.
+5. **Use it.** Each person creates their own key. Any OpenAI client works with that key and the address of the gateway. To see a `429` soon, set a tiny limit, such as 100 tokens per minute.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

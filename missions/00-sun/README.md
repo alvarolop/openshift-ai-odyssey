@@ -16,9 +16,21 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 - What a default storage class is for, and which later missions depend on it
 - Why AI workloads need larger workers than a typical web application
 
-## Get your cluster
+## Your challenge
 
-Choose one option. The rest of the journey needs OpenShift 4.22, at least 3 workers of the size of `m6a.4xlarge` (16 vCPU and 64 GiB), and a user that is `cluster-admin`.
+### ⚙️ Platform crew leads
+
+1. **Get a cluster.** Install one on AWS, or use one that is already installed. You need to be its administrator.
+2. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
+3. **Install cert-manager.** It creates and renews certificates, and later missions need it. `ocp-on-aws` installs it for you.
+
+### 💻 App crew helps
+
+1. **Log in to the cluster.** Create a new project, or check that you can edit one that already exists.
+
+## 🧭 Not sure where to start?
+
+Getting a cluster is not part of this training, so here you have every step. Choose one option. The rest of the journey needs OpenShift 4.22, at least 3 workers of the size of `m6a.4xlarge` (16 vCPU and 64 GiB), and a user that is `cluster-admin`.
 
 ### Option A — Red Hatters: an empty AWS account + `ocp-on-aws`
 
@@ -85,18 +97,6 @@ oc auth can-i '*' '*' --all-namespaces
 ### Option C — Everyone else: bring your own cluster
 
 Use any cluster with the version, the size and the access above. If you do not have one, follow the [Installing on AWS IPI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) documentation and return here once the cluster is up.
-
-## Your challenge
-
-### ⚙️ Platform crew leads
-
-1. **Get a cluster.** Install one on AWS, or use one that is already installed. You need to be its administrator.
-2. **Prove that it is healthy.** Check the nodes, the cluster operators and the default storage class.
-3. **Install cert-manager.** It creates and renews certificates, and later missions need it. `ocp-on-aws` installs it for you.
-
-### 💻 App crew helps
-
-1. **Log in to the cluster.** Create a new project, or check that you can edit one that already exists.
 
 ## 🆘 Houston, we have a problem
 

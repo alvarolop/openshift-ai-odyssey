@@ -34,6 +34,16 @@ A chatbot answers; an agent also does things. It searches your documents, calls 
 
 Agree on an answer for this customer: *"We want an agent that opens support tickets. What can go wrong, and who is responsible?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Turn on the components.** Set `ogx` and `mcplifecycleoperator` to `Managed` in the `DataScienceCluster`. The playground is in **Gen AI studio**.
+2. **Try your document.** Upload one that the model cannot know, such as internal notes without private data. Ask the same question before and after.
+3. **Deploy a tool.** The MCP Catalog, in **AI hub**, creates an `MCPServer` object for you. Start with a simple one that only reads.
+4. **Add the gateway.** It comes with Red Hat Connectivity Link. `MCPGatewayExtension` turns a `Gateway` into an MCP gateway, and each server joins with an `MCPServerRegistration`. An `AuthPolicy` decides who sees which tools.
+5. **Write the agent.** An `OGXServer` object gives you an endpoint. Use an OpenAI client with that address, ending in `/v1`.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

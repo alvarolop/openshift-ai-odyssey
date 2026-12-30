@@ -47,6 +47,16 @@ Agree on an answer for this customer: *"Our chatbot is slow at ten in the mornin
 
 Read them in that order. Use percentiles, never averages: users remember the slow answers.
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Create the gateway.** You need a `GatewayClass` and a `Gateway` called `openshift-ai-inference` in the namespace `openshift-ingress`. Red Hat Connectivity Link adds the authentication.
+2. **Deploy the model.** This time the object is an `LLMInferenceService`. Ask for two replicas, and let its `router` section create the route and the scheduler.
+3. **Scale it.** Install the Custom Metrics Autoscaler Operator, which is KEDA. Start with the number of waiting requests as the signal, and set a minimum and a maximum.
+4. **Turn on the metrics.** Without user workload monitoring or the OpenShift AI observability stack, the dashboards stay empty.
+5. **Send the traffic.** Use a long set of instructions, the same in every request. Repeat with different ones and compare the first token.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

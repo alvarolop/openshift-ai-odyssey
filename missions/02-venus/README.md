@@ -46,6 +46,16 @@ Agree on an answer for this customer: *"We bought eight GPUs. Every team says it
 
 Beware: GPU utilization only says that *something* was running. GPU memory misleads too, because vLLM reserves most of it at the start.
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Add the node.** Copy a `MachineSet` of your cluster, and change its name and its instance type. On AWS, a `g6.2xlarge` has one NVIDIA L4.
+2. **Make the card visible.** Install the Node Feature Discovery Operator and create a `NodeFeatureDiscovery`. Then install the NVIDIA GPU Operator and create a `ClusterPolicy`. The node must end up offering `nvidia.com/gpu`.
+3. **Create the hardware profile.** In the dashboard: **Settings** > **Environment setup** > **Hardware profiles**. If the node has a taint, the profile needs the toleration.
+4. **Create the queues.** Install the Red Hat build of Kueue Operator and set `kueue` to `Unmanaged` in the `DataScienceCluster`. You need a `ResourceFlavor`, two `ClusterQueue` objects in the same cohort, and a `LocalQueue` in each project.
+5. **Check it as a user.** Run `nvidia-smi` in the terminal of a workbench. Then ask for too much and read the `Workload` object.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

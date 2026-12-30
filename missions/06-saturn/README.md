@@ -36,6 +36,17 @@ A notebook that works is not yet a process. MLOps records the data, the code, th
 
 Agree on an answer for this customer: *"The data scientist who built our model has left. Can we still retrain it?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Turn on the components.** In the `DataScienceCluster`: `aipipelines`, `mlflowoperator`, `aiHub` and `trainer`. The last one needs the JobSet Operator. Then create an `MLflow` and a `ModelRegistry` object.
+2. **Create the pipeline server.** In your project, open the **Pipelines** tab and configure it. It asks for an S3 bucket and its keys.
+3. **Write the pipeline.** With the Kubeflow Pipelines SDK, each step is a Python function. Compile it to YAML and import it in the dashboard. Two steps are enough: prepare the data and train.
+4. **Record the runs.** Log the settings and the results with the MLflow SDK. You will find them in **Develop & train** > **Experiments**, inside your project.
+5. **Close the loop.** Register the better model, and deploy it from the registry and not from the notebook.
+6. **Queue the training.** Add the label `kueue.x-k8s.io/queue-name` to the `TrainJob`, with the name of your batch queue.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

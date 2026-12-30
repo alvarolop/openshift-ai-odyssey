@@ -37,6 +37,16 @@ A model is worth nothing until an application can call it. Small models run well
 
 Agree on an answer for this customer: *"We have no GPUs yet. What can we do today, and when do we have to buy one?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Find the runtimes.** In the dashboard: **Settings** > **Model resources and operations** > **Serving runtimes**. The names already tell you the hardware.
+2. **Create the profiles.** It is the same page as on Venus. The CPU profile only asks for CPU and memory.
+3. **Deploy the model.** Open your project and deploy one of the small models listed in the star charts. Then look at the `InferenceService` that appears: that is the object KServe works with.
+4. **Ask for a token.** The deployment form has an option to require one. Call the model with and without it.
+5. **Call it.** Use `curl` against `/v1/chat/completions`. Add `"stream": true` to see when the first word arrives.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |

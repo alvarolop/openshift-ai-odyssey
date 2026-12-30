@@ -35,6 +35,15 @@
 
 Agree on an answer for this customer: *"We want to move to a newer model. How do we know that nothing gets worse?"*
 
+## 🧭 Not sure where to start?
+
+Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
+
+1. **Deploy EvalHub.** Set `trustyai` to `Managed` in the `DataScienceCluster`, and create an `EvalHub` object. It needs a database and the address of MLflow.
+2. **Run a benchmark.** In the dashboard: **Develop & train** > **Evaluations**. Limit the number of samples, or it can take hours. Use the same limit for both models.
+3. **Write your questions.** Start from the five prompts that you saved on the Moon. Decide what a good answer is before you read the answers.
+4. **Scan for risks.** The scanner is Garak, and the job runs on the pipeline server from Saturn. Start with a single type of attack.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
