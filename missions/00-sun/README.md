@@ -86,13 +86,8 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| The installer stops while it creates machines | The AWS quota of that region for the instance type you chose |
-| `oc login` fails with an `x509` error | The cluster uses a certificate that your laptop does not trust. Add its CA instead of getting used to skipping the check |
 | A cluster operator is `Degraded` | `oc describe clusteroperator <name>`: the condition message names the cause |
-| A MachineSet does not reach its replicas | `oc get machines -n openshift-machine-api`, then describe the machine that is stuck |
 | A PVC stays `Pending` | Its events, and whether there is a default storage class. Some classes also wait until a pod uses the volume |
-
-**Simulator:** ask for a PVC with a storage class that does not exist. Find the event that explains the problem without looking at your own YAML.
 
 ## Star charts
 

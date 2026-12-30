@@ -20,11 +20,11 @@ This is not a course or a step-by-step tutorial: good ones already exist, and ea
 
 ## How a mission works
 
-Each mission fits on one page and has the same parts:
+Each mission fits on one page and has the same parts. The Sun is shorter, because it is only the starting point:
 
 - **What you should be able to explain:** if you already can, skip the mission.
 - **Your challenge:** goals without the commands. Finding the way is how you learn it.
-- **Together** (from Mercury on): a real customer question to answer in two minutes.
+- **Together:** a real customer question to answer in two minutes.
 - 📡 **Telemetry:** on the four planets with a satellite, which signals to watch and the question they answer.
 - 🆘 **Houston, we have a problem:** typical failures and where to look first, plus a simulator where you break something on purpose.
 - **Star charts:** what to read, and examples to copy from.
