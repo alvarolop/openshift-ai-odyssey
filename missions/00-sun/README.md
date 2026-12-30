@@ -25,13 +25,17 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 
 1. Order the environment and wait for the email with the AWS access key, the secret key and the Route 53 domain.
 2. Copy your pull secret from the [OpenShift Cluster Manager](https://console.redhat.com/openshift/downloads#tool-pull-secret).
-3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and create your own config file:
+3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and copy the example files, for the configuration and for the users:
 
    ```bash
    git clone https://github.com/alvarolop/ocp-on-aws.git
    cd ocp-on-aws
    cp aws-ocp4-config aws-ocp4-config-labs
+   cp auth/users.htpasswd.example auth/users.htpasswd
+   cp auth/group-cluster-admins.yaml.example auth/group-cluster-admins.yaml
    ```
+
+   The last two create the administrator `redhat` with the password `redhat!1`. Everybody has the same user, so it is easier to help each other. The password is public: use it only for labs.
 
 4. Fill in these values in `aws-ocp4-config-labs`:
 
@@ -95,6 +99,7 @@ If you do not have a cluster, follow the [Installing on AWS IPI](https://docs.re
 |------|----------|
 | [Install OpenShift on AWS](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/install-install_on_aws_intro_install_on_aws) | What the installer needs and what it creates |
 | [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) | An automated installation to use or copy from |
+| [Add users after the installation](https://github.com/alvarolop/ocp-on-aws#annex-add-users-to-ocp-cluster-after-install) | How to give the app crew its own user |
 
 ## Done when
 
