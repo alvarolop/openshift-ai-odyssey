@@ -58,6 +58,8 @@ Plain HTML, CSS and JavaScript modules: no framework and no build. The browser r
 
 After you change code, run `npm run format`.
 
+The picture of the map in the main README is a photo of the site. GitHub Actions takes it again every time it publishes (`tests/pictures.spec.mjs`), so nobody has to update it.
+
 ## Add or remove a stop
 
 Change the list in `site/missions.js` (name on the map, color and position). A new stop also needs its drawing in `site/art.js`.

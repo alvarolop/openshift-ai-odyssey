@@ -1,2 +1,6 @@
 node_modules/
 test-results/
+
+# made by tests/pictures.spec.mjs
+site/map.png
+site/preview.png
