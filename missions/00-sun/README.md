@@ -36,7 +36,7 @@ Getting a cluster is not part of this training, so here you have every step. Cho
 
 ### Option A — Red Hatters: an empty AWS account + `ocp-on-aws`
 
-1. In the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod&utm_source=webapp&utm_medium=share-link), order **Red Hat Open Environments** > **AWS Blank Open Environment**. Wait for the email with the AWS access key, the secret key and the Route 53 domain.
+1. In the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod), order **Red Hat Open Environments** > **AWS Blank Open Environment**. Wait for the email with the AWS access key, the secret key and the Route 53 domain.
 2. Copy your pull secret from the [OpenShift Cluster Manager](https://console.redhat.com/openshift/downloads#tool-pull-secret).
 3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and copy the example files, for the configuration and for the users:
 
@@ -88,7 +88,7 @@ Getting a cluster is not part of this training, so here you have every step. Cho
 
 ### Option B — Red Hatters: a cluster that is already installed
 
-Short of time? Order an [OpenShift cluster on AWS](https://catalog.demo.redhat.com/catalog/babylon-catalog-prod?item=babylon-catalog-prod/published.ocp4-cluster.prod&utm_source=webapp&utm_medium=share-link) from the Red Hat Demo Platform. You skip the installation, and start with the second task of the challenge.
+Short of time? Order an [OpenShift cluster on AWS](https://catalog.demo.redhat.com/catalog/babylon-catalog-prod?item=babylon-catalog-prod/published.ocp4-cluster.prod) from the Red Hat Demo Platform. You skip the installation, and start with the second task of the challenge.
 
 Choose the version and the size in the order form. When the cluster is ready, check that your user is `cluster-admin`:
 

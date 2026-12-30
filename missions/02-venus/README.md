@@ -75,6 +75,9 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 4. **Check it as a user.** Run `nvidia-smi` in the terminal of a workbench. Then ask for too much, and read the events of the pod that waits.
 5. **Extended mission: the queues.** Install the Red Hat build of Kueue Operator and set `kueue` to `Unmanaged` in the `DataScienceCluster`. You need a `ResourceFlavor`, two `ClusterQueue` objects in the same cohort, and a `LocalQueue` in each project.
 
+> [!CAUTION]
+> A GPU node costs money while it exists, even if nobody uses it. When you finish, scale its `MachineSet` to `0`.
+
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
