@@ -59,15 +59,20 @@ function readTasks(stop, blocks, heading, problems) {
   };
 }
 
-function readMeasure(blocks, problems) {
+// A paragraph such as "**Measure it: Question?** What to look at."
+function readLine(blocks, label) {
+  const start = new RegExp(`^${label}:\\s*`, 'i');
   const line = blocks.find(
-    block =>
-      block.type === 'paragraph' && block.tokens[0]?.type === 'strong' && /^measure it:/i.test(block.tokens[0].text),
+    block => block.type === 'paragraph' && block.tokens[0]?.type === 'strong' && start.test(block.tokens[0].text),
   );
-  if (line) {
-    const [question, ...explanation] = line.tokens;
-    return {question: toHtml(question.tokens).replace(/^measure it:\s*/i, ''), text: toHtml(explanation)};
-  }
+  if (!line) return;
+  const [title, ...explanation] = line.tokens;
+  return {title: withoutDot(toHtml(title.tokens).replace(start, '')), text: toHtml(explanation)};
+}
+
+function readMeasure(blocks, problems) {
+  const measure = readLine(blocks, 'measure it');
+  if (measure) return measure;
   if (blocks.some(block => block.type === 'heading' && /telemetry/i.test(block.text))) {
     problems.push('the Telemetry section needs a line like "**Measure it: Question?** What to look at."');
   }
@@ -104,6 +109,7 @@ export function readMission(stop, md) {
     crew: lead.crew,
     lead: lead.tasks,
     help: help.tasks,
+    extended: readLine(blocks, 'extended mission'),
     measure: readMeasure(blocks, problems),
   };
 }

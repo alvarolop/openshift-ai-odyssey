@@ -52,7 +52,7 @@ function draw() {
 
   const content = toFragment(mission ? missionPage(mission) : mapPage(missions));
   if (mission) {
-    for (const box of content.querySelectorAll('.about, .crew, .measure')) fixLinks(box, mission, missions);
+    for (const box of content.querySelectorAll('.about, .crew, .sign')) fixLinks(box, mission, missions);
   }
   main.replaceChildren(content);
 

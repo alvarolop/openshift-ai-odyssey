@@ -128,6 +128,15 @@ test('the whole journey can be completed', async ({page}) => {
   await expect(page.getByText('Journey complete')).toBeVisible();
 });
 
+test('the extended mission is shown, but is not a task', async ({page}) => {
+  await page.goto('./#venus');
+  await expect(page.locator('.sign', {hasText: 'Extended mission'})).toBeVisible();
+  await expect(page.locator('.sign input')).toHaveCount(0);
+  await page.goto('./#mercury');
+  await expect(page.locator('h1')).toHaveText('OpenShift AI, ready to use');
+  await expect(page.locator('.sign')).toHaveCount(0);
+});
+
 test('buttons, keys, Back and odd addresses', async ({page}) => {
   await page.goto('./#map');
   await expect(page.locator('#prev')).toBeDisabled();

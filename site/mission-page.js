@@ -1,5 +1,5 @@
 // The page of one mission: explanation, tasks of both crews and the big planet.
-import {astronaut, place, planet, satellite} from './art.js';
+import {astronaut, place, planet, rocket, satellite} from './art.js';
 import {escapeHtml} from './dom.js';
 import {CREWS} from './missions.js';
 import {donePart, isDone} from './progress.js';
@@ -22,11 +22,14 @@ function crewBox(kind, crew, tasks) {
     </section>`;
 }
 
-const measureLine = ({question, text}) => `
-  <p class="measure">
-    <svg viewBox="-32 -22 64 44" aria-hidden="true"><g transform="rotate(-20)">${satellite()}</g></svg>
-    <span><b>Measure it: ${question}</b><br>${text}</span>
+const signLine = (label, {title, text}, icon) => `
+  <p class="sign">
+    <svg viewBox="-32 -22 64 44" aria-hidden="true">${icon}</svg>
+    <span><b>${label}: ${title}</b><br>${text}</span>
   </p>`;
+const extendedLine = extended =>
+  signLine('Extended mission', extended, `<g transform="rotate(50) scale(.62)">${rocket()}</g>`);
+const measureLine = measure => signLine('Measure it', measure, `<g transform="rotate(-20)">${satellite()}</g>`);
 
 function picture(mission) {
   const size = mission.orbits ? 3.9 : 5; // the planet has a radius of 50 * size
@@ -51,7 +54,10 @@ export function missionPage(mission) {
         <p class="about">${mission.about}</p>
         ${crewBox('lead', mission.crew, mission.lead)}
         ${crewBox('help', helper, mission.help)}
-        ${mission.measure ? measureLine(mission.measure) : ''}
+        <div class="signs">
+          ${mission.extended ? extendedLine(mission.extended) : ''}
+          ${mission.measure ? measureLine(mission.measure) : ''}
+        </div>
         <p class="more">
           <a href="#${mission.id}/notes">Full mission notes</a>
           <a href="#${mission.id}/houston">Houston, we have a problem</a>
