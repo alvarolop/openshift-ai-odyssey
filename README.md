@@ -4,7 +4,7 @@ A direction for learning Red Hat OpenShift AI when you do not have much time. ðŸ
 
 **[Open the interactive map](https://alvarolop.github.io/openshift-ai-odyssey/)** and color it as you go. It shows the same missions as this repository.
 
-![Map of the route, from the Sun (OpenShift) to Neptune (AgentOps)](docs/images/rhoai-learning-path.svg)
+[![Map of the route, from the Sun (OpenShift) to Neptune (AgentOps)](https://alvarolop.github.io/openshift-ai-odyssey/site/map.png)](https://alvarolop.github.io/openshift-ai-odyssey/)
 
 This is not a course or a step-by-step tutorial: good ones already exist, and each mission links to them. The Odyssey tells you **what is worth learning, in which order, and how to know that you have learned it**.
 
