@@ -40,7 +40,7 @@ Each mission fits on one page and has the same parts:
 | ⚪ 1 · Mercury | [OpenShift AI, ready to use](missions/01-mercury/README.md) | Install the platform and give a user a place to work |
 | 🟠 2 · Venus 🛰️ | [GPU as a Service](missions/02-venus/README.md) | Share GPUs between teams |
 | 🌍 3 · Earth | [AI inference, on CPU or GPU](missions/03-earth/README.md) | Serve a model on the right hardware |
-| 🌙 Moon | [Validated models](missions/03-moon/README.md) *(optional)* | Choose a model with data |
+| 🌙 Moon | [Validated models](missions/03a-moon/README.md) *(optional)* | Choose a model with data |
 | 🔴 4 · Mars 🛰️ | [Distributed inference](missions/04-mars/README.md) | Serve many users with llm-d |
 
 ### ☄️ Asteroid belt · checkpoint
@@ -52,9 +52,9 @@ Cross it when a model answers requests and you can say why it is fast or slow. F
 | Stop | Mission | You learn to |
 |------|---------|--------------|
 | 🟤 5 · Jupiter 🛰️ | [Models as a Service](missions/05-jupiter/README.md) | Offer models as an API, with keys and limits |
-| 🛡️ Ganymede | [Guardrails](missions/05-ganymede/README.md) *(optional)* | Protect what goes in and what comes out |
+| 🛡️ Ganymede | [Guardrails](missions/05a-ganymede/README.md) *(optional)* | Protect what goes in and what comes out |
 | 🪐 6 · Saturn | [MLOps and training](missions/06-saturn/README.md) | Make a model repeatable and traceable |
-| 🟡 Titan | [Evaluation](missions/06-titan/README.md) *(optional)* | Decide with numbers if a model can go out |
+| 🟡 Titan | [Evaluation](missions/06a-titan/README.md) *(optional)* | Decide with numbers if a model can go out |
 | 🔵 7 · Uranus | [Agentic AI with OGX and MCP](missions/07-uranus/README.md) | Give a model knowledge and tools |
 | 🌊 8 · Neptune 🛰️ | [AgentOps with OpenShell](missions/08-neptune/README.md) | Run agents safely, and know what they did |
 

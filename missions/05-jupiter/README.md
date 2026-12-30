@@ -75,4 +75,4 @@ The metrics do not name users by default. Turning that on is a privacy decision,
 - [ ] You can show the tokens used by each team
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🛡️ [Ganymede](../05-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).
+**Next:** 🛡️ [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).

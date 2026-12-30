@@ -68,4 +68,4 @@ Good first models in `rhoai-serving`: [Granite 3.3 2B](https://github.com/alvaro
 - [ ] You have both sets of numbers side by side, and can explain the difference
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🌙 [Moon](../03-moon/README.md) *(optional)* or 🔴 [Mars](../04-mars/README.md).
+**Next:** 🌙 [Moon](../03a-moon/README.md) *(optional)* or 🔴 [Mars](../04-mars/README.md).

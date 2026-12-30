@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-"It looks good to me" is not a release criterion. Evaluation turns an opinion into a number that you can compare, repeat and put in a pipeline. It decides whether a model goes out; the guardrails of [Ganymede](../05-ganymede/README.md) protect it once it is out. You need both.
+"It looks good to me" is not a release criterion. Evaluation turns an opinion into a number that you can compare, repeat and put in a pipeline. It decides whether a model goes out; the guardrails of [Ganymede](../05a-ganymede/README.md) protect it once it is out. You need both.
 
 **Before you launch:** a model with an endpoint, and MLflow from [Saturn](../06-saturn/README.md).
 

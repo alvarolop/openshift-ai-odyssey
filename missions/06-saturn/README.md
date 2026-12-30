@@ -67,4 +67,4 @@ Agree on an answer for this customer: *"The data scientist who built our model h
 - [ ] The deployed model can be traced back to the run that made it
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🟡 [Titan](../06-titan/README.md) *(optional)* or 🔵 [Uranus](../07-uranus/README.md).
+**Next:** 🟡 [Titan](../06a-titan/README.md) *(optional)* or 🔵 [Uranus](../07-uranus/README.md).

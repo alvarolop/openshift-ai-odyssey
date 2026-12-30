@@ -28,7 +28,7 @@ There are hundreds of thousands of open models, and customers ask which one to u
 
 1. Shortlist three models for one use case, and write down why the others are out.
 2. Deploy the winner. `gpt-oss-20b` is a good default.
-3. Save five prompts with their answers. You can reuse them on [Titan](../06-titan/README.md).
+3. Save five prompts with their answers. You can reuse them on [Titan](../06a-titan/README.md).
 
 ### Together 🤝
 
