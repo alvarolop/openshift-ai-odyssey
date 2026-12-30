@@ -37,6 +37,18 @@ OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes
 
    The last two create the administrator `redhat` with the password `redhat!1`. Everybody has the same user, so it is easier to help each other. The password is public: use it only for labs.
 
+   Want your own user too, or one for the app crew? Change the two values and run this before you install. It needs `htpasswd`, from the package `httpd-tools`:
+
+   ```bash
+   LAB_USER='my-user'
+   LAB_PASSWORD='my-password'
+   htpasswd -b -B auth/users.htpasswd "$LAB_USER" "$LAB_PASSWORD"
+   # Only if this user must be an administrator:
+   echo "  - $LAB_USER" >> auth/group-cluster-admins.yaml
+   ```
+
+   For the app crew, skip the last line: by default, a normal user can create projects.
+
 4. Fill in these values in `aws-ocp4-config-labs`:
 
    | Variable | Value |
