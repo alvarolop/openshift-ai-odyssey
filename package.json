@@ -1,0 +1,13 @@
+{
+  "name": "openshift-ai-odyssey",
+  "private": true,
+  "description": "Only for the checks of the site. The site itself needs no build.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/check.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}
