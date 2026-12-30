@@ -1,5 +1,8 @@
 # 🟤 Mission 5 · Jupiter: Models as a Service
 
+> [!NOTE]
+> **Did you know?** The main antenna of the Galileo probe never opened fully. With a tiny one and data compression, the team still [aimed for 70 % of its science goals](https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf).
+
 ## Why it matters
 
 Once a company has two models and three teams, it needs answers: who can use which model, how much, and who pays. Models as a Service puts one gateway in front of all the models, your own and external ones. Teams get an API key in minutes and the platform keeps control. For the app crew, this is where the cluster disappears and only an API remains.
@@ -73,7 +76,3 @@ The metrics do not name users by default. Turning that on is a privacy decision,
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🛡️ [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).
-
----
-
-🔭 **Did you know?** The main antenna of the Galileo probe never opened fully. With a tiny one and data compression, the team still [aimed for 70 % of its science goals](https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf).

@@ -1,5 +1,8 @@
 # 🔴 Mission 4 · Mars: distributed inference
 
+> [!NOTE]
+> **Did you know?** Mars rovers send almost all their data [through orbiters](https://science.nasa.gov/mars/mars-relay-network/). Which one they use varies from day to day.
+
 ## Why it matters
 
 One replica of a model is a demo. With several replicas, a plain load balancer sends each request anywhere, and every replica computes the same system prompt again. llm-d routes each request to the replica that already has part of the work done. The result is a faster answer with the same GPUs, and that is an easy argument to defend in front of a customer.
@@ -74,7 +77,3 @@ Read them in that order. Use percentiles, never averages: users remember the slo
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
-
----
-
-🔭 **Did you know?** Mars rovers send almost all their data [through orbiters](https://science.nasa.gov/mars/mars-relay-network/). Which one they use varies from day to day.

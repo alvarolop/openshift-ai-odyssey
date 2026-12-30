@@ -1,5 +1,8 @@
 # ☀️ Sun: the OpenShift cluster
 
+> [!NOTE]
+> **Did you know?** The Sun holds [99.8 % of the mass of the solar system](https://science.nasa.gov/sun/facts/). Everything else just orbits it.
+
 ## Why it matters
 
 OpenShift AI is not a separate platform: it runs on OpenShift and uses its nodes, storage, network, identity and operators. When something fails on a later planet, the cause is often down here. Get a healthy cluster, and know how to tell that it is healthy.
@@ -102,7 +105,3 @@ Agree on an answer for this customer: *"We already have a Kubernetes cluster. Wh
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** ⚪ [Mercury](../01-mercury/README.md).
-
----
-
-🔭 **Did you know?** The Sun holds [99.8 % of the mass of the solar system](https://science.nasa.gov/sun/facts/). Everything else just orbits it.

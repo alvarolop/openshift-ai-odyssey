@@ -1,5 +1,8 @@
 # 🛡️ Ganymede: guardrails *(optional, orbits Jupiter)*
 
+> [!NOTE]
+> **Did you know?** Ganymede is [the only moon known to have its own magnetic field](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).
+
 ## Why it matters
 
 A model does what the prompt asks, including things that you never wanted. Guardrails check the request before it reaches the model, and the answer before it reaches the user. Applied at the gateway, one policy protects every application, and no developer has to remember to add it.
@@ -60,7 +63,3 @@ Agree on an answer for this customer: *"If we turn on guardrails, are we safe?"*
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🪐 [Saturn](../06-saturn/README.md).
-
----
-
-🔭 **Did you know?** Ganymede is [the only moon known to have its own magnetic field](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).

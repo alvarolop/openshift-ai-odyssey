@@ -1,5 +1,8 @@
 # 🟡 Titan: evaluation *(optional, orbits Saturn)*
 
+> [!NOTE]
+> **Did you know?** A test first [rejected as unnecessary](https://www.esa.int/Enabling_Support/Operations/Modest_hero_sparks_team_response) found a flaw that would have ruined the data of the Huygens probe. It was already in space, but there was time to change the plan, and it landed on Titan in 2005.
+
 ## Why it matters
 
 "It looks good to me" is not a release criterion. Evaluation turns an opinion into a number that you can compare, repeat and put in a pipeline. It decides whether a model goes out; the guardrails of [Ganymede](../05a-ganymede/README.md) protect it once it is out. You need both.
@@ -58,7 +61,3 @@ Agree on an answer for this customer: *"We want to move to a newer model. How do
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🔵 [Uranus](../07-uranus/README.md).
-
----
-
-🔭 **Did you know?** A test first [rejected as unnecessary](https://www.esa.int/Enabling_Support/Operations/Modest_hero_sparks_team_response) found a flaw that would have ruined the data of the Huygens probe. It was already in space, but there was time to change the plan, and it landed on Titan in 2005.
