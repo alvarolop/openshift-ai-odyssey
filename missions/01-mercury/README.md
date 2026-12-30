@@ -5,7 +5,7 @@
 
 ## Why it matters
 
-OpenShift AI is a set of components that you switch on one by one, and most of them need other operators first. Here you install the platform, enable only the basics, and run a first notebook to prove that everything works together.
+OpenShift AI is a set of components that you switch on one by one, and most of them need other operators first. Here you install the platform, enable only the basics, and start a first workbench to prove that everything works together.
 
 **Before you launch:** the [Sun](../00-sun/README.md) is healthy. OpenShift AI with all its dependencies needs a good amount of free memory: `rhoai-gitops` asks for about 70 Gi on the workers.
 
@@ -27,7 +27,7 @@ OpenShift AI is a set of components that you switch on one by one, and most of t
 
 ### 💻 App crew helps
 
-1. **Run your first notebook.** Create the project `mission-control` and start a workbench in it.
+1. **Start your first workbench.** Create the project `mission-control`, and run a notebook in the workbench.
 2. **Restart the workbench.** What was saved, what was lost, and why?
 
 ### Together 🤝
@@ -39,10 +39,9 @@ Agree on an answer for this customer: *"What do we get with OpenShift AI that we
 | Symptom | Where to look first |
 |---------|---------------------|
 | The `DataScienceCluster` does not become ready | Its status conditions: they name the component, and often the operator that is missing |
-| A user gets `404: Page not found` when opening Jupyter | Whether the user belongs to a group that has access to OpenShift AI |
 | A workbench does not start | The events of its pod: resources, image or storage |
 | `pip` says `No matching distribution found` | The minimal images install from the Red Hat Python index, not from PyPI. The package may have another name there |
-| A notebook says `No space left on device` | The size of the workbench volume |
+| A workbench says `No space left on device` | The size of the workbench volume |
 
 **Simulator:** ask for a workbench with more memory than any node has. Find the event that explains why it never starts, and tell your partner how a user would see it in the dashboard.
 
@@ -60,7 +59,7 @@ Agree on an answer for this customer: *"What do we get with OpenShift AI that we
 
 - [ ] The `DataScienceCluster` is ready and the dashboard opens
 - [ ] A user who is not an administrator can work in `mission-control`
-- [ ] A notebook is still there after a restart
+- [ ] Your notebook is still there after you restart the workbench
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🟠 [Venus](../02-venus/README.md), or 🌍 [Earth](../03-earth/README.md) if you have no GPU.
