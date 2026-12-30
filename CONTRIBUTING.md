@@ -20,7 +20,7 @@ Everything appears in the mission notes. These parts are also shown on the missi
 - Write each task as `1. **Short title.** One sentence that explains it.`
 - To fit on a laptop without scrolling: about three tasks for the crew that leads, one or two for the other, and an explanation of two lines (150 characters). On small laptops, the rocket and the satellite only show their title. Longer text works too, but the page scrolls and the checks print a warning.
 - Everything else in the README is free: add, remove or rename sections as you like.
-- For optional details, use a spoiler: `<details>`, `<summary>Title</summary>`, an empty line, the text, an empty line and `</details>`. There is an example in the [Sun mission](missions/00-sun/README.md).
+- For optional details, use a spoiler: `<details>`, `<summary>Title</summary>`, an empty line, the text, an empty line and `</details>`.
 - The progress of each person is saved by task title. If you rename a task, it becomes a new one.
 
 ## Try it on your computer

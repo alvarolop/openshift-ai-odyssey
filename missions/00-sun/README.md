@@ -38,36 +38,28 @@ Getting a cluster is not part of this training, so here you have every step. Cho
 
 1. In the [Red Hat Demo Platform](https://catalog.demo.redhat.com/catalog?item=babylon-catalog-prod/sandboxes-gpte.sandbox-open.prod), order **Red Hat Open Environments** > **AWS Blank Open Environment**. Wait for the email with the AWS access key, the secret key and the Route 53 domain.
 2. Copy your pull secret from the [OpenShift Cluster Manager](https://console.redhat.com/openshift/downloads#tool-pull-secret).
-3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and copy the example files, for the configuration and for the users:
+3. Clone [alvarolop/ocp-on-aws](https://github.com/alvarolop/ocp-on-aws) and copy the example files:
 
    ```bash
    git clone https://github.com/alvarolop/ocp-on-aws.git
    cd ocp-on-aws
    cp aws-ocp4-config aws-ocp4-config-labs
-   cp auth/users.htpasswd.example auth/users.htpasswd
    cp auth/group-cluster-admins.yaml.example auth/group-cluster-admins.yaml
    ```
 
-   The last two create the administrator `redhat` with the password `redhat!1`. Everybody has the same user, so it is easier to help each other. The password is public: use it only for labs.
-
-   <details>
-   <summary>Add your own user, or one for the app crew</summary>
-
-   Change the two values and run this before you install. It needs `htpasswd`, from the package `httpd-tools`:
+4. Choose the password of the administrator. The user is always `redhat`, so it is easier to help each other. Write your password between the quotes, without spaces:
 
    ```bash
-   LAB_USER='my-user'
-   LAB_PASSWORD='my-password'
-   htpasswd -b -B auth/users.htpasswd "$LAB_USER" "$LAB_PASSWORD"
-   # Only if this user must be an administrator:
-   echo "  - $LAB_USER" >> auth/group-cluster-admins.yaml
+   export K_DEFAULT_PASSWD=''
+   htpasswd -c -b -B auth/users.htpasswd redhat "$K_DEFAULT_PASSWD"
    ```
 
-   For the app crew, skip the last line: by default, a normal user can create projects.
+   Use the same terminal to install the cluster, because the installer reads the password too. The command `htpasswd` comes in the package `httpd-tools`.
 
-   </details>
+   > [!NOTE]
+   > Your cluster is on the internet, so do not use the password of the examples: everybody can read it. To add a normal user for the app crew, run `htpasswd -B auth/users.htpasswd app`.
 
-4. Fill in these values in `aws-ocp4-config-labs`:
+5. Fill in these values in `aws-ocp4-config-labs`:
 
    | Variable | Value |
    |----------|-------|
@@ -77,7 +69,7 @@ Getting a cluster is not part of this training, so here you have every step. Cho
    | `RHOCM_PULL_SECRET` | Your pull secret, between single quotes |
    | `WORKER_REPLICAS` | `3` *(the default, `1`, is too small for OpenShift AI and its operators)* |
 
-5. Install the cluster:
+6. Install the cluster:
 
    ```bash
    ./aws-ocp4-install.sh ./aws-ocp4-config-labs
