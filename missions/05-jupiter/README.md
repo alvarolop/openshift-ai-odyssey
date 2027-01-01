@@ -1,91 +1,92 @@
-# 🟤 Mission 5 · Jupiter: Models as a Service
+# 🟤 Mission 5 · Jupiter: distributed inference
 
 > [!NOTE]
 > **Did you know?** The main antenna of the Galileo probe never opened fully. With a tiny one and data compression, the team still [aimed for 70 % of its science goals](https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf).
 
 ## Why it matters
 
-With several models and teams, somebody has to decide who can use what, and how much. Here you put one door in front of every model.
+Your model is open to everybody, and one copy is not enough. Here llm-d sends each request to the copy that can answer it sooner.
 
-That is Models as a Service. Teams get a key in minutes, and the platform keeps control of access and consumption.
+That is the copy that already has part of the work done, so people get faster answers from the same GPUs.
 
-**Before you launch:** at least one model works ([Earth](../03-earth/README.md) or [Mars](../04-mars/README.md)).
+**Before you launch:** [Mars](../04-mars/README.md) is done. You need two replicas to see the effect, and each one needs its GPU. With one GPU or none, use the CPU example of the docs or two small models: you lose the speed, not the lesson.
 
 ## What you should be able to explain
 
-- What a subscription controls, what an authorization policy controls, and why a model needs both
-- What the difference is between `401`, `403` and `429` for the person who calls
-- Why the limit is in tokens and not in requests
-- What you gain by putting an external model behind the same gateway
-- When a tenant is worth it, and when a subscription is enough
+- What the KV cache and the prefix cache are, and why routing should know about them
+- What the endpoint picker (EPP) looks at before it chooses a replica
+- What splitting prefill and decode solves, and when it is not worth it
+- Why you scale a model on queue length and not on GPU utilization
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Get your own API key.** Create it yourself and call a model from your code.
-2. **Reach your limit.** See what happens then, and decide how a good application reacts.
-3. **Connect a tool you use.** For example, a chat interface or a coding assistant.
+1. **Create the traffic.** Call the model like many users at the same time, until one copy is not enough.
+2. **Feel the difference.** With two copies, send many requests with the same long instructions, then with different ones. Which are faster?
+3. **Decide when to grow.** Choose the signal that adds a new copy, and the limits.
 
 ### ⚙️ Platform crew helps
 
-1. **Publish a model.** Enable Models as a Service and put one of your models behind it.
-2. **Create two subscriptions.** Give two teams the same model with different limits.
+1. **Turn on the metrics.** Without them, you cannot see why a model is slow.
+2. **Run two copies of a model.** Keep them behind the same address, with the smart scheduler.
 
-**Extended mission: Add an external model.** Put it behind the same gateway. You need a key from a provider.
+**Extended mission: Set speed targets.** Write down three that a user would notice.
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"Every department pays for its own AI provider with a credit card. How do we bring order without slowing anybody down?"*
+Agree on an answer for this customer: *"Our chatbot is slow at ten in the morning. Do we buy more GPUs?"*
 
 ## 📡 Telemetry
 
-**Measure it: Who consumes, and how much?** Look at the tokens used by each team and the requests over the limit.
+**Measure it: Why is it slow?** Look at the waiting requests, the first token and the cache, in that order.
 
 | Signal | Where | What it tells you |
 |--------|-------|-------------------|
-| Tokens per subscription and model | **Observe & monitor**, *Usage* *(Technology Preview, exports CSV)* | What to show, or charge, to each team |
-| Requests rejected by the limit | Same dashboard, *Rate limited* | Whether a limit is too low or somebody abuses it |
-| Gateway latency and errors | Istio and Authorino metrics in Prometheus | Whether the time is lost before the model |
+| Request rate, errors and tokens | **Observe & monitor**, *LLM Traffic* | Whether there is a problem at all |
+| Time to first token, inter-token latency and cache hit rate | *LLM Performance* | Whether the time goes into the queue, the prompt or the answer |
+| Waiting requests and KV cache per replica | *LLM Utilization* | Whether replicas are full, or only one of them is |
 
-The metrics do not name users by default. Turning that on is a privacy decision, so ask before you do it.
+Read them in that order. Use percentiles, never averages: users remember the slow answers.
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Prepare the base.** Models as a Service needs Red Hat Connectivity Link, a PostgreSQL database and a `Gateway` called `maas-default-gateway` in `openshift-ingress`.
-2. **Turn it on.** In the `DataScienceCluster`, set `aigateway` and its `modelsAsAService` to `Managed`.
-3. **Publish a model.** Deploy it behind that gateway, and create a `MaaSModelRef` that points to it.
-4. **Give access and limits.** `MaaSAuthPolicy` says who may call the model. `MaaSSubscription` says how many tokens they get. You need both, and one subscription for each team.
-5. **Use it.** Each person creates their own key. Any OpenAI client works with that key and the address of the gateway. To see a `429` soon, set a tiny limit, such as 100 tokens per minute.
+1. **Turn on the metrics.** Without user workload monitoring or the OpenShift AI observability stack, the dashboards stay empty.
+2. **Create the traffic.** [GuideLLM](https://github.com/vllm-project/guidellm) sends many requests at once. Your subscription from Mars has a limit, so raise it first.
+3. **Run two copies.** In `earth-model`, ask for two replicas and add `scheduler: {}` to its `router` section. The address does not change.
+4. **Feel the difference.** Use a long set of instructions, the same in every request. Repeat with different ones and compare the first token.
+5. **Scale it.** Install the Custom Metrics Autoscaler Operator, which is KEDA. Start with the number of waiting requests as the signal, and set a minimum and a maximum.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| ⚠️ A call without an API key answers `200` | Connectivity Link started before its dependencies and enforces nothing. Check that `Kuadrant` is ready, and restart its operator |
-| A published model stays `Pending` | It needs a subscription *and* an authorization policy, even if its pods are healthy |
-| A valid key gets `403` | The authorization policy of that model |
-| Long answers are cut after about 45 seconds | The Connectivity Link version: 1.5.0 has this bug, and 1.5.1 fixes it |
-| A client uses the model but its token count does not move | The endpoint. Only `/v1/chat/completions` counts tokens; `/v1/messages` and `/v1/responses` do not |
+| The dashboards are empty | The Cluster Observability Operator, the monitoring stack, and whether anyone has sent traffic yet |
+| The service stays in `HTTPRoutesNotReady` | The gateway, then the `istiod` pod of the OpenShift gateway. The 3.6 release notes describe a crash with no workaround yet |
+| The second copy stays `Pending` | It needs its own GPU. Is there a second one, and is its node on? |
+| Many requests answer `429` | The limit of your subscription from Mars, not the model |
+| One replica does all the work | The scheduler: ready endpoints, and requests per pod |
+| First token is slow and the queue is empty | Long prompts. More replicas will not help |
 
-**Simulator:** produce a `401`, a `403` and a `429` on purpose. Your partner must say, from the response alone, what you broke.
+**Simulator:** send steady traffic and remove one replica. Watch the queue, the cache and the first token, and say which one warned you first.
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Configure and manage Models as a Service](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas) | Installation, subscriptions and policies |
-| [Monitor usage](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-maas_observability) | The dashboard, and what each number means |
-| [Set up several tenants](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-set_up_maas_multi_tenancy) | How to isolate teams from each other |
-| [MaaS scripts in `rhoai-serving`](https://github.com/alvarolop/rhoai-serving/blob/main/docs/011-maas.md) | Subscriptions, keys and tests to copy from |
+| [Distributed inference with llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-deploying_models_using_distributed_inference) | How to deploy it |
+| [Observability for llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-enabling_llmd_observability) | The three dashboards, and how to investigate with them |
+| [Scale model serving](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/optimize-header_rhoai_3_scale_model_serving) | Autoscaling from metrics |
+| [Intelligent routing test](https://github.com/alvarolop/rhoai-serving/blob/main/testing/05-intelligent-routing/README.md) | A way to measure the effect of the routing |
+| [Monitoring models at every level](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/monitoring-models.md) | Which metric to read for each symptom |
 
 ## Done when
 
-- [ ] Two teams call the same model with different limits
-- [ ] A call without a key is rejected
-- [ ] You can show the tokens used by each team
+- [ ] Two replicas answer behind one address
+- [ ] You can show with a chart that shared prompts are faster
+- [ ] You can say which signal adds a new copy, and why
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🛡️ [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).

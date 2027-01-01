@@ -9,7 +9,7 @@ A chatbot answers; an agent also does things. Here you give a model knowledge an
 
 It searches your documents and calls your systems through standard interfaces, so you can change the model later without starting again.
 
-**Before you launch:** a model that supports tool calling, better if it is behind [Jupiter](../05-jupiter/README.md). A small model works, but it will choose the wrong tool more often.
+**Before you launch:** a model that supports tool calling, better if it is behind [Mars](../04-mars/README.md). A small model works, but it will choose the wrong tool more often.
 
 ## What you should be able to explain
 

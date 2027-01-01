@@ -9,7 +9,7 @@ There are thousands of open models, and everybody asks which one to use. Here yo
 
 Red Hat tests a selection on real hardware and publishes the results, so you do not have to trust the headlines.
 
-**Before you launch:** [Earth](../03-earth/README.md) is done and you have a real GPU. `gpt-oss-20b` runs on a single NVIDIA L4 with the configuration in `rhoai-serving`.
+**Before you launch:** [Earth](../03-earth/README.md) is done and you have a real GPU. `gpt-oss-20b` runs on a single NVIDIA L4 with the configuration in `rhoai-serving`. With only one GPU, stop `earth-model` first and start it again when you finish.
 
 ## What you should be able to explain
 
@@ -41,7 +41,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 1. **Open the catalog.** Set `aiHub` to `Managed` in the `DataScienceCluster`. Then, in the dashboard: **AI hub** > **Models** > **Catalog**.
 2. **Read the numbers.** Open a validated model and look at its performance data. Choose the workload that looks like yours, and note the GPU and the time to first token.
-3. **Deploy it.** You can start from the page of the model, or from a ready configuration in `rhoai-serving`.
+3. **Deploy it.** Start from [your file of Earth](../03-earth/solution.md), with the values of a ready configuration in `rhoai-serving`. Its charts expect a gateway, and that only comes on Mars.
 4. **Measure your own.** [GuideLLM](https://github.com/vllm-project/guidellm) sends traffic and reports the same metrics. Use the same GPU and the same token lengths, or the comparison means nothing.
 5. **Keep the prompts.** A text file with each question and its answer is enough.
 

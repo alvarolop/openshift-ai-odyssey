@@ -12,7 +12,7 @@ It reaches only what it needs, and every step is recorded.
 > [!WARNING]
 > OpenShell is a **Technology Preview**: learn it and show it, but do not promise it for production yet. Running its sandboxes in Kata virtual machines is still experimental.
 
-**Before you launch:** [Uranus](../07-uranus/README.md) is done, and you have a model behind [Jupiter](../05-jupiter/README.md).
+**Before you launch:** [Uranus](../07-uranus/README.md) is done, and you have a model behind [Mars](../04-mars/README.md).
 
 ## What you should be able to explain
 
@@ -49,7 +49,7 @@ Agree on an answer for this customer: *"Our developers already run coding agents
 |--------|-------|-------------------|
 | Traces: prompts, tool calls and duration of each step | **Observe & monitor**, *Agent traces* (MLflow) | Why the agent took that decision, and where the time went |
 | Allowed and denied actions | OpenShell dashboard, or `openshell logs <agent> --source sandbox` | What it tried to do, even if it failed |
-| Tokens per agent | The *Usage* dashboard from Jupiter, with one subscription per agent | What each agent costs |
+| Tokens per agent | The *Usage* dashboard from Mars, with one subscription per agent | What each agent costs |
 
 A trace needs help from your application: if the agent is not instrumented, there is nothing to see.
 
@@ -59,7 +59,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 1. **Install it.** OpenShell is not a component of the `DataScienceCluster`: it has its own installer. Before you start, you need an identity provider with OIDC, such as Keycloak.
 2. **Connect.** Register the gateway in the `openshell` CLI and log in. Each user also needs to be a member of a workspace.
-3. **Add the model as a provider.** The key from Jupiter stays in OpenShell. The agent uses the model and never sees the key.
+3. **Add the model as a provider.** The key from Mars stays in OpenShell. The agent uses the model and never sees the key.
 4. **Write the policy.** Deny everything first, and then allow the model and one website. You give the image, the provider and the policy to `openshell sandbox create`.
 5. **Look at what happened.** `openshell logs <sandbox> --source sandbox` shows what was allowed and denied. For the traces, turn on MLflow tracing in the code of the agent.
 

@@ -28,6 +28,7 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 - **Together:** a real customer question to answer in two minutes.
 - 📡 **Telemetry:** on the four planets with a satellite, which signals to watch and the question they answer.
 - 🧭 **Not sure where to start?** A few hints for when you are stuck or short of time.
+- **Solution:** a few missions have a `solution.md` with files and commands to copy. For big installations, follow the official documentation.
 - 🆘 **Houston, we have a problem:** typical failures and where to look first, plus a simulator where you break something on purpose.
 - **Star charts:** what to read, and examples to copy from.
 
@@ -42,17 +43,17 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 | 🟠 2 · Venus 🛰️ | [GPU as a Service](missions/02-venus/README.md) | Share GPUs between teams |
 | 🌍 3 · Earth | [AI inference, on CPU or GPU](missions/03-earth/README.md) | Serve a model on the right hardware |
 | 🌙 Moon | [Validated models](missions/03a-moon/README.md) *(optional)* | Choose a model with data |
-| 🔴 4 · Mars 🛰️ | [Distributed inference](missions/04-mars/README.md) | Serve many users with llm-d |
+| 🔴 4 · Mars 🛰️ | [Models as a Service](missions/04-mars/README.md) | Offer models as an API, with keys and limits |
 
 ### ☄️ Asteroid belt · checkpoint
 
-Cross it when a model answers requests and you can say why it is fast or slow. From here on, the work is about what you build on top. No GPU? You can still cross with a small model on CPU.
+Cross it when people outside the cluster can use your model, each team with its own key. From here on, the work is about many users and what you build on top. No GPU? You can still cross with a small model on CPU.
 
 ### Outer system · the app crew leads
 
 | Stop | Mission | You learn to |
 |------|---------|--------------|
-| 🟤 5 · Jupiter 🛰️ | [Models as a Service](missions/05-jupiter/README.md) | Offer models as an API, with keys and limits |
+| 🟤 5 · Jupiter 🛰️ | [Distributed inference](missions/05-jupiter/README.md) | Serve many users with llm-d |
 | 🛡️ Ganymede | [Guardrails](missions/05a-ganymede/README.md) *(optional)* | Protect what goes in and what comes out |
 | 🪐 6 · Saturn | [MLOps and training](missions/06-saturn/README.md) | Make a model repeatable and traceable |
 | 🟡 Titan | [Evaluation](missions/06a-titan/README.md) *(optional)* | Decide with numbers if a model can go out |

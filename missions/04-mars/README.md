@@ -1,91 +1,97 @@
-# 🔴 Mission 4 · Mars: distributed inference
+# 🔴 Mission 4 · Mars: Models as a Service
 
 > [!NOTE]
 > **Did you know?** Mars rovers send almost all their data [through orbiters](https://science.nasa.gov/mars/mars-relay-network/). Which one they use varies from day to day.
 
 ## Why it matters
 
-One copy of a model is a demo; real users need several. Here llm-d sends each request to the copy that can answer it sooner.
+On Earth, anybody in the cluster could use the model. Now many people want it, also from outside: each one needs a key and a limit.
 
-That is the copy that already has part of the work done, so people get faster answers from the same GPUs.
+That is Models as a Service: one door in front of every model. Teams get a key in minutes, and the platform knows who uses what, and how much.
 
-**Before you launch:** [Earth](../03-earth/README.md) is done. You need two replicas to see the effect. With one GPU or none, use the CPU example of the docs or two small models: you lose the speed, not the lesson.
+**Before you launch:** [Earth](../03-earth/README.md) is done, and `earth-model` is still in orbit.
 
 ## What you should be able to explain
 
-- What the KV cache and the prefix cache are, and why routing should know about them
-- What the endpoint picker (EPP) looks at before it chooses a replica
-- The difference between `InferenceService` and `LLMInferenceService`
-- What splitting prefill and decode solves, and when it is not worth it
-- Why you scale a model on queue length and not on GPU utilization
+- What is missing when a model has no gateway: who calls, how much, and from where
+- What a subscription controls, what an authorization policy controls, and why a model needs both
+- What the difference is between `401`, `403` and `429` for the person who calls
+- What Red Hat Connectivity Link does, and why Earth worked without it
+- Why the limit is in tokens and not in requests
+- What you gain by putting an external model behind the same gateway
+- When a tenant is worth it, and when a subscription is enough
 
 ## Your challenge
 
 ### ⚙️ Platform crew leads
 
-1. **Prepare the gateway.** Install what llm-d needs to receive and route the requests.
-2. **Run two copies of a model.** Deploy them behind one address, with the smart scheduler.
-3. **Decide when to grow.** Choose the signal that adds a new copy, and the limits.
+1. **Open the door.** Install Red Hat Connectivity Link, and then Models as a Service with its gateway.
+2. **Publish a model.** Put `earth-model` behind that door. You do not need a second copy.
+3. **Create two subscriptions.** Give two teams the same model with different limits.
 
 ### 💻 App crew helps
 
-1. **Feel the difference.** Send many requests with the same long instructions, then with different ones. Which are faster?
+1. **Get your own API key.** Create it yourself, and use it in your chat from Earth with the new address.
+2. **Reach your limit.** See what happens then, and decide how a good application reacts.
 
-**Extended mission: Set speed targets.** Write down three that a user would notice.
+**Extended mission: Add an external model.** Put it behind the same gateway. You need a key from a provider.
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"Our chatbot is slow at ten in the morning. Do we buy more GPUs?"*
+Agree on an answer for this customer: *"Every department pays for its own AI provider with a credit card. How do we bring order without slowing anybody down?"*
 
 ## 📡 Telemetry
 
-**Measure it: Why is it slow?** Look at the waiting requests, the first token and the cache, in that order.
+**Measure it: Who consumes, and how much?** Look at the tokens used by each team and the requests over the limit.
 
 | Signal | Where | What it tells you |
 |--------|-------|-------------------|
-| Request rate, errors and tokens | **Observe & monitor**, *LLM Traffic* | Whether there is a problem at all |
-| Time to first token, inter-token latency and cache hit rate | *LLM Performance* | Whether the time goes into the queue, the prompt or the answer |
-| Waiting requests and KV cache per replica | *LLM Utilization* | Whether replicas are full, or only one of them is |
+| Tokens per subscription and model | **Observe & monitor**, *Usage* *(Technology Preview, exports CSV)* | What to show, or charge, to each team |
+| Requests rejected by the limit | Same dashboard, *Rate limited* | Whether a limit is too low or somebody abuses it |
+| Gateway latency and errors | Istio and Authorino metrics in Prometheus | Whether the time is lost before the model |
 
-Read them in that order. Use percentiles, never averages: users remember the slow answers.
+The metrics do not name users by default. Turning that on is a privacy decision, so ask before you do it.
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Create the gateway.** You need a `GatewayClass` and a `Gateway` called `openshift-ai-inference` in the namespace `openshift-ingress`. Red Hat Connectivity Link adds the authentication.
-2. **Deploy the model.** This time the object is an `LLMInferenceService`. Ask for two replicas, and let its `router` section create the route and the scheduler.
-3. **Scale it.** Install the Custom Metrics Autoscaler Operator, which is KEDA. Start with the number of waiting requests as the signal, and set a minimum and a maximum.
-4. **Turn on the metrics.** Without user workload monitoring or the OpenShift AI observability stack, the dashboards stay empty.
-5. **Send the traffic.** Use a long set of instructions, the same in every request. Repeat with different ones and compare the first token.
+This installation has many parts and they change often, so follow the official documentation. These are the three ideas:
+
+1. **Prepare the platform.** Earth did not need this. [Red Hat Connectivity Link](https://docs.redhat.com/en/documentation/red_hat_connectivity_link/latest/html/installing_connectivity_link/rhcl-install-on-ocp) checks who calls and counts the limits. Then you need a `Gateway` and a database, and you turn on Models as a Service in the `DataScienceCluster`. Follow [the guide](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas), and [check the installation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-verify_maas_installation) before you go on.
+2. **Move `earth-model` to the door.** [Change its gateway](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-gateway_discovery_for_llmd) to the one of Models as a Service, and turn on the authentication that Earth had off. Then publish it with a `MaaSModelRef`.
+3. **Give access and limits.** `MaaSAuthPolicy` says who may call the model, and `MaaSSubscription` says how many tokens they get. You [need both](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-manage_maas_resources_using_yaml). Then each person creates their own key, which works in any OpenAI client. To see a `429` soon, set a tiny limit, such as 100 tokens per minute.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| The dashboards are empty | The Cluster Observability Operator, the monitoring stack, and whether anyone has sent traffic yet |
-| The service stays in `HTTPRoutesNotReady` | The gateway, then the `istiod` pod of the OpenShift gateway. The 3.6 release notes describe a crash with no workaround yet |
-| ⚠️ Requests without a token answer `200` | Connectivity Link started before its dependencies and enforces nothing. Check that `Kuadrant` is ready, and restart its operator |
-| One replica does all the work | The scheduler: ready endpoints, and requests per pod |
-| First token is slow and the queue is empty | Long prompts. More replicas will not help |
+| ⚠️ A call without an API key answers `200` | Connectivity Link started before its dependencies and enforces nothing. Check that `Kuadrant` is ready, and restart its operator |
+| The model stays in `HTTPRoutesNotReady` | The gateway must be ready and accept the project `mission-control`, and Connectivity Link must be installed |
+| The chat from Earth does not work with the new address | It needs your API key. It also trusts only the certificate of the cluster: remove `AIOHTTP_CLIENT_SSL_CERT_FILE` if the new address has a public one |
+| A published model stays `Pending` | It needs a subscription *and* an authorization policy, even if its pods are healthy |
+| A valid key gets `403` | The authorization policy of that model |
+| Long answers are cut after about 45 seconds | The Connectivity Link version: 1.5.0 has this bug, and 1.5.1 fixes it |
+| A client uses the model but its token count does not move | The endpoint. Only `/v1/chat/completions` counts tokens; `/v1/messages` and `/v1/responses` do not |
 
-**Simulator:** send steady traffic and remove one replica. Watch the queue, the cache and the first token, and say which one warned you first.
+**Simulator:** produce a `401`, a `403` and a `429` on purpose. Your partner must say, from the response alone, what you broke.
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Distributed inference with llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-deploying_models_using_distributed_inference) | How to deploy it |
-| [Observability for llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-enabling_llmd_observability) | The three dashboards, and how to investigate with them |
-| [Scale model serving](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/optimize-header_rhoai_3_scale_model_serving) | Autoscaling from metrics |
-| [Intelligent routing test](https://github.com/alvarolop/rhoai-serving/blob/main/testing/05-intelligent-routing/README.md) | A way to measure the effect of the routing |
-| [Monitoring models at every level](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/monitoring-models.md) | Which metric to read for each symptom |
+| [Configure and manage Models as a Service](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas) | Installation, subscriptions and policies |
+| [Gateway for llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-gateway_discovery_for_llmd) | How to change the gateway of a model that is already running |
+| [Monitor usage](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-maas_observability) | The dashboard, and what each number means |
+| [Set up several tenants](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-set_up_maas_multi_tenancy) | How to isolate teams from each other |
+| [MaaS scripts in `rhoai-serving`](https://github.com/alvarolop/rhoai-serving/blob/main/docs/011-maas.md) | Subscriptions, keys and tests to copy from |
 
 ## Done when
 
-- [ ] Two replicas answer behind one address
-- [ ] You can show with a chart that shared prompts are faster
-- [ ] A request without a token is rejected
+- [ ] `earth-model` answers from outside the cluster
+- [ ] Two teams call the same model with different limits
+- [ ] A call without a key is rejected
+- [ ] You can show the tokens used by each team
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
