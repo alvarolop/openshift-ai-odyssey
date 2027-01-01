@@ -24,6 +24,8 @@ Everything appears in the mission notes. These parts are also shown on the missi
 - If a mission needs long files or commands, put them in a `solution` folder: a short `README.md` with the steps, and each resource in its own file. Link to it from the hints. The site opens it on GitHub, so nobody sees the solution by accident.
 - The progress of each person is saved by task title. If you rename a task, it becomes a new one.
 
+To decide what a mission should teach, and how much it should tell, read [Create a world](.claude/skills/create-world/SKILL.md). Claude Code uses it as a skill.
+
 ## Try it on your computer
 
 ```bash
