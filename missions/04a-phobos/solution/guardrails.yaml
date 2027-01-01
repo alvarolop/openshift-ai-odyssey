@@ -1,0 +1,43 @@
+# The service that checks the text, with two policies that OpenShift AI brings.
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: NemoGuardrails
+metadata:
+  name: odyssey-guardrails
+  namespace: models-as-a-service # the project of the default tenant
+  annotations:
+    security.opendatahub.io/enable-auth: "true"
+spec:
+  aiGatewayMode: true
+  exposeRoute: false # only the gateway uses it, so it needs no public address
+  replicas: 1
+  nemoConfigs:
+    - name: default-pii # hides personal data
+      configMaps:
+        - trustyai-service-operator-nemo-guardrails-default-pii
+    - name: default-injection # blocks prompt injection
+      configMaps:
+        - trustyai-service-operator-nemo-guardrails-default-injection
+      default: true
+---
+# What to check, and when. It does nothing until a tenant or a subscription uses it.
+apiVersion: aigateway.opendatahub.io/v1alpha1
+kind: AIGuardrail
+metadata:
+  name: odyssey-guardrails
+  namespace: models-as-a-service
+spec:
+  provider:
+    nemo:
+      ref:
+        name: odyssey-guardrails
+      timeout: 5s
+  checks:
+    - name: pii
+      configId: default-pii
+      phases:
+        - Input
+        # - Output # extended mission: with this, the gateway rejects streaming
+    - name: prompt-injection
+      configId: default-injection
+      phases:
+        - Input
