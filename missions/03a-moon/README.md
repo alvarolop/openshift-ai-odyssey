@@ -5,45 +5,48 @@
 
 ## Why it matters
 
-There are thousands of open models, and everybody asks which one to use. Here you learn to choose with evidence.
+On Earth we gave you a model that works. Here you learn to find the next one yourself, because every customer asks which model to use.
 
-Red Hat tests a selection on real hardware and publishes the results, so you do not have to trust the headlines.
+There are thousands of open models. Red Hat tests a selection on real hardware and publishes the results, so you do not have to trust the headlines.
 
-**Before you launch:** [Earth](../03-earth/README.md) is done and you have a real GPU. `gpt-oss-20b` runs on a single NVIDIA L4 with the configuration in `rhoai-serving`. With only one GPU, stop `earth-model` first and start it again when you finish.
+**Before you launch:** [Earth](../03-earth/README.md) is done. You do not need another GPU: this is research, and only the extended mission deploys a model.
 
 ## What you should be able to explain
 
 - What "validated" means for a model, and what it does not promise
-- How minimum vRAM, workload type and latency target narrow the choice
+- What you find in the OpenShift AI catalog, and what you find in the Red Hat AI page of Hugging Face
+- How the model, the traffic and the latency target decide the GPU
 - What quantization saves, and what it can cost
-- What the safety and security insights measure, and why they are not a certification
 
 ## Your challenge
 
+Help this customer: *"We want a chatbot for our 500 employees. Which model, and on which GPU?"*
+
 ### ⚙️ Platform crew leads
 
-1. **Open the model catalog.** Enable it and find the models that Red Hat has validated.
-2. **Size the hardware.** Choose a GPU for a chatbot, using only the published numbers.
-3. **Check the numbers.** Is your own deployment as fast as the catalog says?
+1. **Explore the catalog.** Enable it in OpenShift AI, and find the validated models for a chatbot.
+2. **Size it.** Use [ConfigIQ](https://configiq.io) to see which GPU the chatbot needs, and how many.
 
 ### 💻 App crew helps
 
-1. **Choose and deploy one.** Shortlist three for your use case, deploy the best and write down why the others are out.
-2. **Save five test prompts.** Keep the answers too: they are useful again on Titan.
+1. **Explore Hugging Face.** In the [Red Hat AI page](https://huggingface.co/RedHatAI), find two versions of the same model with different quantization. What changes?
+2. **Save five test prompts.** Write what this customer would ask, and keep the answers of `earth-model`. They are useful again on Titan.
+
+**Extended mission: Land your model.** Deploy the one you chose. With only one GPU, stop `earth-model` first.
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"A new model came out yesterday and it beats everything. Can we put it in production next week?"*
+Choose one model and one GPU for the customer, and write down why the others are out. Then answer: *"A new model came out yesterday and it beats everything. Can we use it next week?"*
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Open the catalog.** Set `aiHub` to `Managed` in the `DataScienceCluster`. Then, in the dashboard: **AI hub** > **Models** > **Catalog**.
-2. **Read the numbers.** Open a validated model and look at its performance data. Choose the workload that looks like yours, and note the GPU and the time to first token.
-3. **Deploy it.** Start from [your file of Earth](../03-earth/solution/earth-model.yaml), with the values of a ready configuration in `rhoai-serving`. Its charts expect a gateway, and that only comes on Mars.
-4. **Measure your own.** [GuideLLM](https://github.com/vllm-project/guidellm) sends traffic and reports the same metrics. Use the same GPU and the same token lengths, or the comparison means nothing.
-5. **Keep the prompts.** A text file with each question and its answer is enough.
+1. **Open the catalog.** Set `aiHub` to `Managed` in the `DataScienceCluster`. In the dashboard, go to **AI hub** > **Models** > **Catalog** and turn on **Model performance view**. It shows only validated models, and starts with the chatbot workload.
+2. **Read a model.** The **Performance insights** tab compares GPUs, and the versions of the model. Look at the time to first token and the minimum vRAM.
+3. **Use Hugging Face.** The collections of Red Hat AI group the validated models by date. The end of a name often tells the quantization, such as `FP8` or `INT4`. The model card says how it was made and tested.
+4. **Use ConfigIQ.** In **Recommend sizing**, write `openai/gpt-oss-20b`, choose a GPU and the *Interactive chat* workload. Then change the traffic: when do you need one more GPU? It is a free calculator from the performance team of Red Hat, and its numbers are estimates.
+5. **Extended mission.** `gpt-oss-20b` runs on a single NVIDIA L4. Start from [your file of Earth](../03-earth/solution/earth-model.yaml), with the values of [`rhoai-serving`](https://github.com/alvarolop/rhoai-serving).
 
 ## 🆘 Houston, we have a problem
 
@@ -51,10 +54,11 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 |---------|---------------------|
 | The catalog does not appear | The `aiHub` component of the `DataScienceCluster` (called `modelregistry` before 3.6) |
 | The model does not fit, although the weights do | The KV cache: context length and parallel requests need memory too |
-| Your numbers are far from the published ones | Same GPU, same token lengths, same runtime command? Change one thing at a time |
+| ConfigIQ does not know your model or your GPU | It has its own list, without the L4. Try the original model instead of the quantized one, or a similar GPU |
+| The catalog and ConfigIQ do not agree | The catalog shows measurements and ConfigIQ estimates. Compare the same GPU and the same token lengths |
 | *No safety and security insights* | Nobody scanned that model. It is not an error, and it does not mean that the model is safe |
 
-**Simulator:** pick a model that does *not* fit your GPU. Predict it from the catalog first, then deploy it and check if the log agrees with you.
+**Simulator:** pick a model that does *not* fit your GPU. Explain why with the numbers of the catalog. In the extended mission, you can deploy it and check if the log agrees with you.
 
 ## Star charts
 
@@ -67,9 +71,9 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 ## Done when
 
+- [ ] You found a validated model in the catalog and its page in Hugging Face
+- [ ] You know which GPU it needs, and how many, for a given traffic
 - [ ] You chose a model with data, and can defend the choice
-- [ ] It answers requests on your GPU
-- [ ] You compared your latency with the published one
-- [ ] You can answer the customer question in two minutes, without notes
+- [ ] You can answer the customer questions in two minutes, without notes
 
 **Next:** 🔴 [Mars](../04-mars/README.md).
