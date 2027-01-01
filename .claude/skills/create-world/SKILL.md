@@ -73,6 +73,7 @@ These are real decisions of this project. Learn the reason, not only the result.
 | Invented problems in Houston | Only problems that really happen | A false clue wastes the time of somebody who is already stuck |
 | "Personal data is blocked" on Phobos | "It is hidden" | Check what the product does before you write it |
 | Guardrails on the answers from the start | Only on the questions. The answers are the extended mission | The main path must not break the chat that already works |
+| Jupiter with custom routing rules, autoscaling and prefill/decode | Two copies and the default of llm-d, which reuses the cache | Nobody uses the rest on the first day. Link to it as "for another day" |
 | ConfigIQ on Earth | On the Moon | Earth is about deploying. Choosing and sizing is a more advanced question |
 | The Moon deployed and measured a model | Research in three places | The lesson was how to choose. Deploying was already the lesson of Earth |
 

@@ -22,31 +22,27 @@ oc patch llminferenceservice earth-model -n mission-control --type merge --patch
 oc get llminferenceservice earth-model -n mission-control -w
 ```
 
-## 2. Extended mission: change how llm-d chooses
+That is all: the default rules already send the requests that start the same to the copy that has them in its cache.
 
-By default, llm-d 3.6 looks first for the copies that already know the start of the prompt. Between them, it takes the one with less work.
+## 2. Send the traffic (app crew)
 
-See the rules that it uses now:
-
-```bash
-oc get deployment earth-model-kserve-router-scheduler -n mission-control -o jsonpath='{.spec.template.spec.containers[?(@.name=="main")].args}'
-```
-
-1. Send traffic with the default rules. The [script of Ganymede](../../05a-ganymede/solution/traffic.sh) can help: `./traffic.sh shared`. Write down the cache hit rate and the time to first token.
-2. Apply [`my-scheduler.yaml`](my-scheduler.yaml). Now llm-d looks only at the queue, and forgets the cache:
-
-   ```bash
-   oc patch llminferenceservice earth-model -n mission-control --type merge --patch-file my-scheduler.yaml
-   ```
-
-3. Wait until the scheduler restarts, and send the same traffic. The cache hit rate should be lower.
-4. Turn on the three commented lines: remove the `#` and the space after it. Then apply the file again and repeat. Now the cache counts more than the queue, 3 to 2. Try other weights.
-
-To go back to the default rules, delete yours:
+Use the [script of Ganymede](../../05a-ganymede/solution/traffic.sh), with the address, the key and the model [from Mars](../../04-mars/solution/README.md). Each run spends about 200,000 tokens, so raise the limit of your subscription first.
 
 ```bash
-oc patch llminferenceservice earth-model -n mission-control --type merge -p '{"spec":{"router":{"scheduler":{"config":null}}}}'
+export MAAS_URL MAAS_API_KEY MODEL
 ```
+
+```bash
+../../05a-ganymede/solution/traffic.sh shared
+```
+
+Wait five minutes, so that the two tests do not mix in the charts. Then:
+
+```bash
+../../05a-ganymede/solution/traffic.sh different
+```
+
+With `shared`, the cache hit rate should go up and the first token should come sooner.
 
 ## Clean up
 
