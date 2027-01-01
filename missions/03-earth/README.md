@@ -39,6 +39,8 @@ A model is worth nothing until an application can call it. Small models can run 
 
 Agree on an answer for this customer: *"We have no GPUs yet. What can we do today, and when do we have to buy one?"*
 
+To choose the GPU, try [ConfigIQ](https://configiq.io), a free calculator from the performance team of Red Hat. You give it a model and the traffic you expect, and it says which GPUs you need and how fast they answer. The numbers are estimates, and it does not know our small L4 or Ministral: use it for the customer, not for `earth-model`.
+
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
