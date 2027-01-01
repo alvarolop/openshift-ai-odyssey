@@ -56,7 +56,7 @@ Cross it when people outside the cluster can use your model, each team with its 
 | Stop | Mission | You learn to |
 |------|---------|--------------|
 | 🟤 5 · Jupiter | [Pipelines and MLflow](missions/05-jupiter/README.md) | Turn a notebook into a process that anybody can repeat |
-| 🎓 Ganymede | [Fine-tuning](missions/05a-ganymede/README.md) *(optional)* | Decide when to train a language model, and do it |
+| 🎓 Ganymede | [Training jobs](missions/05a-ganymede/README.md) *(optional)* | Train a small model outside the notebook |
 | 🪐 6 · Saturn | [Evaluations](missions/06-saturn/README.md) | Decide with numbers if a model can go out |
 | 🎯 Titan | [Red teaming](missions/06a-titan/README.md) *(optional)* | Attack your model before somebody else does |
 | 🔵 7 · Uranus | [Agentic AI with OGX and MCP](missions/07-uranus/README.md) | Give a model knowledge and tools |

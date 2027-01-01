@@ -48,7 +48,7 @@ Each world uses what the last one left, and ends with a limit that the next one 
 - **Mars** opens the model to others, with keys and limits. This is the answer to the problem of Earth.
 - **Phobos** checks what goes through that door.
 - **Deimos** adds a second copy when there are many users.
-- **Jupiter** repeats the training of somebody who left, with a pipeline, and MLflow records it. **Ganymede** decides when it is worth it to fine-tune a language model.
+- **Jupiter** repeats the training of somebody who left, with a pipeline, and MLflow records it. **Ganymede** trains the same small model in a job, without a GPU.
 - **Saturn** decides with numbers if a model is good. **Titan** attacks it.
 
 So, in every world:
@@ -76,7 +76,8 @@ These are real decisions of this project. Learn the reason, not only the result.
 | "Personal data is blocked" on Phobos | "It is hidden" | Check what the product does before you write it |
 | Guardrails on the answers from the start | Only on the questions. The answers are the extended mission | The main path must not break the chat that already works |
 | llm-d with custom routing rules, autoscaling and prefill/decode | Two copies and the default of llm-d, which reuses the cache | Nobody uses the rest on the first day. Link to it as "for another day" |
-| Saturn with five tools: notebook, pipeline, MLflow, registry and training | A light world about pipelines and MLflow, and a full one about evaluations. Fine-tuning and llm-d moved to moons | If you need many words to say what a world is about, it is more than one. Give the space to what customers ask more |
+| Saturn with five tools: notebook, pipeline, MLflow, registry and training | A light world about pipelines and MLflow, and a full one about evaluations. Training and llm-d moved to moons | If you need many words to say what a world is about, it is more than one. Give the space to what customers ask more |
+| Fine-tune a language model on Ganymede | Train the small fraud model in a job, on CPU | It was complex, and most customers never do it. Use the smallest example that teaches the idea |
 | ConfigIQ on Earth | On the Moon | Earth is about deploying. Choosing and sizing is a more advanced question |
 | The Moon deployed and measured a model | Research in three places | The lesson was how to choose. Deploying was already the lesson of Earth |
 
