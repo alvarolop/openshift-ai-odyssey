@@ -1,83 +1,75 @@
-# 🪐 Mission 6 · Saturn: MLOps and training
+# 🪐 Mission 6 · Saturn: evaluations
 
 > [!NOTE]
 > **Did you know?** The Cassini mission completed almost 300 orbits of Saturn, ran 2.5 million commands and [collected 635 GB of data](https://science.nasa.gov/resource/cassini-huygens-by-the-numbers/).
 
 ## Why it matters
 
-A notebook that works is not yet a process. Here you automate the path from an experiment to a model in production.
+“It looks good to me” is not a reason to release a model. Evaluation turns that opinion into a score that you can compare.
 
-MLOps records the data, the code, the settings and the model, so anybody can repeat the result.
+On Jupiter you automated how a model is made. Now you need to know if it is good, and if the next one is better. EvalHub runs the tests, and MLflow keeps the scores.
 
-**Before you launch:** [Mercury](../01-mercury/README.md) is done and you have S3-compatible storage. A GPU helps with training, but the pipeline half runs on CPU.
+**Before you launch:** `earth-model` is in orbit, and you have MLflow from [Jupiter](../05-jupiter/README.md).
 
 ## What you should be able to explain
 
-- What belongs in a notebook, and what belongs in a pipeline
-- What an experiment, a run and a registered model are
-- When to change the prompt, when to add your data with RAG, and when to fine-tune
-- What a `TrainJob` needs from the platform, and why checkpoints matter
-- How a model gets from an experiment to an endpoint, and who approves it
+- What a public benchmark tells you about your use case, and what it does not
+- Why you need a few questions of your own
+- How you would choose the score that stops a release
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Build a pipeline.** Turn a notebook into at least two automatic steps.
-2. **Compare two runs.** Change a setting, run it again and compare both in MLflow.
-3. **Register and deploy.** Save the better model in the registry and deploy it from there.
+1. **Run a benchmark.** Give `earth-model` a small one. What does its score mean for your customer?
+2. **Write ten questions.** Use your own topic, with the answers that you expect. Does the model pass?
+3. **Set the limit.** Below which score would you stop a release, and why?
 
 ### ⚙️ Platform crew helps
 
-1. **Prepare the tools.** Give the project a pipeline server, MLflow and a model registry.
-2. **Prepare the training.** Enable Kubeflow Trainer and check that a small `TrainJob` can run.
+1. **Deploy EvalHub.** Connect it to MLflow, so that every score is saved.
 
-**Extended mission: Fine-tune a small model.** Use a `TrainJob`. If you have the queues from Venus, send it through the batch queue.
+**Extended mission: Compare two models.** Give the same tests to the model that you chose on the Moon. Does the same one win in the benchmark and in your questions?
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"The data scientist who built our model has left. Can we still retrain it?"*
+Agree on an answer for this customer: *"We want to move to a newer model. How do we know that nothing gets worse?"*
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Turn on the components.** In the `DataScienceCluster`: `aipipelines`, `mlflowoperator`, `aiHub` and `trainer`. The last one needs the JobSet Operator. Then create an `MLflow` and a `ModelRegistry` object.
-2. **Create the pipeline server.** In your project, open the **Pipelines** tab and configure it. It asks for an S3 bucket and its keys.
-3. **Write the pipeline.** With the Kubeflow Pipelines SDK, each step is a Python function. Compile it to YAML and import it in the dashboard. Two steps are enough: prepare the data and train.
-4. **Record the runs.** Log the settings and the results with the MLflow SDK. You will find them in **Develop & train** > **Experiments**, inside your project.
-5. **Close the loop.** Register the better model, and deploy it from the registry and not from the notebook.
-6. **Extended mission.** To use a queue, add the label `kueue.x-k8s.io/queue-name` to the `TrainJob`, with the name of your batch queue.
+1. **Deploy EvalHub.** Set `trustyai` to `Managed` in the `DataScienceCluster`, and create an `EvalHub` object. It needs a database and the address of MLflow.
+2. **Run a benchmark.** In the dashboard: **Develop & train** > **Evaluations**. Use the address and the key of the model from Mars. Limit the number of samples, or it can take hours.
+3. **Write your questions.** Start from the five prompts that you saved on the Moon, if you were there. Decide what a good answer is **before** you read the answers. A table is enough: you do not need EvalHub for this part.
+4. **Set the limit.** Each evaluation accepts a threshold, and then says if the model passed.
+5. **Extended mission.** With only one GPU, test one model after the other, with the same number of samples. Then compare the runs in MLflow.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| The pipeline server does not start | The conditions of its `DataSciencePipelinesApplication`: usually wrong storage credentials or an untrusted certificate |
-| You typed the wrong bucket | You cannot edit it. Delete the pipeline server and create it again |
-| The route of the pipeline server is not created | The length of the project name: keep it under 40 characters |
-| An MLflow experiment is missing | The selected project: each one is a separate MLflow workspace |
-| The trainer component is not ready | The JobSet operator, and its `JobSetOperator` resource called `cluster` |
-| A `TrainJob` never starts | The events of its pods. If you use queues, also its `Workload`: quota, queue name and priority |
+| *Evaluations* is not in the menu | The `OdhDashboardConfig` object: the page can be disabled there |
+| The page is there, but your project cannot run evaluations | The project must be registered as a namespace of EvalHub, and you need permissions in EvalHub and MLflow |
+| Jobs fail with `x509: certificate signed by unknown authority` | EvalHub does not trust the MLflow route. Give it the ingress CA. Typical after an upgrade from 3.5 |
+| The `ifeval` benchmark fails while it loads its data | Known issue in 3.6. Use `leaderboard_ifeval` instead |
+| Two runs of the same evaluation give different scores | Temperature, number of samples and model version. Record them before you compare |
 
-**Simulator:** make the second step of your pipeline fail. Your partner must find the cause from the dashboard, without opening your code.
+**Simulator:** start an evaluation against a model name that does not exist. How long does it take to fail, and where is the useful message?
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Fraud detection tutorial](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/get_started-learn_openshift_ai_through_a_fraud_detection_example) | The whole loop, step by step |
-| [Configure pipeline servers](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-configuring_pipeline_servers) and [troubleshoot them](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-troubleshoot_pipeline_execution_issues) | Storage, database and common errors |
-| [Track experiments with MLflow](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-experiment_tracking_with_mlflow) | Runs, metrics and permissions |
-| [Register, version and govern models](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-header_rhoai_3_register_version_govern_and_discover_models) | The model registry |
-| [Distribute workloads](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-header_rhoai_3_distribute_workloads) | `TrainJob`, Ray and checkpoints |
-| [Training options in `rhoai-gitops`](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/training-options.md) | Which tool to use for what |
+| [Evaluate AI system quality](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-header_rhoai_3_evaluate_ai_system_quality) | EvalHub from installation to results |
+| [Run a benchmark from the dashboard](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-evalhub_submit_evaluation_job_dashboard) | The form, step by step |
+| [Known issues in 3.6](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes) | Which benchmarks fail, and the workarounds |
 
 ## Done when
 
-- [ ] A pipeline runs from start to end without a notebook open
-- [ ] MLflow shows two runs, and you can say why one is better
-- [ ] The deployed model can be traced back to the run that made it
+- [ ] The score of `earth-model` is in MLflow
+- [ ] You have a small test set of your own
+- [ ] You wrote down the score that would stop a release, and why
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🟡 [Titan](../06a-titan/README.md) *(optional)* or 🔵 [Uranus](../07-uranus/README.md).
+**Next:** 🎯 [Titan](../06a-titan/README.md) *(optional)* or 🔵 [Uranus](../07-uranus/README.md).

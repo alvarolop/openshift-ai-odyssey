@@ -38,7 +38,7 @@ Two tests:
 
 The Sun is the exception: it has all the steps, because it is only the starting point.
 
-## One trip, not thirteen exercises
+## One trip, not separate exercises
 
 Each world uses what the last one left, and ends with a limit that the next one solves:
 
@@ -47,7 +47,9 @@ Each world uses what the last one left, and ends with a limit that the next one 
 - **Moon** teaches you to find the next model yourself.
 - **Mars** opens the model to others, with keys and limits. This is the answer to the problem of Earth.
 - **Phobos** checks what goes through that door.
-- **Jupiter** adds a second copy when there are many users. **Ganymede** shows how the requests are shared.
+- **Deimos** adds a second copy when there are many users.
+- **Jupiter** repeats the training of somebody who left, with a pipeline, and MLflow records it. **Ganymede** decides when it is worth it to fine-tune a language model.
+- **Saturn** decides with numbers if a model is good. **Titan** attacks it.
 
 So, in every world:
 
@@ -68,12 +70,13 @@ These are real decisions of this project. Learn the reason, not only the result.
 | Our own steps to install Models as a Service | The official documentation | It is complicated and it changes: we cannot maintain a copy |
 | The app crew of Mars with few details | Commands in the solution | Nobody else explains that part. Guide more where the documentation guides less |
 | "You can use another CA" in the chat | "Remove the CA of Earth" | It does not work if you leave it. If a step is mandatory, say it |
-| Two GPUs for a long time | The second one only on Jupiter and its moon | It costs money. Say why it is there, and when to remove it |
+| Two GPUs for a long time | The second one only on Deimos | It costs money. Say why it is there, and when to remove it |
 | The solution in the mission page | A `solution` folder | Who does not open it does not see it |
 | Invented problems in Houston | Only problems that really happen | A false clue wastes the time of somebody who is already stuck |
 | "Personal data is blocked" on Phobos | "It is hidden" | Check what the product does before you write it |
 | Guardrails on the answers from the start | Only on the questions. The answers are the extended mission | The main path must not break the chat that already works |
-| Jupiter with custom routing rules, autoscaling and prefill/decode | Two copies and the default of llm-d, which reuses the cache | Nobody uses the rest on the first day. Link to it as "for another day" |
+| llm-d with custom routing rules, autoscaling and prefill/decode | Two copies and the default of llm-d, which reuses the cache | Nobody uses the rest on the first day. Link to it as "for another day" |
+| Saturn with five tools: notebook, pipeline, MLflow, registry and training | A light world about pipelines and MLflow, and a full one about evaluations. Fine-tuning and llm-d moved to moons | If you need many words to say what a world is about, it is more than one. Give the space to what customers ask more |
 | ConfigIQ on Earth | On the Moon | Earth is about deploying. Choosing and sizing is a more advanced question |
 | The Moon deployed and measured a model | Research in three places | The lesson was how to choose. Deploying was already the lesson of Earth |
 

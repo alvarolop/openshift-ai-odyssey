@@ -30,7 +30,7 @@ Help this customer: *"We want a chatbot for our 500 employees. Which model, and 
 ### 💻 App crew helps
 
 1. **Explore Hugging Face.** In the [Red Hat AI page](https://huggingface.co/RedHatAI), find two versions of the same model with different quantization. What changes?
-2. **Save five test prompts.** Write what this customer would ask, and keep the answers of `earth-model`. They are useful again on Titan.
+2. **Save five test prompts.** Write what this customer would ask, and keep the answers of `earth-model`. They are useful again on Saturn.
 
 **Extended mission: Land your model.** Deploy the one you chose. With only one GPU, stop `earth-model` first.
 

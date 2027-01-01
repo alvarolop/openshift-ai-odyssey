@@ -1,94 +1,84 @@
-# 🟤 Mission 5 · Jupiter: distributed inference
+# 🟤 Mission 5 · Jupiter: pipelines and MLflow
 
 > [!NOTE]
 > **Did you know?** The main antenna of the Galileo probe never opened fully. With a tiny one and data compression, the team still [aimed for 70 % of its science goals](https://www.jpl.nasa.gov/news/press_kits/gllarpk.pdf).
 
 ## Why it matters
 
-Many users ask questions that start with the same instructions. Here llm-d sends them to the copy that already knows that part.
+The person who built a model leaves, and only a notebook remains. Here you turn that notebook into a process that anybody can repeat.
 
-That copy reuses its cache, so people get faster answers from the same GPUs. It is the default of llm-d: you only have to turn it on.
+Until now you used models that others had made. Now your customer makes their own. This one finds fraud in card payments: it is small, trains on CPU, and reminds you that not all AI is a chat.
 
-**Before you launch:** [Mars](../04-mars/README.md) is done. You need two replicas to see the effect, and each one needs its own GPU. So **this is the only mission that needs two GPUs**: add the second one for the test, and remove it when you finish. No GPU? Use the CPU example of the docs: you lose the speed, not the lesson.
+**Before you launch:** [Mercury](../01-mercury/README.md) is done. You do not need a GPU.
 
 ## What you should be able to explain
 
-- What the prefix cache saves, and why the start of the prompt matters
-- Why a normal load balancer wastes that cache, and llm-d does not
-- When a second copy helps, and when it does not
+- Why a notebook that works is not enough to train a model again
+- What belongs in a notebook, and what belongs in a pipeline
+- What the pipeline does, and what MLflow remembers
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Create the traffic.** Send many questions that start with the same long instructions, as a real chatbot does.
-2. **Feel the difference.** Now give each question different instructions. Which ones are faster, and why?
+1. **Turn a notebook into a pipeline.** One step trains the fraud model, and the next one saves it.
+2. **Run it without the notebook.** Close the workbench, and start the pipeline from the dashboard.
+3. **Find the run in MLflow.** You did not write any code for it. What did it record, and what is missing?
 
 ### ⚙️ Platform crew helps
 
-1. **Turn on the metrics.** Without them, you cannot see if the cache is used.
-2. **Run two copies of a model.** Add a second GPU only for this mission, and keep both copies behind the same address.
+1. **Deploy MLflow.** One server for the whole cluster, where each project sees only its own experiments.
+2. **Create the pipeline server.** It needs a place to save its files: an S3 bucket.
+
+**Extended mission: Compare two trainings.** Change one setting, send the accuracy to MLflow and put both side by side.
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"Our chatbot is slow at ten in the morning. Do we buy more GPUs?"*
-
-## 📡 Telemetry
-
-**Measure it: Does it reuse the cache?** Compare the cache hit rate and the first token in your two tests.
-
-| Signal | Where | What it tells you |
-|--------|-------|-------------------|
-| Cache hit rate | **Observe & monitor**, *LLM Performance* | How much work llm-d saves |
-| Time to first token | *LLM Performance* | What the user notices |
-| Waiting requests per replica | *LLM Utilization* | Whether the copies are full. Only then you need one more |
-
-Use percentiles, never averages: users remember the slow answers.
+Agree on an answer for this customer: *"The data scientist who built our model has left. Can we still train it again?"*
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Turn on the metrics.** Without user workload monitoring or the OpenShift AI observability stack, the dashboards stay empty.
-2. **Run two copies.** Scale the GPU `MachineSet` from Venus to `2`, and wait for the node. Then, in `earth-model`, ask for two replicas and add `scheduler: {}` to the `router` section that you wrote on Mars. Empty means the default rules, and they are enough. The address does not change.
-3. **Create the traffic.** A small script with `curl` is enough. The instructions must be long, and go at the **start** of the prompt. Your subscription from Mars has a limit, so raise it first.
-4. **Feel the difference.** Look at the time to first token, not at the whole answer.
+The [fraud detection tutorial](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/get_started-learn_openshift_ai_through_a_fraud_detection_example) has the notebooks and every step. You only need its parts about storage, workbenches and pipelines.
 
-The [solution](solution/README.md) has the commands and a script for the traffic.
-
-> [!CAUTION]
-> **Remove the second GPU when you finish.** It costs money every hour, and no later planet needs it. Only [Ganymede](../05a-ganymede/README.md) uses it again, so visit that moon first if you want to. Put `earth-model` back to one replica, and scale the `MachineSet` back to `1`.
+1. **Deploy MLflow.** Set `mlflowoperator` to `Managed` in the `DataScienceCluster`, and create an `MLflow` object. The version for tests only needs a volume.
+2. **Create the pipeline server.** No S3? The tutorial has a script that installs a small one in your project, only for a lab. Then set `aipipelines` to `Managed`, and configure the server in the **Pipelines** tab of your project. It finds MLflow on its own.
+3. **Open the notebooks.** Create a new workbench **after** the pipeline server, with a TensorFlow image and the connection to the bucket of the models. Clone the repository of the tutorial. The first notebook trains, and the second one saves.
+4. **Create the pipeline.** In JupyterLab, the **Pipeline Editor** lets you drag both notebooks and connect them. The first one also needs the data file as a dependency.
+5. **Find the run.** Go to **Develop & train** > **Experiments (MLflow)**.
+6. **Extended mission.** In the training notebook, use `log_param` and `log_metric` of the MLflow SDK. Then select two runs and click **Compare**.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| The dashboards are empty | The Cluster Observability Operator, the monitoring stack, and whether anyone has sent traffic yet |
-| The service stays in `HTTPRoutesNotReady` | The gateway, then the `istiod` pod of the OpenShift gateway. The 3.6 release notes describe a crash with no workaround yet |
-| The second copy stays `Pending` | It needs its own GPU. Is the second node ready? If it never appears, look at the `Machine`: AWS may have a limit on GPU instances |
-| Many requests answer `429` | The limit of your subscription from Mars, not the model |
-| One replica does almost all the work | With the same instructions, it is normal: that copy has the cache. Try with different instructions before you look for a problem |
-| First token is slow and the queue is empty | Long prompts. More replicas will not help |
+| The pipeline server does not start | The conditions of its `DataSciencePipelinesApplication`: usually wrong storage credentials or an untrusted certificate |
+| You typed the wrong bucket | You cannot edit it. Delete the pipeline server and create it again |
+| The workbench cannot send the pipeline to the server | It was created before the server. Stop it and start it again |
+| It works in the notebook, but the first step cannot find the data | Each step runs in its own pod. Add the data file to the dependencies of the step |
+| The pipeline works, but there is no run in MLflow | The selected project, and the *Default* experiment. If MLflow does not answer, the pipeline does not fail |
+| The second step cannot save the model | The keys of the bucket: the step takes them from the secret of the connection |
 
-**Simulator:** delete the pod of one copy while you send traffic. Do the users notice? What happens to the cache of the new one?
+**Simulator:** make the second step of your pipeline fail. Your partner must find the cause from the dashboard, without opening your code.
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Distributed inference with llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-deploying_models_using_distributed_inference) | How to deploy it |
-| [Observability for llm-d](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-enabling_llmd_observability) | The three dashboards, and how to investigate with them |
-| [Intelligent routing test](https://github.com/alvarolop/rhoai-serving/blob/main/testing/05-intelligent-routing/README.md) | A way to measure the effect of the routing |
-| [Monitoring models at every level](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/monitoring-models.md) | Which metric to read for each symptom |
+| [Fraud detection tutorial](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/get_started-learn_openshift_ai_through_a_fraud_detection_example) | The model, the notebooks and the pipeline, step by step |
+| [Configure pipeline servers](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-configuring_pipeline_servers) and [troubleshoot them](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-troubleshoot_pipeline_execution_issues) | Storage, database and common errors |
+| [Install MLflow](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-install_and_configure_mlflow) | The version for tests and the one for production |
+| [Pipelines and MLflow](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-tracking_pipeline_experiments_with_mlflow) | What a pipeline records on its own |
+| [Compare experiments](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-track_and_compare_mlflow_experiments) | Runs, metrics and charts |
 
-**For another day:** [change the rules of the scheduler](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/optimize-scheduler_configuration) or [add copies automatically](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/optimize-header_rhoai_3_scale_model_serving). You do not need them to start.
+**For another day:** [run the pipeline every week](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-scheduling_pipeline_runs) or [register your models](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-register_models). You do not need them to start.
 
 ## Done when
 
-- [ ] Two replicas answer behind one address
-- [ ] You can show with a chart that shared prompts are faster
-- [ ] You can explain why requests that start the same go to the same copy
-- [ ] The second GPU is gone, and `earth-model` still answers with one replica
+- [ ] The pipeline runs from start to end without a notebook open
+- [ ] The trained model is in your bucket, and its run is in MLflow
+- [ ] You can say what the notebook alone did not tell you
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🚦 [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).
+**Next:** 🎓 [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).

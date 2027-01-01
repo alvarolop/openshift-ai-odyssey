@@ -96,4 +96,4 @@ The installation has many parts and they change often, so the platform crew foll
 - [ ] You can show the tokens used by each team
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🛡️ [Phobos](../04a-phobos/README.md) *(optional)*, or cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
+**Next:** 🛡️ [Phobos](../04a-phobos/README.md) or 🚦 [Deimos](../04b-deimos/README.md) *(both optional)*, or cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).

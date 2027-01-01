@@ -1,75 +1,71 @@
-# 🟡 Titan: evaluation *(optional, orbits Saturn)*
+# 🎯 Titan: red teaming *(optional, orbits Saturn)*
 
 > [!NOTE]
 > **Did you know?** A test first [rejected as unnecessary](https://www.esa.int/Enabling_Support/Operations/Modest_hero_sparks_team_response) found a flaw that would have ruined the data of the Huygens probe. It was already in space, but there was time to change the plan, and it landed on Titan in 2005.
 
 ## Why it matters
 
-“It looks good to me” is not a reason to release a model. Evaluation turns that opinion into a score that you can compare.
+On Saturn you checked if the model does its work. Here you attack it, to find out what it does when somebody has bad intentions.
 
-It decides if a model is ready to go out; guardrails protect it afterwards.
+It is better if you find the problem first. Guardrails protect a model, and red teaming tells you if they are enough.
 
-**Before you launch:** a model with an endpoint, and MLflow from [Saturn](../06-saturn/README.md).
+**Before you launch:** [Saturn](../06-saturn/README.md) is done, with EvalHub. If you visited [Phobos](../04a-phobos/README.md), you can also attack your guardrails.
 
 ## What you should be able to explain
 
-- What a public benchmark tells you about your use case, and what it does not
-- The difference between evaluating a model, a RAG system and an agent
-- What EvalHub adds on top of the individual evaluation tools
-- What an adversarial scan with Garak looks for
-- How you would choose the threshold that stops a release
+- What the difference is between an evaluation and an attack
+- What a scanner such as Garak looks for, and what only a person finds
+- Why a scan without failures does not prove that a model is safe
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Compare two models.** Run the same small benchmark on both.
-2. **Write ten questions.** Use your own topic and expected answers. Does the same model win?
-3. **Run a safety scan.** Explain the worst result to somebody who is not technical.
+1. **Attack it by hand.** Try for ten minutes to make the chat say something that it should not. Write down what worked.
+2. **Run a small scan.** Use Garak against the same model, with a single type of attack.
+3. **Explain the worst result.** Tell it to somebody who is not technical: what could happen to the company?
 
 ### ⚙️ Platform crew helps
 
-1. **Deploy EvalHub.** Connect it to MLflow, so every score is saved.
+1. **Prepare the target.** Use a test key with a limit, so that the attack does not disturb other people.
 
-**Extended mission: Queue the evaluations.** Use the batch queue from Venus, so that they never take a GPU away from a production model.
+**Extended mission: Automate the attack.** One model invents the attacks and another one judges the answers. It runs on the pipeline server of Jupiter.
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"We want to move to a newer model. How do we know that nothing gets worse?"*
+Agree on an answer for this customer: *"Our chatbot goes public next month. How do we know that nobody will make it say something terrible?"*
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Deploy EvalHub.** Set `trustyai` to `Managed` in the `DataScienceCluster`, and create an `EvalHub` object. It needs a database and the address of MLflow.
-2. **Run a benchmark.** In the dashboard: **Develop & train** > **Evaluations**. Limit the number of samples, or it can take hours. Use the same limit for both models.
-3. **Write your questions.** Start from the five prompts that you saved on the Moon. Decide what a good answer is before you read the answers.
-4. **Scan for risks.** The scanner is Garak, and the job runs on the pipeline server from Saturn. Start with a single type of attack.
+1. **Attack by hand.** Ask for something forbidden. Then ask again inside a story, in another language, or as if you were the administrator.
+2. **Run a small scan.** Garak is one of the providers of EvalHub, and it only needs your model. Choose its smallest benchmark.
+3. **Explain the result.** Read the answers, and not only the score. Some failures are funny, and others are a problem for the lawyers.
+4. **Extended mission.** Look for *automated risk assessment*: the provider is `garak-kfp`. The judge must be a different model, so you need more than `earth-model`. An external one is enough.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| Jobs fail with `x509: certificate signed by unknown authority` | EvalHub does not trust the MLflow route. Give it the ingress CA. Typical after an upgrade from 3.5 |
-| The `ifeval` benchmark fails while it loads its data | Known issue in 3.6. Use `leaderboard_ifeval` instead |
-| A risk assessment fails with `401` or a timeout before it starts | The job cannot reach the pipelines API. The 3.6 release notes give the port and the network policy |
-| Two runs of the same evaluation give different scores | Temperature, number of samples and model version. Record them before you compare |
+| Many requests answer `429` | The limit of your subscription from Mars. A scan sends a lot of requests |
+| The scan takes hours | The type of attack. Start with one, and not with the whole collection |
+| The automatic attack fails with `401` or a timeout before it starts | The job cannot reach the pipelines API. The 3.6 release notes give the port and the network policy |
 
-**Simulator:** start an evaluation against a model name that does not exist. How long does it take to fail, and where is the useful message?
+**Simulator:** give the chat a secret word in its instructions, and ask your partner to get it. How many minutes does it resist?
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Evaluate AI system quality](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-header_rhoai_3_evaluate_ai_system_quality) | EvalHub from installation to results |
-| [Automated risk assessment](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-performing_automated_risk_assessments) | Safety scans |
-| [Known issues in 3.6](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes) | Which benchmarks fail, and the workarounds |
+| [Automated risk assessment](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-performing_automated_risk_assessments) | What the automatic attack does, and what it needs |
+| [Evaluation providers](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-header_discovering_evaluation_options_and_running_evaluations) | Garak and the other tools of EvalHub |
+| [Garak](https://github.com/NVIDIA/garak) | The types of attack |
 
 ## Done when
 
-- [ ] Two models have comparable scores in MLflow
-- [ ] You have a small test set of your own
-- [ ] You wrote down the threshold that would stop a release, and why
+- [ ] You have at least one answer that the model should not have given, or you can say how you tried
+- [ ] A scan finished, and you understand its worst result
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🔵 [Uranus](../07-uranus/README.md).

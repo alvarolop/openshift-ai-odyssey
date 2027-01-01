@@ -167,6 +167,7 @@ test('buttons, keys, Back and odd addresses', async ({page}) => {
 
 test('two quick steps are never lost', async ({page}) => {
   await page.goto('./#map');
+  await expect(map(page)).toBeVisible(); // the buttons work when the page is drawn
   await page.locator('#next').evaluate(button => {
     button.click();
     button.click();
@@ -188,7 +189,7 @@ test('one bad README does not break the rest', async ({page}) => {
   await page.goto('./');
   await expect(map(page).locator('a[href^="#"]')).toHaveCount(STOPS.length);
   await page.goto('./#saturn');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('MLOps and training');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Evaluations');
   await page.goto('./#earth');
   await expect(page.locator('.lead input')).not.toHaveCount(0);
 });

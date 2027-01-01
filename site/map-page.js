@@ -92,7 +92,7 @@ function wideStop(mission) {
   if (orbits) {
     if (labelAbove) {
       inside += text(x, y - 57, 18, label.join(' '), MIDDLE) + text(x, y - 41, 14, 'optional', `${MIDDLE} ${LIGHT}`);
-      return stopLink(mission, {x: x - 50, y: y - 75, width: 100, height: 75 + radius}, inside);
+      return stopLink(mission, {x: x - 38, y: y - 75, width: 76, height: 75 + radius}, inside);
     }
     const twoLines = label.length > 1;
     inside += textLines(x + 36, y + (twoLines ? -2 : 6), 18, label, 20);
@@ -123,8 +123,10 @@ function wideMap(missions) {
   for (const mission of missions) {
     if (mission.orbits) {
       const [x, y, radius] = mission.map;
-      const parentRadius = missions.find(m => m.id === mission.orbits).map[2];
-      map += path(`M${x} ${y + radius + 8}V${ROUTE_Y - parentRadius - 6}`);
+      const [parentX, parentY, parentRadius] = missions.find(m => m.id === mission.orbits).map;
+      const length = Math.hypot(parentX - x, parentY - y);
+      const point = distance => `${x + ((parentX - x) * distance) / length} ${y + ((parentY - y) * distance) / length}`;
+      map += path(`M${point(radius + 8)}L${point(length - parentRadius - 6)}`);
     }
     map += wideStop(mission);
   }
@@ -145,9 +147,11 @@ function wideMap(missions) {
 const TALL_STEP = 112;
 const tallRadius = mission => Math.min(46, mission.map[2] * 0.75);
 
-function tallStop(mission, routeY) {
+function tallStop(mission, routeY, missions) {
   const {label, measure, orbits} = mission;
-  const x = orbits ? 322 : 70;
+  const moons = orbits ? missions.filter(m => m.orbits === orbits) : [];
+  const width = moons.length > 1 ? 72 : 125; // two moons of the same planet go side by side
+  const x = orbits ? 322 + (moons.indexOf(mission) - (moons.length - 1) / 2) * width : 70;
   const y = orbits ? routeY[orbits] - 12 : routeY[mission.id];
   const radius = orbits ? 17 : tallRadius(mission);
   let inside = planetOnMap(mission, x, y, radius);
@@ -155,7 +159,7 @@ function tallStop(mission, routeY) {
 
   if (orbits) {
     inside += text(x, y + 36, 13, label.join(' '), MIDDLE) + text(x, y + 51, 12, 'optional', `${MIDDLE} ${LIGHT}`);
-    return stopLink(mission, {x: 270, y: y - 30, width: 125, height: 90}, inside);
+    return stopLink(mission, {x: x - width / 2, y: y - 30, width, height: 90}, inside);
   }
   inside += text(138, y - 14, 13, `${mission.chapter}: ${mission.name}`, LIGHT) + textLines(138, y + 6, 17, label, 19);
   return stopLink(mission, {x: 10, y: y - 48, width: 255, height: 96}, inside);
@@ -187,7 +191,7 @@ function tallMap(missions) {
     const previous = route[i];
     map += path(`M70 ${routeY[previous.id]}V${routeY[mission.id]}`, donePart(previous) === 1);
   });
-  map += missions.map(mission => tallStop(mission, routeY)).join('');
+  map += missions.map(mission => tallStop(mission, routeY, missions)).join('');
   if (next) map += tiltedRocket(70 - tallRadius(next) * 0.8, routeY[next.id] - tallRadius(next) - 4, 0.6);
   return svgMap('tall', 400, y - 40, map);
 }

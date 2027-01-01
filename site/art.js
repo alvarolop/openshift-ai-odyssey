@@ -59,6 +59,10 @@ export const PLANETS = {
     color: '#b59a8c',
     details: [spot(-20, -10, 15, '#8f7467'), spot(16, 18, 9, '#8f7467'), spot(20, -22, 6, '#8f7467')],
   },
+  deimos: {
+    color: '#cdb89a',
+    details: [spot(-14, 14, 12, '#a89274'), spot(20, -8, 8, '#a89274'), spot(-8, -24, 5, '#a89274')],
+  },
   jupiter: {
     color: '#f3cfa2',
     details: [

@@ -26,7 +26,7 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 - **Your challenge:** goals without the commands. Finding the way is how you learn it.
 - 🚀 **Extended mission:** an extra for when you want more. It does not count for your progress. Space agencies use this name for the work that a probe does after it has met its goals.
 - **Together:** a real customer question to answer in two minutes.
-- 📡 **Telemetry:** on the four planets with a satellite, which signals to watch and the question they answer.
+- 📡 **Telemetry:** on the three planets with a satellite, which signals to watch and the question they answer.
 - 🧭 **Not sure where to start?** A few hints for when you are stuck or short of time.
 - **Solution:** a few missions have a `solution` folder with files and commands to copy. Open it only when you need it. For big installations, follow the official documentation.
 - 🆘 **Houston, we have a problem:** typical failures and where to look first, plus a simulator where you break something on purpose.
@@ -45,19 +45,20 @@ Each mission fits on one page and has the same parts. The Sun is shorter, becaus
 | 🌙 Moon | [Validated models](missions/03a-moon/README.md) *(optional)* | Choose a model with data |
 | 🔴 4 · Mars 🛰️ | [Models as a Service](missions/04-mars/README.md) | Offer models as an API, with keys and limits |
 | 🛡️ Phobos | [Guardrails](missions/04a-phobos/README.md) *(optional)* | Protect what goes in and what comes out |
+| 🚦 Deimos | [Smart routing with llm-d](missions/04b-deimos/README.md) *(optional)* | Serve many users with two copies that reuse their cache |
 
 ### ☄️ Asteroid belt · checkpoint
 
-Cross it when people outside the cluster can use your model, each team with its own key. From here on, the work is about many users and what you build on top. No GPU? You can still cross with a small model on CPU.
+Cross it when people outside the cluster can use your model, each team with its own key. Until here, you served models that others had made. From here on, you make your own and build on top. No GPU? You can still cross with a small model on CPU.
 
 ### Outer system · the app crew leads
 
 | Stop | Mission | You learn to |
 |------|---------|--------------|
-| 🟤 5 · Jupiter 🛰️ | [Distributed inference](missions/05-jupiter/README.md) | Serve many users with llm-d |
-| 🚦 Ganymede | [Smart routing](missions/05a-ganymede/README.md) *(optional)* | See how llm-d chooses a copy |
-| 🪐 6 · Saturn | [MLOps and training](missions/06-saturn/README.md) | Make a model repeatable and traceable |
-| 🟡 Titan | [Evaluation](missions/06a-titan/README.md) *(optional)* | Decide with numbers if a model can go out |
+| 🟤 5 · Jupiter | [Pipelines and MLflow](missions/05-jupiter/README.md) | Turn a notebook into a process that anybody can repeat |
+| 🎓 Ganymede | [Fine-tuning](missions/05a-ganymede/README.md) *(optional)* | Decide when to train a language model, and do it |
+| 🪐 6 · Saturn | [Evaluations](missions/06-saturn/README.md) | Decide with numbers if a model can go out |
+| 🎯 Titan | [Red teaming](missions/06a-titan/README.md) *(optional)* | Attack your model before somebody else does |
 | 🔵 7 · Uranus | [Agentic AI with OGX and MCP](missions/07-uranus/README.md) | Give a model knowledge and tools |
 | 🌊 8 · Neptune 🛰️ | [AgentOps with OpenShell](missions/08-neptune/README.md) | Run agents safely, and know what they did |
 

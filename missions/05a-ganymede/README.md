@@ -1,65 +1,81 @@
-# 🚦 Ganymede: smart routing *(optional, orbits Jupiter)*
+# 🎓 Ganymede: fine-tuning *(optional, orbits Jupiter)*
 
 > [!NOTE]
 > **Did you know?** Ganymede is [the only moon known to have its own magnetic field](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).
 
 ## Why it matters
 
-On Jupiter, llm-d chose a copy for each request. Here you see that choice, in a dashboard that you build.
+Sooner or later, a customer wants to train a language model with their data. Here you learn when it makes sense, and what it needs.
 
-A customer believes a chart sooner than an explanation. And if one day the routing stops helping, the same chart tells you.
+Most of the time there is a cheaper way. A consultant who can say "not yet", and why, saves the customer a lot of money.
 
-**Before you launch:** [Jupiter](../05-jupiter/README.md) is done and its two copies are **still running**. Remove the second GPU when you finish here, not before.
+**Before you launch:** [Earth](../03-earth/README.md) is done. Training needs the GPU: stop `earth-model` first, and start it again when you finish.
 
 ## What you should be able to explain
 
-- Why two requests that start with the same text should go to the same copy
-- Why a copy with a full cache is not always the best choice
-- What a low cache hit rate means when every prompt is different
+- When to change the prompt, when to add your documents, and when to fine-tune
+- What fine-tuning changes in a model, and what it does not teach well
+- What a `TrainJob` needs from the platform: GPU, shared storage and a runtime
+- Why a long training needs checkpoints
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Build the dashboard.** One line per copy: requests, cache hits and first token.
-2. **Send two kinds of traffic.** First requests that share their instructions, then requests that share nothing.
-3. **Explain the chart.** Where do you see that llm-d remembers?
+1. **Decide before you train.** Three customers ask for help. Who needs a better prompt, who needs documents, and who needs fine-tuning?
+2. **Fine-tune a small model.** Use a public one and a small set of examples. One GPU is enough to learn.
+3. **Compare before and after.** Ask both the same question. Was it worth it?
 
 ### ⚙️ Platform crew helps
 
-1. **Open the dashboards of the console.** Turn on Perses, the tool that draws them.
+1. **Prepare the training.** Enable Kubeflow Trainer, and give the project a volume that two pods can share.
+2. **Test it with a tiny job.** Check that a `TrainJob` can use the GPU, before anybody waits for a real one.
+
+**Extended mission: Use the batch queue.** Send the `TrainJob` through the queues from Venus, so that it never takes the GPU from a model in use.
+
+### Together 🤝
+
+Agree on an answer for this customer: *"We want to train a model with all our documents. How many GPUs do we buy?"*
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Turn on Perses.** With the Cluster Observability Operator, a `UIPlugin` of type `Monitoring` adds **Observe > Dashboards (Perses)** to the console.
-2. **Build the dashboard.** It is a `PersesDashboard` object. Start with `vllm:prefix_cache_hits_total` and `vllm:prefix_cache_queries_total`, divided and grouped by `pod`. Red Hat publishes the queries.
-3. **Send the traffic.** The instructions must be long, and the shared part must be at the **start** of the prompt: the cache only works from the first word.
-
-The [solution](solution/README.md) has the dashboard and a script that sends the traffic.
+1. **Decide first.** One customer wants answers about the prices of this week. Another wants shorter answers. The third one wants to sort thousands of tickets with its own codes. For each one, ask what is wrong today. Does the model lack facts that change, or does it know them and answer in the wrong way?
+2. **Turn on the trainer.** Set `trainer` to `Managed` in the `DataScienceCluster`. It needs the JobSet Operator. Then `oc get clustertrainingruntime` shows the runtimes that you can use.
+3. **Test the GPU.** The documentation has a minimal `TrainJob` that only prints the name of the GPU. Change it to one node.
+4. **Fine-tune.** Use the `training-hub` runtime, from a notebook. The example of the documentation asks for several GPUs: set one node and one GPU, in the settings and in the resources. Choose a model of less than one billion parameters, and only a few hundred examples.
+5. **Share the files.** The notebook and the job use the same volume, from different nodes. It must be `ReadWriteMany`.
+6. **Extended mission.** Add the label `kueue.x-k8s.io/queue-name` to the `TrainJob`, with the name of your batch queue.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| The dashboard says that there is no data | User workload monitoring, and the time range. Run the query in **Observe > Metrics**: if it is empty there too, the problem is not the dashboard |
-| The cache hit rate stays near zero with shared instructions | The start of the prompt. A date or a name in the first line makes every prompt different |
-| Many requests answer `429` | The limit of your subscription from Mars |
+| The trainer component is not ready | The JobSet operator, and its `JobSetOperator` resource called `cluster` |
+| The training pod stays `Pending` | Is `earth-model` still using the GPU? Does the job ask for more GPUs than one node has? |
+| The shared volume stays `Pending`, or only one pod can use it | The storage class. Many, such as the default disks of AWS, do not support `ReadWriteMany` |
+| The job stops because the GPU has no memory left | A smaller model, shorter examples, or fewer tokens for each GPU |
+| A `TrainJob` never starts | The events of its pods. If you use queues, also its `Workload`: quota, queue name and priority |
 
-**Simulator:** put the current time in the first line of the instructions, and send the shared traffic again. Many real applications do this. What happens to the cache?
+**Simulator:** delete the training pod in the middle of a job. Does it continue, or does it start again? What does that cost in a job of two days?
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Customize the llm-d dashboards](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-customizing_llmd_observability_dashboards) | The queries for routing and cache, ready to copy |
-| [Red Hat build of Perses](https://developers.redhat.com/articles/2026/04/02/red-hat-build-perses-cluster-observability-operator) | How to create dashboards in the console |
+| [Fine-tune with Kubeflow Trainer](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-fine_tuning_with_trainerv2) | The notebook, step by step |
+| [Examples of `TrainJob`](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-trainerv2_examples) | The smallest job, and bigger ones |
+| [Training runtimes](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-training_runtimes) | Which ones OpenShift AI brings |
+| [Checkpoints](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-configuring_model_checkpointing_for_distributed_training_with_kubeflow_trainerv2) | How to continue after a failure |
+| [Training options in `rhoai-gitops`](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/training-options.md) | Which tool to use for what |
 
 ## Done when
 
-- [ ] Your dashboard shows one line for each copy
-- [ ] You can point at the moment when the traffic stopped sharing its instructions
-- [ ] The second GPU is gone, as Jupiter asks
+- [ ] You can choose between prompt, documents and fine-tuning, and say why
+- [ ] A `TrainJob` finished on your GPU
+- [ ] You compared the model before and after
+- [ ] `earth-model` is back in orbit
+- [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🪐 [Saturn](../06-saturn/README.md).

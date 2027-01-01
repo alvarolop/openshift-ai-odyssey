@@ -78,4 +78,4 @@ The [solution](solution/README.md) has the objects and the commands.
 - [ ] You know how many of your ten prompts were judged wrongly
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
+**Next:** 🚦 [Deimos](../04b-deimos/README.md) *(optional)*, or cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
