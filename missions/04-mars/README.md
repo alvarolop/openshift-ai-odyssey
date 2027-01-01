@@ -56,11 +56,12 @@ The metrics do not name users by default. Turning that on is a privacy decision,
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-This installation has many parts and they change often, so follow the official documentation. These are the three ideas:
+The installation has many parts and they change often, so the platform crew follows the official documentation. The app crew has a [solution](solution.md) with the commands. These are the ideas:
 
 1. **Prepare the platform.** Earth did not need this. [Red Hat Connectivity Link](https://docs.redhat.com/en/documentation/red_hat_connectivity_link/latest/html/installing_connectivity_link/rhcl-install-on-ocp) checks who calls and counts the limits. Then you need a `Gateway` and a database, and you turn on Models as a Service in the `DataScienceCluster`. Follow [the guide](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas), and [check the installation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-verify_maas_installation) before you go on.
 2. **Move `earth-model` to the door.** [Change its gateway](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-gateway_discovery_for_llmd) to the one of Models as a Service, and turn on the authentication that Earth had off. Then publish it with a `MaaSModelRef`.
-3. **Give access and limits.** `MaaSAuthPolicy` says who may call the model, and `MaaSSubscription` says how many tokens they get. You [need both](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-manage_maas_resources_using_yaml). Then each person creates their own key, which works in any OpenAI client. To see a `429` soon, set a tiny limit, such as 100 tokens per minute.
+3. **Give access and limits.** `MaaSAuthPolicy` says who may call the model, and `MaaSSubscription` says how many tokens they get. You [need both](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-manage_maas_resources_using_yaml). To see a `429` soon, set a tiny limit, such as 100 tokens per minute.
+4. **Use it from outside.** Create your key in **Gen AI studio** > **API keys**. Any OpenAI client works with it and the new address. If the cluster has Let's Encrypt certificates, you must remove the CA of Earth from the chat: with it, the chat trusts nothing else.
 
 ## 🆘 Houston, we have a problem
 
@@ -68,7 +69,8 @@ This installation has many parts and they change often, so follow the official d
 |---------|---------------------|
 | ⚠️ A call without an API key answers `200` | Connectivity Link started before its dependencies and enforces nothing. Check that `Kuadrant` is ready, and restart its operator |
 | The model stays in `HTTPRoutesNotReady` | The gateway must be ready and accept the project `mission-control`, and Connectivity Link must be installed |
-| The chat from Earth does not work with the new address | It needs your API key. It also trusts only the certificate of the cluster: remove `AIOHTTP_CLIENT_SSL_CERT_FILE` if the new address has a public one |
+| The chat from Earth does not work with the new address | It needs your API key. It also trusts only the certificates from inside the cluster: remove `AIOHTTP_CLIENT_SSL_CERT_FILE` |
+| `curl` does not trust the new address | The cluster has no public certificate. Install one, for example from Let's Encrypt, and do not use `-k` |
 | A published model stays `Pending` | It needs a subscription *and* an authorization policy, even if its pods are healthy |
 | A valid key gets `403` | The authorization policy of that model |
 | Long answers are cut after about 45 seconds | The Connectivity Link version: 1.5.0 has this bug, and 1.5.1 fixes it |
