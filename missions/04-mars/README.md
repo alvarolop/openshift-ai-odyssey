@@ -56,7 +56,7 @@ The metrics do not name users by default. Turning that on is a privacy decision,
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-The installation has many parts and they change often, so the platform crew follows the official documentation. The app crew has a [solution](solution.md) with the commands. These are the ideas:
+The installation has many parts and they change often, so the platform crew follows the official documentation. The app crew has a [solution](solution/README.md) with the commands. These are the ideas:
 
 1. **Prepare the platform.** Earth did not need this. [Red Hat Connectivity Link](https://docs.redhat.com/en/documentation/red_hat_connectivity_link/latest/html/installing_connectivity_link/rhcl-install-on-ocp) checks who calls and counts the limits. Then you need a `Gateway` and a database, and you turn on Models as a Service in the `DataScienceCluster`. Follow [the guide](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas), and [check the installation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-verify_maas_installation) before you go on.
 2. **Move `earth-model` to the door.** [Change its gateway](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/deploy-gateway_discovery_for_llmd) to the one of Models as a Service, and turn on the authentication that Earth had off. Then publish it with a `MaaSModelRef`.
@@ -96,4 +96,4 @@ The installation has many parts and they change often, so the platform crew foll
 - [ ] You can show the tokens used by each team
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).
+**Next:** 🛡️ [Phobos](../04a-phobos/README.md) *(optional)*, or cross the asteroid belt to 🟤 [Jupiter](../05-jupiter/README.md).

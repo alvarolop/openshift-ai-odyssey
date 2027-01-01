@@ -60,7 +60,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 5. **Scale it.** Install the Custom Metrics Autoscaler Operator, which is KEDA. Start with the number of waiting requests as the signal, and set a minimum and a maximum. With two GPUs, the maximum is two.
 
 > [!CAUTION]
-> **Remove the second GPU when you finish.** It costs money every hour, and no other mission needs it. Delete the autoscaler if you created one, put `earth-model` back to one replica, and scale the `MachineSet` back to `1`.
+> **Remove the second GPU when you finish.** It costs money every hour, and no later planet needs it. Only [Ganymede](../05a-ganymede/README.md) uses it again, so visit that moon first if you want to. Delete the autoscaler if you created one, put `earth-model` back to one replica, and scale the `MachineSet` back to `1`.
 
 ## 🆘 Houston, we have a problem
 
@@ -93,4 +93,4 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 - [ ] The second GPU is gone, and `earth-model` still answers with one replica
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🛡️ [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).
+**Next:** 🚦 [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).

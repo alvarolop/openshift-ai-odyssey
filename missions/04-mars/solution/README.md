@@ -1,6 +1,6 @@
 # 🔴 Mars: the solution for the app crew
 
-Files and commands for [Mission 4](README.md). Try it on your own first. Nobody has run this from start to end on a cluster yet: if something is wrong, tell us.
+Files and commands for [Mission 4](../README.md). Try it on your own first. Nobody has run this from start to end on a cluster yet: if something is wrong, tell us.
 
 It is only for the app crew, and it starts when the platform crew has given you a subscription. To install Models as a Service, follow the [official documentation](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_rhoai_3_configure_and_manage_maas).
 
@@ -53,7 +53,7 @@ Save your key in the cluster, never in Git:
 oc create secret generic maas-api-key -n mission-control --from-literal=api-key="$MAAS_API_KEY"
 ```
 
-In [your `open-webui.yaml` of Earth](../03-earth/solution.md), use the new address, and take the key from the `Secret`:
+In [your `open-webui.yaml` of Earth](../../03-earth/solution/open-webui.yaml), use the new address, and take the key from the `Secret`:
 
 ```yaml
         openaiBaseApiUrls:

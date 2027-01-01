@@ -79,7 +79,7 @@ const systemTitle = (x, title, crew) =>
 
 function wideStop(mission) {
   const [x, y, radius] = mission.map;
-  const {label, measure, orbits} = mission;
+  const {label, measure, orbits, labelAbove} = mission;
   const orbitRadius = radius + 15;
   const ball = planetOnMap(mission, x, y, radius);
   let inside = '';
@@ -90,6 +90,10 @@ function wideStop(mission) {
   if (measure) inside += tiltedSatellite(x + orbitRadius * 0.707, y - orbitRadius * 0.707, 0.8);
 
   if (orbits) {
+    if (labelAbove) {
+      inside += text(x, y - 57, 18, label.join(' '), MIDDLE) + text(x, y - 41, 14, 'optional', `${MIDDLE} ${LIGHT}`);
+      return stopLink(mission, {x: x - 50, y: y - 75, width: 100, height: 75 + radius}, inside);
+    }
     const twoLines = label.length > 1;
     inside += textLines(x + 36, y + (twoLines ? -2 : 6), 18, label, 20);
     inside += text(x + 36, y + (twoLines ? 37 : 25), 14, 'optional', LIGHT);

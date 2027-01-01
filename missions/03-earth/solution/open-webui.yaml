@@ -1,0 +1,65 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: open-webui
+  namespace: openshift-gitops
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io # deletes the chat when you delete the application
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mission-control
+  source:
+    repoURL: https://helm.openwebui.com/
+    chart: open-webui
+    targetRevision: 18.0.0
+    helm:
+      valuesObject:
+        ollama:
+          enabled: false
+        pipelines:
+          enabled: false
+        websocket:
+          enabled: false
+        persistence:
+          enabled: false
+        openaiBaseApiUrls:
+          - https://earth-model-kserve-workload-svc.mission-control.svc.cluster.local:8000/v1
+        openaiApiKeys:
+          - not-needed # the model asks for no key
+        extraEnvVars:
+          - name: WEBUI_AUTH
+            value: "false"
+          - name: WEBUI_SECRET_KEY_FILE
+            value: /app/backend/data/.webui_secret_key
+          # Without this, the chat sends tools that the model is not configured to use.
+          - name: DEFAULT_MODEL_PARAMS
+            value: '{"function_calling": "legacy"}'
+          # Trust the certificate of the services of the cluster.
+          - name: AIOHTTP_CLIENT_SSL_CERT_FILE
+            value: /etc/service-ca/service-ca.crt
+        volumes:
+          - name: service-ca
+            configMap:
+              name: openshift-service-ca.crt # OpenShift creates it in every project
+        volumeMounts:
+          container:
+            - name: service-ca
+              mountPath: /etc/service-ca
+              readOnly: true
+        extraResources:
+          - apiVersion: route.openshift.io/v1
+            kind: Route
+            metadata:
+              name: open-webui
+            spec:
+              to:
+                kind: Service
+                name: open-webui
+              port:
+                targetPort: http
+              tls:
+                termination: edge
+  syncPolicy:
+    automated: {}

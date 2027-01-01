@@ -55,6 +55,10 @@ export const PLANETS = {
       spot(22, 24, 5, '#c24a30'),
     ],
   },
+  phobos: {
+    color: '#b59a8c',
+    details: [spot(-20, -10, 15, '#8f7467'), spot(16, 18, 9, '#8f7467'), spot(20, -22, 6, '#8f7467')],
+  },
   jupiter: {
     color: '#f3cfa2',
     details: [

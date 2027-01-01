@@ -41,7 +41,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 1. **Open the catalog.** Set `aiHub` to `Managed` in the `DataScienceCluster`. Then, in the dashboard: **AI hub** > **Models** > **Catalog**.
 2. **Read the numbers.** Open a validated model and look at its performance data. Choose the workload that looks like yours, and note the GPU and the time to first token.
-3. **Deploy it.** Start from [your file of Earth](../03-earth/solution.md), with the values of a ready configuration in `rhoai-serving`. Its charts expect a gateway, and that only comes on Mars.
+3. **Deploy it.** Start from [your file of Earth](../03-earth/solution/earth-model.yaml), with the values of a ready configuration in `rhoai-serving`. Its charts expect a gateway, and that only comes on Mars.
 4. **Measure your own.** [GuideLLM](https://github.com/vllm-project/guidellm) sends traffic and reports the same metrics. Use the same GPU and the same token lengths, or the comparison means nothing.
 5. **Keep the prompts.** A text file with each question and its answer is enough.
 

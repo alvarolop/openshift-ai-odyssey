@@ -1,0 +1,140 @@
+# The routing of llm-d, one line per copy of the model. Change the two labels if your model has another name.
+# It lives in the project of the operator, because the default data source is there.
+apiVersion: perses.dev/v1alpha2
+kind: PersesDashboard
+metadata:
+  name: odyssey-smart-routing
+  namespace: openshift-cluster-observability-operator
+spec:
+  config:
+    display:
+      name: Odyssey - Smart routing
+    duration: 30m
+    refreshInterval: 30s
+    panels:
+      requests:
+        kind: Panel
+        spec:
+          display:
+            name: Requests per copy
+            description: How llm-d shares the work.
+          plugin:
+            kind: TimeSeriesChart
+            spec:
+              legend:
+                position: bottom
+              yAxis:
+                min: 0
+                format:
+                  unit: decimal
+          queries:
+            - kind: TimeSeriesQuery
+              spec:
+                plugin:
+                  kind: PrometheusTimeSeriesQuery
+                  spec:
+                    seriesNameFormat: "{{pod}}"
+                    query: |-
+                      sum by (pod) (rate(vllm:request_success_total{namespace="mission-control", llm_isvc_name="earth-model"}[2m]))
+      cacheHits:
+        kind: Panel
+        spec:
+          display:
+            name: Cache hit rate per copy
+            description: The part of the prompt that the copy already knew.
+          plugin:
+            kind: TimeSeriesChart
+            spec:
+              legend:
+                position: bottom
+              yAxis:
+                min: 0
+                format:
+                  unit: percent-decimal
+          queries:
+            - kind: TimeSeriesQuery
+              spec:
+                plugin:
+                  kind: PrometheusTimeSeriesQuery
+                  spec:
+                    seriesNameFormat: "{{pod}}"
+                    query: |-
+                      sum by (pod) (rate(vllm:prefix_cache_hits_total{namespace="mission-control", llm_isvc_name="earth-model"}[2m]))
+                      /
+                      sum by (pod) (rate(vllm:prefix_cache_queries_total{namespace="mission-control", llm_isvc_name="earth-model"}[2m]))
+      firstToken:
+        kind: Panel
+        spec:
+          display:
+            name: Time to first token per copy (P90)
+            description: It goes down when the cache helps.
+          plugin:
+            kind: TimeSeriesChart
+            spec:
+              legend:
+                position: bottom
+              yAxis:
+                min: 0
+                format:
+                  unit: seconds
+          queries:
+            - kind: TimeSeriesQuery
+              spec:
+                plugin:
+                  kind: PrometheusTimeSeriesQuery
+                  spec:
+                    seriesNameFormat: "{{pod}}"
+                    query: |-
+                      histogram_quantile(0.90, sum by (le, pod) (rate(vllm:time_to_first_token_seconds_bucket{namespace="mission-control", llm_isvc_name="earth-model"}[2m])))
+      waiting:
+        kind: Panel
+        spec:
+          display:
+            name: Waiting requests per copy
+            description: If it grows, the copy cannot keep up.
+          plugin:
+            kind: TimeSeriesChart
+            spec:
+              legend:
+                position: bottom
+              yAxis:
+                min: 0
+                format:
+                  unit: decimal
+          queries:
+            - kind: TimeSeriesQuery
+              spec:
+                plugin:
+                  kind: PrometheusTimeSeriesQuery
+                  spec:
+                    seriesNameFormat: "{{pod}}"
+                    query: |-
+                      sum by (pod) (vllm:num_requests_waiting{namespace="mission-control", llm_isvc_name="earth-model"})
+    layouts:
+      - kind: Grid
+        spec:
+          items:
+            - x: 0
+              y: 0
+              width: 12
+              height: 8
+              content:
+                $ref: "#/spec/panels/requests"
+            - x: 12
+              y: 0
+              width: 12
+              height: 8
+              content:
+                $ref: "#/spec/panels/cacheHits"
+            - x: 0
+              y: 8
+              width: 12
+              height: 8
+              content:
+                $ref: "#/spec/panels/firstToken"
+            - x: 12
+              y: 8
+              width: 12
+              height: 8
+              content:
+                $ref: "#/spec/panels/waiting"

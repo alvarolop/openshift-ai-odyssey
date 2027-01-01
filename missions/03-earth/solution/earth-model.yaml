@@ -1,0 +1,26 @@
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: earth-model
+  namespace: mission-control
+  labels:
+    opendatahub.io/dashboard: "true"
+  annotations:
+    opendatahub.io/hardware-profile-name: my-gpu-profile
+    opendatahub.io/hardware-profile-namespace: redhat-ods-applications
+    # No authentication yet: it needs a gateway, and that comes on Mars.
+    security.opendatahub.io/enable-auth: "false"
+spec:
+  replicas: 1
+  model:
+    uri: oci://registry.redhat.io/rhai/modelcar-ministral-3-3b-instruct-2512:3.0
+    name: ministral-3-3b
+  # No "router" section: the model is only for applications inside the cluster.
+  template:
+    containers:
+      - name: main
+        env:
+          - name: VLLM_ADDITIONAL_ARGS
+            value: >-
+              --tokenizer-mode=mistral --config-format=mistral --load-format=mistral
+              --max-model-len=32768

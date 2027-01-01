@@ -2,16 +2,18 @@
 import {marked, Parser} from './marked.esm.js';
 
 // label: short name on the map. map: x, y and radius on the wide map. orbits: an optional moon of that planet.
+// labelAbove: the name of the moon goes over it, in one line, when there is no room on its right.
 // prettier-ignore
 export const STOPS = [
   {id: 'sun',      dir: '00-sun',       label: ['OpenShift', 'cluster'],       color: '#ffe7a3', map: [84, 300, 104]},
   {id: 'mercury',  dir: '01-mercury',   label: ['OpenShift AI', 'ready'],      color: '#ece6e1', map: [262, 300, 31]},
   {id: 'venus',    dir: '02-venus',     label: ['GPU as', 'a Service'],        color: '#ffdcb0', map: [392, 300, 43]},
   {id: 'earth',    dir: '03-earth',     label: ['AI inference', 'CPU or GPU'], color: '#c5ecd2', map: [532, 300, 54]},
-  {id: 'moon',     dir: '03a-moon',     label: ['Validated', 'models'],        color: '#e3e7f3', map: [532, 150, 25], orbits: 'earth'},
+  {id: 'moon',     dir: '03a-moon',     label: ['Validated', 'models'],        color: '#e3e7f3', map: [532, 190, 25], orbits: 'earth', labelAbove: true},
   {id: 'mars',     dir: '04-mars',      label: ['Models as', 'a Service'],     color: '#ffd0c2', map: [670, 300, 40]},
+  {id: 'phobos',   dir: '04a-phobos',   label: ['Guardrails'],                 color: '#e8d9d2', map: [670, 190, 25], orbits: 'mars', labelAbove: true},
   {id: 'jupiter',  dir: '05-jupiter',   label: ['Distributed', 'inference'],   color: '#fbe3c8', map: [912, 300, 75]},
-  {id: 'ganymede', dir: '05a-ganymede', label: ['Guardrails'],                 color: '#e9dfd0', map: [912, 142, 25], orbits: 'jupiter'},
+  {id: 'ganymede', dir: '05a-ganymede', label: ['Smart', 'routing'],           color: '#e9dfd0', map: [912, 142, 25], orbits: 'jupiter'},
   {id: 'saturn',   dir: '06-saturn',    label: ['MLOps', 'and training'],      color: '#fff0c4', map: [1086, 300, 49]},
   {id: 'titan',    dir: '06a-titan',    label: ['Evaluation'],                 color: '#ffe0a8', map: [1086, 142, 25], orbits: 'saturn'},
   {id: 'uranus',   dir: '07-uranus',    label: ['Agentic AI', 'OGX + MCP'],    color: '#cdf3f1', map: [1246, 300, 46]},

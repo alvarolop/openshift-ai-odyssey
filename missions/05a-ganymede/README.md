@@ -1,75 +1,65 @@
-# 🛡️ Ganymede: guardrails *(optional, orbits Jupiter)*
+# 🚦 Ganymede: smart routing *(optional, orbits Jupiter)*
 
 > [!NOTE]
 > **Did you know?** Ganymede is [the only moon known to have its own magnetic field](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).
 
 ## Why it matters
 
-A model does what the prompt asks, including things you never wanted. Guardrails check every question and every answer.
+On Jupiter, llm-d chose a copy for each request. Here you see that choice, in a dashboard that you build.
 
-They check the question before it reaches the model, and the answer before it reaches the user. Set once at the gateway, they protect every application.
+A customer believes a chart sooner than an explanation. And if one day the routing stops helping, the same chart tells you.
 
-**Before you launch:** [Mars](../04-mars/README.md) is done, because the policies attach to its tenants and subscriptions.
+**Before you launch:** [Jupiter](../05-jupiter/README.md) is done and its two copies are **still running**. Remove the second GPU when you finish here, not before.
 
 ## What you should be able to explain
 
-- The difference between input and output guardrails, and what each one costs in latency
-- What personal data detection, prompt injection detection and safety detection look for
-- What happens when a tenant and a subscription both define guardrails
-- What "fail closed" means, and who will complain about it
-- Why guardrails reduce risk but do not remove it
+- Why two requests that start with the same text should go to the same copy
+- Why a copy with a full cache is not always the best choice
+- What a low cache hit rate means when every prompt is different
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Write ten test prompts.** Five that must be blocked and five that must pass.
-2. **Count the mistakes.** Run them with and without guardrails. What got through?
-3. **Measure the delay.** Every check takes time. Would your users notice?
+1. **Build the dashboard.** One line per copy: requests, cache hits and first token.
+2. **Send two kinds of traffic.** First requests that share their instructions, then requests that share nothing.
+3. **Explain the chart.** Where do you see that llm-d remembers?
 
 ### ⚙️ Platform crew helps
 
-1. **Deploy the guardrails.** Start with one of the policies that are ready to use.
-2. **Add two rules.** Block personal data for every team, and prompt injection for a single subscription.
-
-### Together 🤝
-
-Agree on an answer for this customer: *"If we turn on guardrails, are we safe?"*
+1. **Open the dashboards of the console.** Turn on Perses, the tool that draws them.
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Start the service.** Set `trustyai` to `Managed` in the `DataScienceCluster`, and create a `NemoGuardrails` object with a preconfigured policy.
-2. **Describe the checks.** An `AIGuardrail` object points to that service. It lists each check, and says if it runs on the input, the output or both.
-3. **Attach them.** Reference the `AIGuardrail` from the `AITenant` to protect every team, or from a `MaaSSubscription` to protect only one.
-4. **Test them.** Write a small script that sends your ten prompts. For each one, note if it was blocked and how long it took. Run it again without guardrails.
+1. **Turn on Perses.** With the Cluster Observability Operator, a `UIPlugin` of type `Monitoring` adds **Observe > Dashboards (Perses)** to the console.
+2. **Build the dashboard.** It is a `PersesDashboard` object. Start with `vllm:prefix_cache_hits_total` and `vllm:prefix_cache_queries_total`, divided and grouped by `pod`. Red Hat publishes the queries.
+3. **Send the traffic.** The instructions must be long, and the shared part must be at the **start** of the prompt: the cache only works from the first word.
+
+The [solution](solution/README.md) has the dashboard and a script that sends the traffic.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| Requests with `stream: true` are rejected | Output guardrails do not support streaming. Use input checks only, or give up streaming |
-| External models answer `401` or `403` since you added a guardrail | Known issue in 3.6. Keep guardrails and external models in separate tenants |
-| Every request is rejected, even harmless ones | The NeMo Guardrails pods, and the timeout of the check: if the service does not answer, the gateway rejects the request |
-| A prompt that should be blocked gets through | Which checks are attached to that subscription, and whether they run on input, output or both |
+| The dashboard says that there is no data | User workload monitoring, and the time range. Run the query in **Observe > Metrics**: if it is empty there too, the problem is not the dashboard |
+| The cache hit rate stays near zero with shared instructions | The start of the prompt. A date or a name in the first line makes every prompt different |
+| Many requests answer `429` | The limit of your subscription from Mars |
 
-**Simulator:** stop the guardrails service and send a harmless prompt. Is it answered or rejected? Decide if that is what your customer wants.
+**Simulator:** put the current time in the first line of the instructions, and send the shared traffic again. Many real applications do this. What happens to the cache?
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Protect applications with MaaS guardrails](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/secure-protect_ai_applications_with_maas_guardrails) | How policies combine, and in which order |
-| [Get started with MaaS guardrails](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/secure-getting_started_with_maas_guardrails) | A complete example with an attack and its defence |
-| [NeMo Guardrails with an LLM](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/secure-deploying_the_nemo_guardrails_service_with_an_llm) | The preconfigured policies, and use without the gateway |
-| [Guardrails test in `rhoai-serving`](https://github.com/alvarolop/rhoai-serving/blob/main/testing/04-guardrails/README.md) | Prompts to try |
+| [Customize the llm-d dashboards](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-customizing_llmd_observability_dashboards) | The queries for routing and cache, ready to copy |
+| [Red Hat build of Perses](https://developers.redhat.com/articles/2026/04/02/red-hat-build-perses-cluster-observability-operator) | How to create dashboards in the console |
 
 ## Done when
 
-- [ ] A prompt with personal data is blocked for everyone
-- [ ] A prompt injection is blocked for one subscription only
-- [ ] You know how many of your ten prompts were judged wrongly
-- [ ] You can answer the customer question in two minutes, without notes
+- [ ] Your dashboard shows one line for each copy
+- [ ] You can point at the moment when the traffic stopped sharing its instructions
+- [ ] The second GPU is gone, as Jupiter asks
 
 **Next:** 🪐 [Saturn](../06-saturn/README.md).

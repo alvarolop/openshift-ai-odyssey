@@ -45,7 +45,7 @@ To choose the GPU, try [ConfigIQ](https://configiq.io), a free calculator from t
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-The [solution](solution.md) has the files and the commands.
+The [solution](solution/README.md) has the files and the commands.
 
 1. **Create the profiles.** It is the same page as on Venus. The CPU profile only asks for CPU and memory: allow at least 16 GiB.
 2. **Deploy the model.** Create an `LLMInferenceService` in the project `mission-control`. You do not have to create a runtime: OpenShift AI brings it. Leave out the `router` section, so the model is only for applications inside the cluster.
