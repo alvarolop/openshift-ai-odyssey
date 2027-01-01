@@ -46,7 +46,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 2. **Read a model.** The **Performance insights** tab compares GPUs, and the versions of the model. Look at the time to first token and the minimum vRAM.
 3. **Use Hugging Face.** Red Hat AI groups the validated models in collections, by date. Not everything on the page is validated: look for the badge in the model card. To compare versions, try `Ministral-3-14B`, the big brother of `earth-model`. The card of its `NVFP4` version has an accuracy table: what gets worse?
 4. **Use ConfigIQ.** In **Recommend sizing**, write `openai/gpt-oss-20b`, choose a GPU and the *Interactive chat* workload. Then change the traffic: when do you need one more GPU? It is a free calculator from the performance team of Red Hat, and its numbers are estimates.
-5. **Extended mission.** `gpt-oss-20b` runs on a single NVIDIA L4. Start from [your file of Earth](../03-earth/solution/earth-model.yaml), with the values of [`rhoai-serving`](https://github.com/alvarolop/rhoai-serving).
+5. **Extended mission.** `gpt-oss-20b` runs on a single NVIDIA L4. Start from [your file of Earth](../03-earth/solution/earth-model.yaml), with the values of [`rhoai-serving`](https://github.com/alvarolop/rhoai-serving). At the end, put `earth-model` back: Mars needs it.
 
 ## 🆘 Houston, we have a problem
 

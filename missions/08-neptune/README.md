@@ -12,7 +12,7 @@ It reaches only what it needs, and every step is recorded.
 > [!WARNING]
 > OpenShell is a **Technology Preview**: learn it and show it, but do not promise it for production yet. Running its sandboxes in Kata virtual machines is still experimental.
 
-**Before you launch:** [Uranus](../07-uranus/README.md) is done, and you have a model behind [Mars](../04-mars/README.md).
+**Before you launch:** [Uranus](../07-uranus/README.md) is done, and you have a model behind [Mars](../04-mars/README.md). The traces go to MLflow, from [Jupiter](../05-jupiter/README.md).
 
 ## What you should be able to explain
 

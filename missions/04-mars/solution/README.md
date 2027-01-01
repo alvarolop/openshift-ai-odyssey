@@ -70,7 +70,7 @@ Then delete these parts of Earth. **The chat does not work if you leave them:**
 Apply it again with `oc apply -f open-webui.yaml`, and say hello.
 
 > [!CAUTION]
-> The chat still has no login, and now it uses *your* key: whoever has the link spends your tokens. Delete it when you finish.
+> The chat still has no login, and now it uses *your* key: whoever has the link spends your tokens. Delete it when you stop for the day, and apply it again for Phobos and Titan.
 
 ## 4. Reach your limit
 
@@ -86,3 +86,5 @@ done
 ```
 
 A good application waits that time and tries again. The documentation has [an example in Python](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-maas_user_access_troubleshooting).
+
+When you finish, ask for a normal limit again: later missions send many requests.

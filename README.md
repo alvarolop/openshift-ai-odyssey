@@ -71,7 +71,7 @@ For when you have finished the route, or when a customer asks:
 | Topic | Start here |
 |-------|------------|
 | Registries | [Set up model registries](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/administer-set_up_model_registries) |
-| Predictive AI | [Fraud detection tutorial](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/get_started-learn_openshift_ai_through_a_fraud_detection_example), then [bias and drift with TrustyAI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-monitor_model_performance_and_fairness) |
+| Predictive AI in production | [Bias and drift with TrustyAI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-monitor_model_performance_and_fairness) |
 | AutoML and AutoRAG | [Notes on AutoML in `rhoai-gitops`](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/training-options.md) and the [release notes](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes) |
 | Feature Store | [Set up the Feature Store](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-set_up_feature_store) |
 | Disconnected | [Install OpenShift AI in disconnected environments](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/install-rhoai_3_install_and_deploy_openshift_ai_in_disconnected_environments) |

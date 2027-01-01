@@ -9,7 +9,7 @@
 
 On Jupiter you automated how a model is made. Now you need to know if it is good, and if the next one is better. EvalHub runs the tests, and MLflow keeps the scores.
 
-**Before you launch:** `earth-model` is in orbit, and you have MLflow from [Jupiter](../05-jupiter/README.md).
+**Before you launch:** `earth-model` is in orbit, with your key from [Mars](../04-mars/README.md), and you have MLflow from [Jupiter](../05-jupiter/README.md). If you turned the GPU off, turn it on again.
 
 ## What you should be able to explain
 
@@ -43,7 +43,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 2. **Run a benchmark.** In the dashboard: **Develop & train** > **Evaluations**. Use the address and the key of the model from Mars. Limit the number of samples, or it can take hours.
 3. **Write your questions.** Start from the five prompts that you saved on the Moon, if you were there. Decide what a good answer is **before** you read the answers. A table is enough: you do not need EvalHub for this part.
 4. **Set the limit.** Each evaluation accepts a threshold, and then says if the model passed.
-5. **Extended mission.** With only one GPU, test one model after the other, with the same number of samples. Then compare the runs in MLflow.
+5. **Extended mission.** With only one GPU, test one model after the other, with the same number of samples. Then compare the runs in MLflow, and put `earth-model` back.
 
 ## 🆘 Houston, we have a problem
 
@@ -52,6 +52,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 | *Evaluations* is not in the menu | The `OdhDashboardConfig` object: the page can be disabled there |
 | The page is there, but your project cannot run evaluations | The project must be registered as a namespace of EvalHub, and you need permissions in EvalHub and MLflow |
 | Jobs fail with `x509: certificate signed by unknown authority` | EvalHub does not trust the MLflow route. Give it the ingress CA. Typical after an upgrade from 3.5 |
+| The evaluation fails or is very slow, and the model answers `429` | The limit of your subscription from Mars |
 | The `ifeval` benchmark fails while it loads its data | Known issue in 3.6. Use `leaderboard_ifeval` instead |
 | Two runs of the same evaluation give different scores | Temperature, number of samples and model version. Record them before you compare |
 

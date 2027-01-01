@@ -9,7 +9,7 @@ On Saturn you checked if the model does its work. Here you attack it, to find ou
 
 It is better if you find the problem first. Guardrails protect a model, and red teaming tells you if they are enough.
 
-**Before you launch:** [Saturn](../06-saturn/README.md) is done, with EvalHub. If you visited [Phobos](../04a-phobos/README.md), you can also attack your guardrails.
+**Before you launch:** [Saturn](../06-saturn/README.md) is done, with EvalHub. You also need the chat from [Mars](../04-mars/README.md). If you visited [Phobos](../04a-phobos/README.md), turn on your guardrails and attack them too.
 
 ## What you should be able to explain
 

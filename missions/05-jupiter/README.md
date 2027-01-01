@@ -9,7 +9,7 @@ The person who built a model leaves, and only a notebook remains. Here you turn 
 
 Until now you used models that others had made. Now your customer makes their own. This one finds fraud in card payments: it is small, trains in a minute or two on a CPU, and reminds you that not all AI is a chat.
 
-**Before you launch:** [Mercury](../01-mercury/README.md) is done. You do not need a GPU.
+**Before you launch:** [Mercury](../01-mercury/README.md) is done. Work in `mission-control`, as before. You do not need a GPU: you can turn its node off until Saturn.
 
 ## What you should be able to explain
 
