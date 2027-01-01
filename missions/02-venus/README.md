@@ -44,7 +44,7 @@ Both work. You can start without a queue, and add one when several teams want th
 
 ### 💻 App crew helps
 
-1. **Run something on the GPU.** Pick the hardware profile and look for the card.
+1. **Run something on the GPU.** Launch the small test container from NVIDIA, and find the card in its log.
 2. **Ask for too much.** Use all the GPUs and ask for one more. What do you see?
 
 **Extended mission: Share GPUs with queues.** Model serving owns them, and batch jobs borrow the idle ones. You will need it in production.
@@ -72,11 +72,15 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 1. **Add the node.** Copy a `MachineSet` of your cluster, and change its name and its instance type. On AWS, a `g6.2xlarge` has one NVIDIA L4. Then install the Node Feature Discovery Operator and create a `NodeFeatureDiscovery`.
 2. **Install the NVIDIA GPU Operator.** Create a `ClusterPolicy` with the default values, and wait: the driver takes some minutes. The node must end up offering `nvidia.com/gpu`.
 3. **Create the hardware profile.** In the dashboard: **Settings** > **Environment setup** > **Hardware profiles**. If the node has a taint, the profile needs the toleration.
-4. **Check it as a user.** Run `nvidia-smi` in the terminal of a workbench. Then ask for too much, and read the events of the pod that waits.
-5. **Extended mission: the queues.** Install the Red Hat build of Kueue Operator and set `kueue` to `Unmanaged` in the `DataScienceCluster`. You need a `ResourceFlavor`, two `ClusterQueue` objects in the same cohort, and a `LocalQueue` in each project.
+4. **Run the test.** Create a pod with the image `nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0-ubi8`, the command `nvidia-smi` and a limit of `nvidia.com/gpu: 1`. If the node has a taint, the pod needs the toleration too. It ends in seconds and gives the GPU back.
+5. **Ask for too much.** Use `sleep` as the command, so the pod keeps the GPU. Start another one, and read the events of the pod that waits.
+6. **Extended mission: the queues.** Install the Red Hat build of Kueue Operator and set `kueue` to `Unmanaged` in the `DataScienceCluster`. You need a `ResourceFlavor`, two `ClusterQueue` objects in the same cohort, and a `LocalQueue` in each project.
+
+> [!NOTE]
+> **Free the GPU.** When everything works, delete the test pods. A pod that keeps the GPU leaves none for the first model on Earth.
 
 > [!CAUTION]
-> A GPU node costs money while it exists, even if nobody uses it. When you finish, scale its `MachineSet` to `0`.
+> A GPU node costs money while it exists, even if nobody uses it. When you stop for the day, scale its `MachineSet` to `0`. Scale it to `1` again for Earth.
 
 ## 🆘 Houston, we have a problem
 
@@ -96,6 +100,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 | Read | To learn |
 |------|----------|
 | [GPU as a Service with Kueue](https://developers.redhat.com/articles/2026/06/29/implement-gpu-as-a-service-kueue) | The whole pattern, from quotas to MIG |
+| [NVIDIA GPU Operator on OpenShift](https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/install-gpu-ocp.html) | How to install it, and the test container |
 | [Hardware profiles and accelerators](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-header_set_up_hardware_profiles_and_accelerators) | How to offer hardware to users |
 | [Manage workloads at scale](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/administer-managing_workloads_with_kueue) | How Kueue fits into OpenShift AI, and its restrictions |
 | [Observability dashboards](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-observability_dashboards) | What each built-in dashboard shows |
@@ -103,7 +108,8 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 ## Done when
 
-- [ ] A workload gets a GPU through a hardware profile
+- [ ] The log of the test container shows your card
+- [ ] The hardware profile is in the list of the dashboard, ready for Earth
 - [ ] You have seen a workload wait for a GPU, and can explain why
 - [ ] *(Extended mission)* A workload waits in a queue, and runs later
 - [ ] You can show who is using the GPUs right now
