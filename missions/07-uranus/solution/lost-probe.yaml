@@ -1,0 +1,11 @@
+# A pod that never starts: the tag of its image does not exist.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lost-probe
+  namespace: mission-control
+spec:
+  containers:
+    - name: probe
+      image: registry.access.redhat.com/ubi9/ubi-minimal:voyager-3
+      command: ["sleep", "infinity"]

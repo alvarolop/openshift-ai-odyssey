@@ -93,6 +93,14 @@ export const PLANETS = {
     color: '#8fe0e0',
     details: [band('M-18 -54Q-6 0 -18 54', '#c9f5f2', 9), band('M16 -54Q28 0 16 54', '#5fc4c8', 8)],
   },
+  titania: {
+    color: '#c4b6a6',
+    details: [
+      band('M-34 -38Q-6 -10 6 12T40 34', '#948473', 7),
+      spot(18, -18, 9, '#e8ded0'),
+      spot(-18, 18, 6, '#e8ded0'),
+    ],
+  },
   neptune: {
     color: '#4d74f0',
     details: [

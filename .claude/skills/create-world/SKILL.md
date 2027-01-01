@@ -50,6 +50,7 @@ Each world uses what the last one left, and ends with a limit that the next one 
 - **Deimos** adds a second copy when there are many users.
 - **Jupiter** repeats the training of somebody who left, with a pipeline, and MLflow records it. **Ganymede** trains the same small model in a job, without a GPU.
 - **Saturn** decides with numbers if a model is good. **Titan** attacks it.
+- **Uranus** gives the model one tool, to look at the cluster. Its permissions are the limit. **Titania** puts a door in front of the tools, as Mars did with the models.
 
 So, in every world:
 
@@ -78,6 +79,7 @@ These are real decisions of this project. Learn the reason, not only the result.
 | llm-d with custom routing rules, autoscaling and prefill/decode | Two copies and the default of llm-d, which reuses the cache | Nobody uses the rest on the first day. Link to it as "for another day" |
 | Saturn with five tools: notebook, pipeline, MLflow, registry and training | A light world about pipelines and MLflow, and a full one about evaluations. Training and llm-d moved to moons | If you need many words to say what a world is about, it is more than one. Give the space to what customers ask more |
 | Fine-tune a language model on Ganymede | Train the small fraud model in a job, on CPU | It was complex, and most customers never do it. Use the smallest example that teaches the idea |
+| Uranus with documents, tools, a gateway and an agent in code | One tool, in the playground. The gateway is a moon, the documents are the extended mission, and OGX is in Deep Space | The same pattern as Earth and Mars: first the simple thing, and the door when many people want it |
 | ConfigIQ on Earth | On the Moon | Earth is about deploying. Choosing and sizing is a more advanced question |
 | The Moon deployed and measured a model | Research in three places | The lesson was how to choose. Deploying was already the lesson of Earth |
 

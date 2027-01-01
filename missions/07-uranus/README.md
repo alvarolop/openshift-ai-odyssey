@@ -1,79 +1,83 @@
-# 🔵 Mission 7 · Uranus: agentic AI with OGX and MCP
+# 🔵 Mission 7 · Uranus: an agent for your cluster
 
 > [!NOTE]
 > **Did you know?** When Voyager 2 reached Uranus, a message and its reply took [about 5.5 hours](https://ntrs.nasa.gov/api/citations/19910073731/downloads/19910073731.pdf). It followed a plan from Earth, but reacted to faults on its own.
 
 ## Why it matters
 
-A chatbot answers; an agent also does things. Here you give a model knowledge and tools, and let it decide the next step.
+A model only knows what it read when it was trained. Give it a tool, and it can look at your cluster and tell you what is wrong.
 
-It searches your documents and calls your systems through standard interfaces, so you can change the model later without starting again.
+That is an agent: a model, some tools, and permission to decide the next step. MCP is the standard way to connect those tools, so the same one works with any model.
 
-**Before you launch:** a model that supports tool calling, better if it is behind [Mars](../04-mars/README.md). A small model works, but it will choose the wrong tool more often.
+**Before you launch:** `earth-model` is in orbit, published on [Mars](../04-mars/README.md) and with a generous limit: an agent calls the model several times for each question. If you turned the GPU off, turn it on again.
 
 ## What you should be able to explain
 
-- What turns a chat into an agent: the loop, the tools and the memory
-- What OGX does for you, and when you would run the loop in your own code
-- What RAG solves, and why most bad answers are really bad searches
-- What MCP standardizes, and why a gateway in front of the MCP servers matters
-- Which parts are generally available in 3.6, and which are still a preview
+- What an agent has that a chat does not have
+- Who decides to use the tool, and who runs it
+- Why the permissions protect you, and the prompt does not
+- Why you check what an agent says about itself, and how
 
 ## Your challenge
 
 ### 💻 App crew leads
 
-1. **Ask about your document.** Try the playground without it first, and then with it.
-2. **Add a tool.** Connect an MCP server and see when the model decides to use it.
-3. **Move the idea to code.** Build the same agent with OGX or a framework that you like.
+1. **Ask without the tool.** Break a pod, and ask the model in the playground what is wrong with it. How would it know?
+2. **Ask with the tool.** Turn it on, and ask the same question. Find the call in the chat: what did the model ask for?
+3. **Ask for something dangerous.** Tell it to delete the pod. It cannot, and it gives you a reason. Is it the real one?
 
 ### ⚙️ Platform crew helps
 
-1. **Prepare the tools.** Enable OGX and the playground, and publish an MCP server through the MCP gateway.
-2. **Give each team its tools.** Two groups, one address, different tools.
+1. **Teach `earth-model` to use tools.** The model knows how, but vLLM has that option off.
+2. **Offer the tool of OpenShift.** It can only look, and only inside `mission-control`. Add it to the playground.
+
+**Extended mission: Ask about a document.** Upload one in the playground, and ask something that only the document says.
 
 ### Together 🤝
 
-Agree on an answer for this customer: *"We want an agent that opens support tickets. What can go wrong, and who is responsible?"*
+Agree on an answer for this customer: *"We want an AI that helps us to operate OpenShift. How do we make sure that it does not break anything?"*
 
 ## 🧭 Not sure where to start?
 
 Try it on your own first. If you are stuck or short of time, these hints name the objects to look for. The documentation tells you the rest.
 
-1. **Turn on the components.** Set `ogx` and `mcplifecycleoperator` to `Managed` in the `DataScienceCluster`. The playground is in **Gen AI studio**.
-2. **Try your document.** Upload one that the model cannot know, such as internal notes without private data. Ask the same question before and after.
-3. **Deploy a tool.** The MCP Catalog, in **AI hub**, creates an `MCPServer` object for you. Start with a simple one that only reads.
-4. **Add the gateway.** It comes with Red Hat Connectivity Link. `MCPGatewayExtension` turns a `Gateway` into an MCP gateway, and each server joins with an `MCPServerRegistration`. An `AuthPolicy` decides who sees which tools.
-5. **Write the agent.** An `OGXServer` object gives you an endpoint. Use an OpenAI client with that address, ending in `/v1`.
+The [solution](solution/README.md) has the files and the commands.
+
+1. **Teach the model.** Add two options to the vLLM arguments of `earth-model`: one turns on the automatic choice of tools, and the other says how this model writes its calls. The model card has both.
+2. **Offer the tool.** Create an `MCPServer` object, and the MCP Lifecycle Operator does the rest. Give it its own `ServiceAccount`, with the role `view` only in `mission-control`. Then add its address to the `ConfigMap` that the playground reads.
+3. **Open the playground.** Set `ogx` to `Managed` in the `DataScienceCluster`. Then go to **Gen AI studio** > **Playground**, and create one for `mission-control` with `earth-model`.
+4. **Break a pod.** An image that does not exist is enough. Ask about the pods in the project, as in the solution. The tools are in the **MCP** tab.
+5. **Look for the real reason.** Compare what the model says with the list of its tools, and with the permissions of the `ServiceAccount`.
+6. **Extended mission.** The **Knowledge** tab takes PDF, DOC and CSV files, and creates its own database *(Technology Preview)*. Use notes without private data.
 
 ## 🆘 Houston, we have a problem
 
 | Symptom | Where to look first |
 |---------|---------------------|
-| An OpenAI client cannot talk to OGX | The base URL: it must end in `/v1` |
-| The model never calls a tool | Whether it supports tool calling, and whether vLLM runs with `--enable-auto-tool-choice` |
-| The answer ignores your documents | The search first: is the right passage found? Only then look at the prompt |
-| Tools are listed, but every call ends in `504` | The network policy of the MCP server does not admit the gateway pods. Set `spec.network.ingressFrom` |
-| An MCP server disappears from the gateway after an edit | The dashboard removes that field when it saves. Edit those servers with `oc` |
-| You cannot deploy the OpenShift MCP server from the catalog | It requires an MCP gateway with guardrails first |
+| The model never uses the tool, or you see the call as text | The two options of vLLM. Without them, there is no clear error |
+| The model answers in general, or asks you something, and does not look | It is small, and does not always choose well. Write in the **Prompt** tab: "Always use your tools to look at the cluster before you answer" |
+| The MCP tab is empty | Each entry of the `ConfigMap` must be valid JSON, and its name and project must be exact |
+| The server is in **AI asset endpoints**, but not in the playground | Its status is *Error*: the playground hides it. Check `spec.network.ingressFrom` of the `MCPServer`, because the network is closed by default |
+| The tool answers `forbidden` | The `RoleBinding` of its `ServiceAccount`. In any other project, it is the right answer |
+| The chat answers `429` in the middle of a question | The limit of your subscription from Mars. Every step of the agent spends tokens |
+| The dashboard does not let you deploy the MCP server of OpenShift | It asks for an MCP gateway. Here you do not need one: create the object with `oc` |
 
-**Simulator:** give a tool a vague description, such as "does things with data". See how often the agent picks it, then fix only the description.
+**Simulator:** take the `RoleBinding` away and ask again. Does the agent tell you that it cannot see the pods, or does it invent an answer?
 
 ## Star charts
 
 | Read | To learn |
 |------|----------|
-| [Hospital help desk tutorial](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/get_started-learn_openshift_ai_through_a_hospital_helpdesk_example) | RAG, tools and an agent, step by step |
-| [The Gen AI playground](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-rhoai_3_use_the_gen_ai_playground) | Try models, documents and tools without code |
-| [OGX overview and APIs](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-ogx_overview_and_apis) | What it offers, and the support level of each part |
-| [Configure agentic workflows](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-configure_agentic_workflows) | MCP servers and permissions |
-| [MCP on OpenShift](https://github.com/alvarolop/rhoai-agentic/blob/main/docs/003-mcp-on-openshift.md) | A gateway with tools per group |
+| [MCP Lifecycle Operator](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/configure-enabling_mcp_lifecycle_management) | What it creates for you, and what is supported |
+| [Requirements of the playground](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-configure_playground_requirements_and_assets) | The options of the model, and the list of tools |
+| [Test MCP servers in the playground](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-test_and_evaluate_models_in_the_playground) | The MCP tab, step by step |
+| [The MCP server of OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/integrate-ai_app_mcp_server_install_helm) | All its tools, and how to limit them |
 
 ## Done when
 
-- [ ] An answer cites your own document
-- [ ] An agent calls a tool, and you can show the call
-- [ ] Two users see different tools at the same address
+- [ ] The model found the problem of a real pod with the tool, and could not do it without
+- [ ] You can show the call, and what came back
+- [ ] You can explain why the agent cannot delete anything, even if you ask nicely
 - [ ] You can answer the customer question in two minutes, without notes
 
-**Next:** 🌊 [Neptune](../08-neptune/README.md).
+**Next:** 🚪 [Titania](../07a-titania/README.md) *(optional)* or 🌊 [Neptune](../08-neptune/README.md).

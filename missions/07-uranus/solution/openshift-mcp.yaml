@@ -1,0 +1,72 @@
+# The tool: the MCP server of OpenShift. It can only read, and only in mission-control.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcp-viewer
+  namespace: mission-control
+---
+# The permissions. This is what really protects the cluster.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: mcp-viewer
+  namespace: mission-control
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+subjects:
+  - kind: ServiceAccount
+    name: mcp-viewer
+    namespace: mission-control
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mcp-openshift-config
+  namespace: mission-control
+data:
+  config.toml: |
+    port = "8080"
+    read_only = true
+    toolsets = ["core"]
+    cluster_auth_mode = "kubeconfig" # always use the permissions above
+    # Few tools, so that a small model chooses well.
+    enabled_tools = ["pods_list_in_namespace", "pods_get", "pods_log"]
+---
+# The MCP Lifecycle Operator creates the rest from this object.
+apiVersion: mcp.x-k8s.io/v1beta1
+kind: MCPServer
+metadata:
+  name: mcp-openshift
+  namespace: mission-control
+spec:
+  source:
+    type: ContainerImage
+    containerImage:
+      ref: registry.redhat.io/openshift-mcp/openshift-mcp-server-rhel9:1.1
+  config:
+    port: 8080
+    path: /mcp
+    arguments:
+      - --config
+      - /etc/mcp-config/config.toml
+    storage:
+      - path: /etc/mcp-config
+        permissions: ReadOnly
+        source:
+          type: ConfigMap
+          configMap:
+            name: mcp-openshift-config
+  runtime:
+    security:
+      serviceAccountName: mcp-viewer
+  # Who can call it: the operator and the dashboard, and the playground of this project.
+  network:
+    ingressFrom:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: redhat-ods-applications
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: mission-control

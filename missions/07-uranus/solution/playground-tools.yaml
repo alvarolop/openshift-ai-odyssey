@@ -1,0 +1,12 @@
+# The list of tools that the playground offers, for the whole cluster.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gen-ai-aa-mcp-servers
+  namespace: redhat-ods-applications
+data:
+  OpenShift: |
+    {
+      "url": "http://mcp-openshift.mission-control.svc.cluster.local:8080/mcp",
+      "description": "Looks at the pods of mission-control. It cannot change anything."
+    }

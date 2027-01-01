@@ -17,7 +17,8 @@ export const STOPS = [
   {id: 'ganymede', dir: '05a-ganymede', label: ['Training'],                   color: '#e9dfd0', map: [912, 142, 25], orbits: 'jupiter'},
   {id: 'saturn',   dir: '06-saturn',    label: ['Evaluations'],                color: '#fff0c4', map: [1086, 300, 49]},
   {id: 'titan',    dir: '06a-titan',    label: ['Red teaming'],                color: '#ffe0a8', map: [1086, 142, 25], orbits: 'saturn'},
-  {id: 'uranus',   dir: '07-uranus',    label: ['Agentic AI', 'OGX + MCP'],    color: '#cdf3f1', map: [1246, 300, 46]},
+  {id: 'uranus',   dir: '07-uranus',    label: ['Agents', 'and tools'],         color: '#cdf3f1', map: [1246, 300, 46]},
+  {id: 'titania',  dir: '07a-titania',  label: ['MCP gateway'],                color: '#e6dccf', map: [1274, 142, 25], orbits: 'uranus'},
   {id: 'neptune',  dir: '08-neptune',   label: ['AgentOps', 'OpenShell'],      color: '#cfdcff', map: [1386, 300, 45]},
 ];
 export const FIRST_OUTER = 'jupiter'; // from here on, the app crew leads

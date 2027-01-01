@@ -59,7 +59,8 @@ Cross it when people outside the cluster can use your model, each team with its 
 | 🎓 Ganymede | [Training jobs](missions/05a-ganymede/README.md) *(optional)* | Train a small model outside the notebook |
 | 🪐 6 · Saturn | [Evaluations](missions/06-saturn/README.md) | Decide with numbers if a model can go out |
 | 🎯 Titan | [Red teaming](missions/06a-titan/README.md) *(optional)* | Attack your model before somebody else does |
-| 🔵 7 · Uranus | [Agentic AI with OGX and MCP](missions/07-uranus/README.md) | Give a model knowledge and tools |
+| 🔵 7 · Uranus | [An agent for your cluster](missions/07-uranus/README.md) | Give a model a tool, and a limit |
+| 🚪 Titania | [MCP gateway](missions/07a-titania/README.md) *(optional)* | Decide who uses which tool |
 | 🌊 8 · Neptune 🛰️ | [AgentOps with OpenShell](missions/08-neptune/README.md) | Run agents safely, and know what they did |
 
 🛰️ = telemetry stop
@@ -70,6 +71,7 @@ For when you have finished the route, or when a customer asks:
 
 | Topic | Start here |
 |-------|------------|
+| Agents in code with OGX | [Deploy an OGX server](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/develop-activate_and_deploy_ogx_server), which needs a PostgreSQL |
 | Registries | [Set up model registries](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/administer-set_up_model_registries) |
 | Predictive AI in production | [Bias and drift with TrustyAI](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/observe-monitor_model_performance_and_fairness) |
 | AutoML and AutoRAG | [Notes on AutoML in `rhoai-gitops`](https://github.com/alvarolop/rhoai-gitops/blob/main/docs/training-options.md) and the [release notes](https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes) |
