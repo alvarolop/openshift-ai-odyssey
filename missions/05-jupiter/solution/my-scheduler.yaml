@@ -1,0 +1,21 @@
+# Your own rules for the scheduler. They replace the default ones completely.
+spec:
+  router:
+    scheduler:
+      config:
+        inline:
+          apiVersion: llm-d.ai/v1
+          kind: EndpointPickerConfig
+          plugins:
+            - type: single-profile-handler
+            - type: queue-scorer # prefers the copy with the shortest queue
+            # - type: prefix-cache-scorer # prefers the copy that already knows the prompt
+            - type: max-score-picker # chooses the copy with the most points
+          schedulingProfiles:
+            - name: default
+              plugins:
+                - pluginRef: queue-scorer
+                  weight: 2
+                # - pluginRef: prefix-cache-scorer
+                #   weight: 3
+                - pluginRef: max-score-picker

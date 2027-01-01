@@ -1,0 +1,5 @@
+# What changes in earth-model: one more copy, and the scheduler that chooses between them.
+spec:
+  replicas: 2
+  router:
+    scheduler: {} # empty: llm-d uses its default rules
