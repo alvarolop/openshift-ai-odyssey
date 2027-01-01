@@ -14,7 +14,7 @@ export const STOPS = [
   {id: 'phobos',   dir: '04a-phobos',   label: ['Guardrails'],                 color: '#e8d9d2', map: [642, 190, 25], orbits: 'mars', labelAbove: true},
   {id: 'deimos',   dir: '04b-deimos',   label: ['llm-d'],                      color: '#eadfce', map: [718, 190, 21], orbits: 'mars', labelAbove: true},
   {id: 'jupiter',  dir: '05-jupiter',   label: ['Pipelines', 'and MLflow'],     color: '#fbe3c8', map: [912, 300, 75]},
-  {id: 'ganymede', dir: '05a-ganymede', label: ['Training jobs'],              color: '#e9dfd0', map: [912, 142, 25], orbits: 'jupiter'},
+  {id: 'ganymede', dir: '05a-ganymede', label: ['Training'],                   color: '#e9dfd0', map: [912, 142, 25], orbits: 'jupiter'},
   {id: 'saturn',   dir: '06-saturn',    label: ['Evaluations'],                color: '#fff0c4', map: [1086, 300, 49]},
   {id: 'titan',    dir: '06a-titan',    label: ['Red teaming'],                color: '#ffe0a8', map: [1086, 142, 25], orbits: 'saturn'},
   {id: 'uranus',   dir: '07-uranus',    label: ['Agentic AI', 'OGX + MCP'],    color: '#cdf3f1', map: [1246, 300, 46]},
