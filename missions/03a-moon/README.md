@@ -44,7 +44,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 1. **Open the catalog.** Set `aiHub` to `Managed` in the `DataScienceCluster`. In the dashboard, go to **AI hub** > **Models** > **Catalog** and turn on **Model performance view**. It shows only validated models, and starts with the chatbot workload.
 2. **Read a model.** The **Performance insights** tab compares GPUs, and the versions of the model. Look at the time to first token and the minimum vRAM.
-3. **Use Hugging Face.** The collections of Red Hat AI group the validated models by date. The end of a name often tells the quantization, such as `FP8` or `INT4`. The model card says how it was made and tested.
+3. **Use Hugging Face.** Red Hat AI groups the validated models in collections, by date. Not everything on the page is validated: look for the badge in the model card. To compare versions, try `Ministral-3-14B`, the big brother of `earth-model`. The card of its `NVFP4` version has an accuracy table: what gets worse?
 4. **Use ConfigIQ.** In **Recommend sizing**, write `openai/gpt-oss-20b`, choose a GPU and the *Interactive chat* workload. Then change the traffic: when do you need one more GPU? It is a free calculator from the performance team of Red Hat, and its numbers are estimates.
 5. **Extended mission.** `gpt-oss-20b` runs on a single NVIDIA L4. Start from [your file of Earth](../03-earth/solution/earth-model.yaml), with the values of [`rhoai-serving`](https://github.com/alvarolop/rhoai-serving).
 
@@ -56,6 +56,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 | The model does not fit, although the weights do | The KV cache: context length and parallel requests need memory too |
 | ConfigIQ does not know your model or your GPU | It has its own list, without the L4. Try the original model instead of the quantized one, or a similar GPU |
 | The catalog and ConfigIQ do not agree | The catalog shows measurements and ConfigIQ estimates. Compare the same GPU and the same token lengths |
+| The name of the model does not say the quantization | Read the model card. For example, `Ministral-3-14B-Instruct-2512` is already in FP8 |
 | *No safety and security insights* | Nobody scanned that model. It is not an error, and it does not mean that the model is safe |
 
 **Simulator:** pick a model that does *not* fit your GPU. Explain why with the numbers of the catalog. In the extended mission, you can deploy it and check if the log agrees with you.
