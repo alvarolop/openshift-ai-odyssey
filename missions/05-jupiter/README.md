@@ -9,7 +9,7 @@ Your model is open to everybody, and one copy is not enough. Here llm-d sends ea
 
 That is the copy that already has part of the work done, so people get faster answers from the same GPUs.
 
-**Before you launch:** [Mars](../04-mars/README.md) is done. You need two replicas to see the effect, and each one needs its GPU. With one GPU or none, use the CPU example of the docs or two small models: you lose the speed, not the lesson.
+**Before you launch:** [Mars](../04-mars/README.md) is done. You need two replicas to see the effect, and each one needs its own GPU. So **this is the only mission that needs two GPUs**: add the second one for the test, and remove it when you finish. No GPU? Use the CPU example of the docs: you lose the speed, not the lesson.
 
 ## What you should be able to explain
 
@@ -29,7 +29,7 @@ That is the copy that already has part of the work done, so people get faster an
 ### ⚙️ Platform crew helps
 
 1. **Turn on the metrics.** Without them, you cannot see why a model is slow.
-2. **Run two copies of a model.** Keep them behind the same address, with the smart scheduler.
+2. **Run two copies of a model.** Add a second GPU only for this mission, and keep both copies behind the same address.
 
 **Extended mission: Set speed targets.** Write down three that a user would notice.
 
@@ -55,9 +55,12 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 
 1. **Turn on the metrics.** Without user workload monitoring or the OpenShift AI observability stack, the dashboards stay empty.
 2. **Create the traffic.** [GuideLLM](https://github.com/vllm-project/guidellm) sends many requests at once. Your subscription from Mars has a limit, so raise it first.
-3. **Run two copies.** In `earth-model`, ask for two replicas and add `scheduler: {}` to its `router` section. The address does not change.
+3. **Run two copies.** Scale the GPU `MachineSet` from Venus to `2`, and wait for the node. Then, in `earth-model`, ask for two replicas and add `scheduler: {}` to its `router` section. The address does not change.
 4. **Feel the difference.** Use a long set of instructions, the same in every request. Repeat with different ones and compare the first token.
-5. **Scale it.** Install the Custom Metrics Autoscaler Operator, which is KEDA. Start with the number of waiting requests as the signal, and set a minimum and a maximum.
+5. **Scale it.** Install the Custom Metrics Autoscaler Operator, which is KEDA. Start with the number of waiting requests as the signal, and set a minimum and a maximum. With two GPUs, the maximum is two.
+
+> [!CAUTION]
+> **Remove the second GPU when you finish.** It costs money every hour, and no other mission needs it. Delete the autoscaler if you created one, put `earth-model` back to one replica, and scale the `MachineSet` back to `1`.
 
 ## 🆘 Houston, we have a problem
 
@@ -65,7 +68,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 |---------|---------------------|
 | The dashboards are empty | The Cluster Observability Operator, the monitoring stack, and whether anyone has sent traffic yet |
 | The service stays in `HTTPRoutesNotReady` | The gateway, then the `istiod` pod of the OpenShift gateway. The 3.6 release notes describe a crash with no workaround yet |
-| The second copy stays `Pending` | It needs its own GPU. Is there a second one, and is its node on? |
+| The second copy stays `Pending` | It needs its own GPU. Is the second node ready? If it never appears, look at the `Machine`: AWS may have a limit on GPU instances |
 | Many requests answer `429` | The limit of your subscription from Mars, not the model |
 | One replica does all the work | The scheduler: ready endpoints, and requests per pod |
 | First token is slow and the queue is empty | Long prompts. More replicas will not help |
@@ -87,6 +90,7 @@ Try it on your own first. If you are stuck or short of time, these hints name th
 - [ ] Two replicas answer behind one address
 - [ ] You can show with a chart that shared prompts are faster
 - [ ] You can say which signal adds a new copy, and why
+- [ ] The second GPU is gone, and `earth-model` still answers with one replica
 - [ ] You can answer the customer question in two minutes, without notes
 
 **Next:** 🛡️ [Ganymede](../05a-ganymede/README.md) *(optional)* or 🪐 [Saturn](../06-saturn/README.md).
